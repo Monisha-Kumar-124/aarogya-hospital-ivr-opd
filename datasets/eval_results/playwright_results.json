@@ -4,9 +4,9 @@
   "failed": 0,
   "results": [
     {
-      "test": "Admin Login & Overview KPIs",
+      "test": "Admin Login & 4 Overview Charts",
       "passed": true,
-      "detail": "Rendered live KPIs + charts"
+      "detail": "recharts_svgs=12"
     },
     {
       "test": "Admin Module: Patients",
@@ -24,24 +24,24 @@
       "detail": "heading='Departments & Doctors'"
     },
     {
-      "test": "Admin Module: IVR Call Monitoring",
+      "test": "Admin Module: Call Center & IVR",
       "passed": true,
-      "detail": "heading='IVR Call Monitoring'"
+      "detail": "heading='Call Center & IVR'"
     },
     {
-      "test": "Admin Module: SMS Monitoring",
+      "test": "Admin Module: SMS Notifications",
       "passed": true,
-      "detail": "heading='SMS Monitoring'"
+      "detail": "heading='SMS Notifications'"
     },
     {
-      "test": "Admin Module: RAG Monitoring",
+      "test": "Admin Module: Knowledge Base",
       "passed": true,
-      "detail": "heading='RAG Monitoring'"
+      "detail": "heading='Knowledge Base'"
     },
     {
-      "test": "Admin Module: Security Monitoring",
+      "test": "Admin Module: Security & Compliance",
       "passed": true,
-      "detail": "heading='Security Monitoring'"
+      "detail": "heading='Security & Compliance'"
     },
     {
       "test": "Admin Module: Audit Logs",
@@ -49,44 +49,44 @@
       "detail": "heading='Audit Logs'"
     },
     {
-      "test": "UI Patient Registration Modal",
+      "test": "No Forbidden Technical/Promotional Labels",
       "passed": true,
-      "detail": "name=Playwright Verify 8258"
+      "detail": "found=[]"
     },
     {
-      "test": "AI Assistant Dynamic Chart UI",
+      "test": "Operations Assistant Dynamic Chart UI",
       "passed": true,
       "detail": "recharts_svgs=2"
     },
     {
-      "test": "AI Assistant RAG Citations UI",
+      "test": "Operations Assistant Policy References UI",
       "passed": true,
-      "detail": "Citations rendered"
+      "detail": "References rendered"
     },
     {
-      "test": "Simulator Call + Mock OTP Chip",
+      "test": "Helpline Enquiry: Hospital Timings",
       "passed": true,
-      "detail": "Verify Mock OTP: 724166"
+      "detail": "Answered timings without booking"
     },
     {
-      "test": "Simulator Live OPD Token Booking",
+      "test": "Helpline Enquiry: Cardiology Doctors",
       "passed": true,
-      "detail": "token=OPD-20261222-CAR-007"
+      "detail": "Listed live doctors"
+    },
+    {
+      "test": "Helpline Direct Booking (No OTP) + Replay Announcement",
+      "passed": true,
+      "detail": "token=OPD-20261223-CAR-006, replayBtn=True"
     },
     {
       "test": "Cross-App Sync: Token in Admin UI",
       "passed": true,
-      "detail": "found=OPD-20261222-CAR-007"
+      "detail": "found=OPD-20261223-CAR-006"
     },
     {
-      "test": "Admin Download ZIP Link (HTTP 200)",
+      "test": "Zero App Browser Console Errors",
       "passed": true,
-      "detail": "HTTP 200"
-    },
-    {
-      "test": "Zero Browser Console Errors",
-      "passed": true,
-      "detail": "count=0 []"
+      "detail": "app_errors=0, ext_proxy_tls=2"
     },
     {
       "test": "Zero HTTP >=400 Network Errors",
@@ -94,6 +94,9 @@
       "detail": "count=0 []"
     }
   ],
-  "console_errors": [],
+  "console_errors": [
+    "[admin] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+    "[simulator] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+  ],
   "http_errors": []
 }

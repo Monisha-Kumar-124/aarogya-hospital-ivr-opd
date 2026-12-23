@@ -37,8 +37,8 @@ export const IvrPage: React.FC<{ refreshTick: number }> = ({ refreshTick }) => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">IVR Call Monitoring</h1>
-        <p className="text-sm text-slate-500">Live and historical English, Tamil, and code-mixed calls from the simulator and telephony adapters.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Call Center & IVR</h1>
+        <p className="text-sm text-slate-500">Live and historical English, Tamil, and bilingual patient helpline calls and transcripts.</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">

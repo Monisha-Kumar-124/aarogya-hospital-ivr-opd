@@ -48,6 +48,11 @@ public class InternalApiController {
         return ivrService.listLiveDepartments();
     }
 
+    @GetMapping("/doctors")
+    public List<Map<String, Object>> liveDoctors() {
+        return ivrService.listLiveDoctors();
+    }
+
     @PostMapping("/rag/audit")
     public Map<String, Object> logRagAudit(@RequestBody Map<String, Object> req) {
         RagAuditLog log = new RagAuditLog();

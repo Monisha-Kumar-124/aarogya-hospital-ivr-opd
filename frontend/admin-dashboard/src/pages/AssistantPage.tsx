@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Sparkles, Send, Database, BookOpen, ShieldAlert, RotateCcw, FileText } from 'lucide-react';
+import { Sparkles, Send, Database, BookOpen, ShieldCheck, RotateCcw, FileText } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { DynamicChart, ChartSpec } from '../components/DynamicChart';
 import { StatusBadge } from '../components/StatusBadge';
@@ -18,13 +18,13 @@ interface Message {
 
 const STARTER_PROMPTS = [
   "Summarize today's hospital activity",
-  'Show department-wise patient registrations this month',
+  'Show department-wise OPD patient load this month',
+  'Show doctor workload this month',
   'Generate a line chart of daily token bookings',
   'Compare cancellations across departments',
-  'Show IVR calls by language',
-  'Compare this week with last week',
-  'What is the patient registration and ABHA linkage policy?',
-  'Explain the OPD token cancellation procedure',
+  'Show helpline calls by language',
+  'Show today’s department capacity utilization',
+  'What is the OPD token cancellation policy?',
 ];
 
 export const AssistantPage: React.FC = () => {
@@ -64,7 +64,7 @@ export const AssistantPage: React.FC = () => {
     } catch (e: any) {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: `Unable to reach AI Admin Assistant: ${e.message}`, securityStatus: 'ERROR' },
+        { role: 'assistant', content: `Unable to reach Operations Assistant: ${e.message}`, securityStatus: 'ERROR' },
       ]);
     } finally {
       setLoading(false);
@@ -77,19 +77,19 @@ export const AssistantPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)] max-w-5xl mx-auto">
+    <div className="flex flex-col h-[calc(100vh-11rem)] max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-teal-700" /> AI Admin Assistant
+            <Sparkles className="h-6 w-6 text-teal-700" /> Operations Assistant
           </h1>
           <p className="text-sm text-slate-500">
-            Ask Gemini-style analytics, dynamic charts, and RBAC-protected hospital policy RAG — zero fabricated numbers.
+            Analyze outpatient trends, doctor workload, department capacity, and hospital policies using live operational data.
           </p>
         </div>
         {messages.length > 0 && (
           <button onClick={resetChat} className="btn-secondary">
-            <RotateCcw className="h-4 w-4" /> New Thread
+            <RotateCcw className="h-4 w-4" /> New Conversation
           </button>
         )}
       </div>
@@ -102,9 +102,9 @@ export const AssistantPage: React.FC = () => {
               <div className="h-12 w-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
                 <Sparkles className="h-6 w-6" />
               </div>
-              <h2 className="text-lg font-bold text-slate-900">Ask anything about Aarogya Hospital</h2>
+              <h2 className="text-lg font-bold text-slate-900">How can I help with hospital operations today?</h2>
               <p className="mt-1 max-w-lg text-sm text-slate-500">
-                Backed by allow-listed read-only MySQL analytics templates and ChromaDB semantic search over hospital policies.
+                Ask natural-language questions to generate visual charts, operational summaries, and cited policy answers.
               </p>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-2xl text-left">
                 {STARTER_PROMPTS.map((p) => (
@@ -127,21 +127,21 @@ export const AssistantPage: React.FC = () => {
                   </div>
                 ) : (
                   <div className="w-full max-w-[92%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-                    {/* Source & Security Pills */}
+                    {/* Clean Source Pills */}
                     <div className="flex flex-wrap items-center gap-2">
                       {(m.dataSources || []).map((ds) => (
-                        <span key={ds} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                          {ds.includes('Analytics') ? <Database className="h-3 w-3 text-teal-700" /> : ds.includes('RAG') ? <BookOpen className="h-3 w-3 text-sky-700" /> : <ShieldAlert className="h-3 w-3 text-rose-600" />}
+                        <span key={ds} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                          {ds.includes('Data') ? <Database className="h-3 w-3 text-teal-700" /> : ds.includes('Policy Documents') ? <BookOpen className="h-3 w-3 text-sky-700" /> : <ShieldCheck className="h-3 w-3 text-rose-600" />}
                           {ds}
                         </span>
                       ))}
                       {m.securityStatus && m.securityStatus !== 'OK' && (
-                        <StatusBadge value={m.securityStatus === 'BLOCKED' ? 'HIGH' : 'MEDIUM'} label={`Security: ${m.securityStatus}`} />
+                        <StatusBadge value={m.securityStatus === 'BLOCKED' ? 'HIGH' : 'MEDIUM'} label="Restricted" />
                       )}
                     </div>
 
                     {/* Markdown Response */}
-                    <div className="prose prose-sm max-w-none text-slate-800 prose-headings:text-slate-900 prose-strong:text-slate-900 prose-li:my-0.5">
+                    <div className="prose prose-sm max-w-none text-slate-800 prose-headings:text-slate-900 prose-headings:text-sm prose-strong:text-slate-900 prose-li:my-0.5">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                     </div>
 
@@ -152,14 +152,13 @@ export const AssistantPage: React.FC = () => {
                     {m.citations && m.citations.length > 0 && (
                       <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
                         <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          <FileText className="h-3.5 w-3.5" /> Source Citations
+                          <FileText className="h-3.5 w-3.5" /> Policy References
                         </div>
                         <div className="flex flex-wrap gap-2">
                           {m.citations.map((c, ci) => (
                             <div key={ci} className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs">
-                              <span className="font-mono text-[11px] font-semibold text-teal-700">{c.docId}</span>{' '}
                               <span className="font-medium text-slate-800">{c.title}</span>{' '}
-                              <span className="text-slate-400">({c.section} · {c.accessLevel})</span>
+                              <span className="text-slate-400">· {c.section}</span>
                             </div>
                           ))}
                         </div>
@@ -189,7 +188,7 @@ export const AssistantPage: React.FC = () => {
             <div className="flex justify-start">
               <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-teal-600 animate-pulse" />
-                Querying live analytics & secure knowledge base...
+                Analyzing hospital data...
               </div>
             </div>
           )}
@@ -204,7 +203,7 @@ export const AssistantPage: React.FC = () => {
           <input
             id="assistant-input"
             className="input-field bg-white"
-            placeholder="Ask about today's OPD tokens, request a chart, or ask a hospital policy question..."
+            placeholder="Ask about outpatient volume, doctor workload, department capacity, or hospital policies..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />

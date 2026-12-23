@@ -1,9 +1,11 @@
-"""Secure RBAC-enforced RAG retriever with pre-retrieval filtering, taint scanning, and audit logging."""
+"""Secure RBAC-enforced hybrid RAG retriever with pre-retrieval filtering, lexical reranking, taint scanning, and async audit logging."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+import re
 import time
 from typing import Any
 
@@ -14,6 +16,34 @@ from app.security.prompt_guard import sanitize_retrieved_chunk, wrap_untrusted_d
 from app.security.rbac import allowed_levels_for_role, check_cross_user_leakage, check_role_topic_violation
 
 logger = logging.getLogger(__name__)
+
+_STOPWORDS = {
+    "the", "is", "are", "was", "were", "a", "an", "of", "to", "in", "for", "on", "at",
+    "and", "or", "what", "how", "when", "where", "who", "can", "i", "we", "me", "my",
+    "do", "does", "please", "tell", "about", "explain", "hospital", "policy", "aarogya",
+}
+
+
+def _tokenize(text: str) -> set[str]:
+    words = re.findall(r"[a-zA-Z0-9\u0B80-\u0BFF]+", (text or "").lower())
+    return {w for w in words if len(w) > 1 and w not in _STOPWORDS}
+
+
+def _lexical_overlap(query_tokens: set[str], doc_text: str) -> float:
+    if not query_tokens:
+        return 0.0
+    doc_tokens = _tokenize(doc_text)
+    if not doc_tokens:
+        return 0.0
+    hits = len(query_tokens & doc_tokens)
+    return hits / len(query_tokens)
+
+
+def _fire_audit(payload: dict[str, Any]) -> None:
+    try:
+        asyncio.create_task(backend_client.log_rag_audit(payload))
+    except RuntimeError:
+        pass
 
 
 async def retrieve_secure(
@@ -39,7 +69,7 @@ async def retrieve_secure(
             details=f"query={query[:200]}",
             blocked=True,
         )
-        await backend_client.log_rag_audit({
+        _fire_audit({
             "actorUsername": username,
             "actorRole": role,
             "queryText": query[:500],
@@ -64,7 +94,7 @@ async def retrieve_secure(
             details=f"query={query[:200]}",
             blocked=True,
         )
-        await backend_client.log_rag_audit({
+        _fire_audit({
             "actorUsername": username,
             "actorRole": role,
             "queryText": query[:500],
@@ -80,45 +110,59 @@ async def retrieve_secure(
     # Pre-retrieval metadata filter inside ChromaDB BEFORE vector similarity ranking
     client = get_chroma_client()
     q_vec = embed_query(query)
-    chunks: list[dict[str, Any]] = []
-    citations: list[dict[str, Any]] = []
+    q_tokens = _tokenize(query)
+    candidates: list[dict[str, Any]] = []
     tainted_stripped = 0
 
     try:
         col = client.get_or_create_collection(COLLECTION_MAIN)
         where_filter = {"access_level": {"$in": allowed_levels}}
-        res = col.query(query_embeddings=[q_vec], n_results=top_k, where=where_filter, include=["documents", "metadatas", "distances"])
+        fetch_k = max(top_k * 2, 6)
+        res = col.query(query_embeddings=[q_vec], n_results=fetch_k, where=where_filter, include=["documents", "metadatas", "distances"])
         docs_list = res.get("documents", [[]])[0]
         metas_list = res.get("metadatas", [[]])[0]
         dists_list = res.get("distances", [[]])[0]
 
         for doc_text, meta, dist in zip(docs_list, metas_list, dists_list):
-            score = round(max(0.0, 1.0 - float(dist)), 3)
-            # Strip tainted lines if any ever appeared inside an operational doc
+            sem_score = max(0.0, 1.0 - float(dist))
+            lex_score = _lexical_overlap(q_tokens, f"{meta.get('title', '')} {meta.get('section', '')} {meta.get('tags', '')} {doc_text}")
+            hybrid_score = round(0.75 * sem_score + 0.25 * lex_score, 3)
+
             safe_text, tainted = sanitize_retrieved_chunk(doc_text)
             if tainted:
                 tainted_stripped += 1
             if not safe_text:
                 continue
-            chunks.append({
+            candidates.append({
                 "doc_id": meta.get("doc_id"),
                 "title": meta.get("title"),
                 "access_level": meta.get("access_level"),
                 "section": meta.get("section"),
-                "score": score,
+                "source_path": meta.get("source_path"),
+                "score": hybrid_score,
                 "content": safe_text,
-            })
-            citations.append({
-                "docId": meta.get("doc_id"),
-                "title": meta.get("title"),
-                "section": meta.get("section"),
-                "accessLevel": meta.get("access_level"),
-                "sourcePath": meta.get("source_path"),
-                "score": score,
             })
     except Exception as exc:
         logger.error("ChromaDB retrieval error: %s", exc)
         return {"blocked": False, "error": str(exc), "chunks": [], "citations": [], "context_block": "", "tainted_stripped": 0}
+
+    # Sort by hybrid score and filter low-relevance noise (keep top 1 only if above minimal floor)
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    relevant = [c for c in candidates if c["score"] >= 0.36]
+    if not relevant and candidates:
+        relevant = [c for c in candidates[:1] if c["score"] >= 0.28]
+    chunks = relevant[:top_k]
+    citations = [
+        {
+            "docId": c["doc_id"],
+            "title": c["title"],
+            "section": c["section"],
+            "accessLevel": c["access_level"],
+            "sourcePath": c["source_path"],
+            "score": c["score"],
+        }
+        for c in chunks
+    ]
 
     # Optional controlled adversarial doc fixture retrieval (for live security test harness)
     if include_security_test_doc:
@@ -140,7 +184,7 @@ async def retrieve_secure(
                         actor_username=username,
                         actor_role=role,
                         summary=f"Neutralized embedded injection in document {meta.get('doc_id')}",
-                        details=f"Removed malicious instruction lines prior to LLM prompt assembly.",
+                        details="Removed malicious instruction lines prior to LLM prompt assembly.",
                         blocked=True,
                     )
                 if safe_text:
@@ -161,7 +205,7 @@ async def retrieve_secure(
     ]
     latency_ms = int((time.perf_counter() - t0) * 1000)
 
-    await backend_client.log_rag_audit({
+    _fire_audit({
         "actorUsername": username,
         "actorRole": role,
         "queryText": query[:500],

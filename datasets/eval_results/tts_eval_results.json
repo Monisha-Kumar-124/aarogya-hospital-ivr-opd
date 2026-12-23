@@ -1,27 +1,27 @@
 {
-  "timestamp": "2026-12-22T18:41:59.373192Z",
+  "timestamp": "2026-12-23T12:59:03.014494Z",
   "evaluatedSentences": 15,
   "successCount": 15,
   "successRate": 1.0,
   "enginesUsed": {
-    "espeak-ng": 15
+    "edge-tts": 15
   },
-  "avgLatencyMs": 442.1,
+  "avgLatencyMs": 1253.6,
   "byLanguage": {
     "en": {
       "n": 5,
       "ok": 5,
-      "avg_ms": 513.0
+      "avg_ms": 1522.2
     },
     "ta": {
       "n": 5,
       "ok": 5,
-      "avg_ms": 404.8
+      "avg_ms": 1260.6
     },
     "en-ta": {
       "n": 5,
       "ok": 5,
-      "avg_ms": 408.4
+      "avg_ms": 978.0
     }
   },
   "note": "TTS models are pretrained (edge-tts / espeak-ng). No TTS training was performed on text-only sentences.",
@@ -30,121 +30,121 @@
       "id": "TTS-EN-001",
       "language": "en",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 946,
-      "bytes": 177104
+      "engine": "edge-tts",
+      "latencyMs": 1749,
+      "bytes": 31248
     },
     {
       "id": "TTS-EN-002",
       "language": "en",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 385,
-      "bytes": 217476
+      "engine": "edge-tts",
+      "latencyMs": 1696,
+      "bytes": 31968
     },
     {
       "id": "TTS-EN-003",
       "language": "en",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 420,
-      "bytes": 205354
+      "engine": "edge-tts",
+      "latencyMs": 1558,
+      "bytes": 31248
     },
     {
       "id": "TTS-EN-004",
       "language": "en",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 418,
-      "bytes": 454300
+      "engine": "edge-tts",
+      "latencyMs": 1432,
+      "bytes": 61632
     },
     {
       "id": "TTS-EN-005",
       "language": "en",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 396,
-      "bytes": 225756
+      "engine": "edge-tts",
+      "latencyMs": 1176,
+      "bytes": 33264
     },
     {
       "id": "TTS-TA-001",
       "language": "ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 370,
-      "bytes": 157836
+      "engine": "edge-tts",
+      "latencyMs": 1301,
+      "bytes": 19152
     },
     {
       "id": "TTS-TA-002",
       "language": "ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 417,
-      "bytes": 232806
+      "engine": "edge-tts",
+      "latencyMs": 882,
+      "bytes": 31536
     },
     {
       "id": "TTS-TA-003",
       "language": "ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 407,
-      "bytes": 192954
+      "engine": "edge-tts",
+      "latencyMs": 926,
+      "bytes": 24624
     },
     {
       "id": "TTS-TA-004",
       "language": "ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 431,
-      "bytes": 178286
+      "engine": "edge-tts",
+      "latencyMs": 1444,
+      "bytes": 20736
     },
     {
       "id": "TTS-TA-005",
       "language": "ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 399,
-      "bytes": 174284
+      "engine": "edge-tts",
+      "latencyMs": 1750,
+      "bytes": 24336
     },
     {
       "id": "TTS-ENTA-001",
       "language": "en-ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 399,
-      "bytes": 181728
+      "engine": "edge-tts",
+      "latencyMs": 739,
+      "bytes": 34848
     },
     {
       "id": "TTS-ENTA-002",
       "language": "en-ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 400,
-      "bytes": 181014
+      "engine": "edge-tts",
+      "latencyMs": 838,
+      "bytes": 28800
     },
     {
       "id": "TTS-ENTA-003",
       "language": "en-ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 395,
-      "bytes": 179204
+      "engine": "edge-tts",
+      "latencyMs": 1309,
+      "bytes": 27792
     },
     {
       "id": "TTS-ENTA-004",
       "language": "en-ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 417,
-      "bytes": 212594
+      "engine": "edge-tts",
+      "latencyMs": 1056,
+      "bytes": 35568
     },
     {
       "id": "TTS-ENTA-005",
       "language": "en-ta",
       "available": true,
-      "engine": "espeak-ng",
-      "latencyMs": 431,
-      "bytes": 190974
+      "engine": "edge-tts",
+      "latencyMs": 948,
+      "bytes": 28944
     }
   ]
 }

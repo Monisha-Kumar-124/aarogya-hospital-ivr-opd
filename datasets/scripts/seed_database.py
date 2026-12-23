@@ -141,6 +141,48 @@ def seed(reset: bool = False) -> None:
             cur.execute("SELECT id, session_code FROM opd_sessions")
             sess_id_map = {r["session_code"]: r["id"] for r in cur.fetchall()}
 
+            from datetime import date, datetime, timedelta
+
+            anchor = date(2026, 12, 22)
+            day_shift = (date.today() - anchor).days
+            anchor_compact = anchor.strftime("%Y%m%d")
+
+            def shift_date_str(s: str | None) -> str | None:
+                if not s:
+                    return None
+                if day_shift == 0:
+                    return s
+                try:
+                    d = date.fromisoformat(s[:10]) + timedelta(days=day_shift)
+                    return d.isoformat()
+                except Exception:
+                    return s
+
+            def shift_dt_str(s: str | None) -> str | None:
+                if not s:
+                    return None
+                if day_shift == 0:
+                    return s
+                try:
+                    sep = "T" if "T" in s else " "
+                    dt = datetime.fromisoformat(s.replace("Z", "")) + timedelta(days=day_shift)
+                    return dt.strftime(f"%Y-%m-%d{sep}%H:%M:%S")
+                except Exception:
+                    return s
+
+            def shift_token_num(tok: str | None) -> str | None:
+                if not tok or day_shift == 0:
+                    return tok
+                import re as _re
+                m = _re.match(r"^(OPD-)(\d{8})(-[A-Z]{3}-\d{3})$", tok)
+                if not m:
+                    return tok
+                try:
+                    d = datetime.strptime(m.group(2), "%Y%m%d").date() + timedelta(days=day_shift)
+                    return f"{m.group(1)}{d.strftime('%Y%m%d')}{m.group(3)}"
+                except Exception:
+                    return tok
+
             # 4. Patients
             patients = load_json("patients/patients.json")
             for p in patients:
@@ -170,7 +212,7 @@ def seed(reset: bool = False) -> None:
                         p["blood_group"] or None,
                         p["address"] or None,
                         p["edge_case_tag"],
-                        p["registered_at"],
+                        shift_dt_str(p["registered_at"]),
                     ),
                 )
             cur.execute("SELECT id, patient_code FROM patients")
@@ -188,18 +230,18 @@ def seed(reset: bool = False) -> None:
                     ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                     """,
                     (
-                        t["token_number"],
+                        shift_token_num(t["token_number"]),
                         pat_id_map[t["patient_code"]],
                         dept_id_map[t["department_code"]],
                         doc_id_map[t["doctor_employee_code"]],
                         sess_id_map[t["session_code"]],
-                        t["booking_date"],
+                        shift_date_str(t["booking_date"]),
                         t["queue_position"],
                         t["status"],
                         t["booking_source"],
                         t["cancellation_reason"] or None,
                         t["notes"] or None,
-                        t["booked_at"],
+                        shift_dt_str(t["booked_at"]),
                     ),
                 )
 
@@ -210,6 +252,9 @@ def seed(reset: bool = False) -> None:
                 if cur.fetchone():
                     continue
                 pid = pat_id_map.get(c["patient_code"]) if c.get("patient_code") else None
+                started_shifted = shift_dt_str(c["started_at"])
+                ended_shifted = shift_dt_str(c["ended_at"])
+                tok_shifted = shift_token_num(c["booked_token_number"])
                 cur.execute(
                     """
                     INSERT INTO ivr_call_sessions (
@@ -227,10 +272,10 @@ def seed(reset: bool = False) -> None:
                         c["call_status"],
                         c["verified"],
                         c["duration_seconds"],
-                        c["booked_token_number"] or None,
+                        tok_shifted or None,
                         c["error_detail"] or None,
-                        c["started_at"],
-                        c["ended_at"] or None,
+                        started_shifted,
+                        ended_shifted or None,
                     ),
                 )
                 session_pk = cur.lastrowid
@@ -240,7 +285,7 @@ def seed(reset: bool = False) -> None:
                         INSERT INTO ivr_transcript_turns (session_id, turn_index, speaker, language, stage, intent, message_text, created_at)
                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
                         """,
-                        (session_pk, idx, turn["speaker"], turn["language"], turn["stage"], turn.get("intent"), turn["text"], c["started_at"]),
+                        (session_pk, idx, turn["speaker"], turn["language"], turn["stage"], turn.get("intent"), turn["text"], started_shifted),
                     )
 
             # 7. Historical SMS logs (idempotent via checking existing count)
@@ -258,10 +303,10 @@ def seed(reset: bool = False) -> None:
                             s["message_type"],
                             s["status"],
                             s["provider"],
-                            s["token_number"] or None,
+                            shift_token_num(s["token_number"]) or None,
                             s["call_sid"] or None,
                             s["message_body"],
-                            s["sent_at"],
+                            shift_dt_str(s["sent_at"]),
                         ),
                     )
 

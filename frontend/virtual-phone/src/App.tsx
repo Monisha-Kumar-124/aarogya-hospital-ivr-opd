@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Phone, PhoneOff, Mic, MicOff, Volume2, VolumeX, Send, MessageSquare,
-  Ticket, Signal, BatteryFull, ExternalLink, HeartPulse, CheckCircle2, Play, Download,
+  Signal, BatteryFull, ExternalLink, HeartPulse, CheckCircle2, Play,
 } from 'lucide-react';
 
 interface Turn {
@@ -10,6 +10,7 @@ interface Turn {
   stage?: string;
   intent?: string;
   language?: string;
+  audio?: { available: boolean; audioBase64: string; mimeType: string; voice?: string; engine?: string } | null;
 }
 
 interface SmsItem {
@@ -22,22 +23,16 @@ interface SmsItem {
 }
 
 const STAGES = [
-  'LANGUAGE_SELECTION',
-  'PATIENT_IDENTIFICATION',
-  'OTP_VERIFICATION',
+  'RECEPTION_ASSIST',
   'PATIENT_REGISTRATION',
-  'DEPARTMENT_SELECTION',
-  'CONFIRMATION',
+  'TOKEN_CONFIRMED',
   'COMPLETED',
 ];
 
 const STAGE_LABELS: Record<string, string> = {
-  LANGUAGE_SELECTION: 'Language',
-  PATIENT_IDENTIFICATION: 'Identify',
-  OTP_VERIFICATION: 'OTP Verify',
-  PATIENT_REGISTRATION: 'Register',
-  DEPARTMENT_SELECTION: 'Department',
-  CONFIRMATION: 'Confirmed',
+  RECEPTION_ASSIST: 'Connected',
+  PATIENT_REGISTRATION: 'Patient Info',
+  TOKEN_CONFIRMED: 'Confirmed',
   COMPLETED: 'Complete',
 };
 
@@ -48,10 +43,29 @@ const KEYPAD = [
   ['*', 'CLR'], ['0', 'DEN'], ['#', 'SEND'],
 ];
 
-/**
- * Resolves '/api/...' relative to the current app directory so requests work
- * directly at /simulator/ AND behind any remote preview proxy prefix.
- */
+const ENQUIRY_CHIPS: Record<'en' | 'ta' | 'en-ta', string[]> = {
+  en: [
+    'Hospital timings',
+    'Which doctors are available in Cardiology?',
+    'Pediatrics consultation timings',
+    'Check Orthopedics queue',
+    'Book General Medicine token',
+    'Book Cardiology token',
+  ],
+  ta: [
+    'மருத்துவமனை நேரங்கள் என்ன?',
+    'இதய மருத்துவம் மருத்துவர் இருப்பு',
+    'பொது மருத்துவம் டோக்கன் பதிவு',
+    'குழந்தைகள் மருத்துவம் வரிசை நிலை',
+  ],
+  'en-ta': [
+    'Hospital timings enna?',
+    'Cardiology doctor available-aa?',
+    'General Medicine token book pannanum',
+    'Orthopedics queue evlo iruku?',
+  ],
+};
+
 function resolveApiUrl(path: string): string {
   const pathname = window.location.pathname;
   const dir = pathname.endsWith('/')
@@ -75,9 +89,11 @@ export default function App() {
   const [dtmfBuffer, setDtmfBuffer] = useState('');
   const [busy, setBusy] = useState(false);
   const [speakerOn, setSpeakerOn] = useState(true);
-  const [lastAudio, setLastAudio] = useState<{ audioBase64: string; mimeType: string } | null>(null);
+  const [lastAudio, setLastAudio] = useState<{ audioBase64: string; mimeType: string; voice?: string } | null>(null);
+  const [tokenAudio, setTokenAudio] = useState<{ audioBase64: string; mimeType: string } | null>(null);
   const [recording, setRecording] = useState(false);
   const [confirmedToken, setConfirmedToken] = useState<any>(null);
+  const [tokenAnnounced, setTokenAnnounced] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [activeTab, setActiveTab] = useState<'transcript' | 'sms'>('transcript');
 
@@ -111,7 +127,7 @@ export default function App() {
         .catch(() => {});
     };
     poll();
-    const iv = setInterval(poll, 2500);
+    const iv = setInterval(poll, 3000);
     return () => clearInterval(iv);
   }, [callSid, turns.length]);
 
@@ -119,20 +135,10 @@ export default function App() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [turns]);
 
-  const latestOtp = (() => {
-    for (let i = smsList.length - 1; i >= 0; i--) {
-      if (smsList[i].messageType === 'OTP') {
-        const m = smsList[i].messageBody.match(/\b(\d{6})\b/);
-        if (m) return m[1];
-      }
-    }
-    return null;
-  })();
-
-  const playAudioPayload = (audio: any) => {
+  const playAudioPayload = (audio: any, forcePlay = false) => {
     if (!audio?.available || !audio?.audioBase64) return;
-    setLastAudio({ audioBase64: audio.audioBase64, mimeType: audio.mimeType || 'audio/mpeg' });
-    if (!speakerOn) return;
+    setLastAudio({ audioBase64: audio.audioBase64, mimeType: audio.mimeType || 'audio/mpeg', voice: audio.voice });
+    if (!speakerOn && !forcePlay) return;
     try {
       const url = `data:${audio.mimeType || 'audio/mpeg'};base64,${audio.audioBase64}`;
       if (audioRef.current) {
@@ -150,6 +156,8 @@ export default function App() {
     setTurns([]);
     setSmsList([]);
     setConfirmedToken(null);
+    setTokenAudio(null);
+    setTokenAnnounced(false);
     setDtmfBuffer('');
     setSeconds(0);
     try {
@@ -163,7 +171,7 @@ export default function App() {
       setCallSid(data.callSid);
       setCallActive(true);
       setStage(data.stage);
-      setTurns([{ speaker: 'IVR', text: data.greeting, stage: data.stage, intent: 'GREETING', language: data.selectedLanguage }]);
+      setTurns([{ speaker: 'IVR', text: data.greeting, stage: data.stage, intent: 'GREETING', language: data.selectedLanguage, audio: data.audio }]);
       playAudioPayload(data.audio);
     } catch (e: any) {
       setErrorMsg(e.message);
@@ -196,8 +204,14 @@ export default function App() {
       const data = await res.json();
       setLanguage(data.language);
       setStage(data.stage);
-      setTurns((prev) => [...prev, { speaker: 'IVR', text: data.reply, stage: data.stage, intent: data.intent, language: data.language }]);
-      if (data.token) setConfirmedToken(data.token);
+      setTurns((prev) => [...prev, { speaker: 'IVR', text: data.reply, stage: data.stage, intent: data.intent, language: data.language, audio: data.audio }]);
+      if (data.token) {
+        setConfirmedToken(data.token);
+        if (data.tokenAnnouncedAloud) setTokenAnnounced(true);
+        if (data.audio?.available && data.audio?.audioBase64) {
+          setTokenAudio({ audioBase64: data.audio.audioBase64, mimeType: data.audio.mimeType || 'audio/mpeg' });
+        }
+      }
       if (data.callStatus && data.callStatus !== 'ACTIVE') setCallActive(false);
       playAudioPayload(data.audio);
     } catch (e: any) {
@@ -227,14 +241,6 @@ export default function App() {
       if (dtmfBuffer) sendTurn({ userText: dtmfBuffer });
       return;
     }
-    if (stage === 'OTP_VERIFICATION' || (stage === 'PATIENT_IDENTIFICATION' && !callerMobile)) {
-      const next = dtmfBuffer + key;
-      setDtmfBuffer(next);
-      if (stage === 'OTP_VERIFICATION' && next.length === 6) {
-        sendTurn({ userText: next });
-      }
-      return;
-    }
     sendTurn({ dtmfDigit: key });
   };
 
@@ -262,12 +268,18 @@ export default function App() {
           const res = await fetch(resolveApiUrl('/api/simulator/call/voice'), { method: 'POST', body: fd });
           const data = await res.json();
           if (data.transcript) {
-            setTurns((prev) => [...prev, { speaker: 'PATIENT', text: `🎤 ${data.transcript}`, stage, language }]);
+            setTurns((prev) => [...prev, { speaker: 'PATIENT', text: data.transcript, stage, language }]);
           }
           setLanguage(data.language || language);
           setStage(data.stage || stage);
-          setTurns((prev) => [...prev, { speaker: 'IVR', text: data.reply, stage: data.stage, intent: data.intent, language: data.language }]);
-          if (data.token) setConfirmedToken(data.token);
+          setTurns((prev) => [...prev, { speaker: 'IVR', text: data.reply, stage: data.stage, intent: data.intent, language: data.language, audio: data.audio }]);
+          if (data.token) {
+            setConfirmedToken(data.token);
+            if (data.tokenAnnouncedAloud) setTokenAnnounced(true);
+            if (data.audio?.available && data.audio?.audioBase64) {
+              setTokenAudio({ audioBase64: data.audio.audioBase64, mimeType: data.audio.mimeType || 'audio/mpeg' });
+            }
+          }
           playAudioPayload(data.audio);
         } catch (e: any) {
           setErrorMsg(`Voice transcription failed: ${e.message}`);
@@ -279,19 +291,19 @@ export default function App() {
       mr.start();
       setRecording(true);
     } catch {
-      setErrorMsg('Microphone unavailable or permission denied. You can type, click quick-action chips, or use the numeric keypad below.');
+      setErrorMsg('Microphone unavailable or permission denied. You can type or tap a quick prompt below.');
     }
   };
 
   const fmtTimer = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   const stageIdx = STAGES.indexOf(stage);
-  const quickDepts = (info.departments || []).slice(0, 6);
+  const chips = ENQUIRY_CHIPS[language] || ENQUIRY_CHIPS.en;
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100 flex flex-col">
       <audio ref={audioRef} className="hidden" />
 
-      {/* Header with placeholder demo helpline */}
+      {/* Clean Hospital Helpline Header */}
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -299,32 +311,27 @@ export default function App() {
               <HeartPulse className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900">Aarogya Hospital — Virtual Phone IVR Simulator</h1>
-              <p className="text-xs text-slate-500">Independent patient simulator sharing the live Spring Boot & AI backend</p>
+              <h1 className="text-base font-bold text-slate-900">Aarogya Multi-Specialty Hospital</h1>
+              <p className="text-xs text-slate-500">Patient Helpline & Outpatient Appointment Desk</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <a href="downloads/Aarogya_Hospital_IVR_OPD_Complete_Project.zip" download className="inline-flex items-center gap-1.5 rounded-lg border border-teal-700/25 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100">
-              <Download className="h-3.5 w-3.5" /> Source ZIP
-            </a>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-teal-50 border border-teal-700/20 px-3 py-1.5 text-xs font-semibold text-teal-800">
+              <Phone className="h-3.5 w-3.5" />
+              <span className="font-mono">{info.telephony?.displayNumber || '1800-XXX-XXXX'}</span>
+            </div>
             <a href="../admin/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-              Open Admin Dashboard <ExternalLink className="h-3.5 w-3.5 text-teal-700" />
+              Staff Portal <ExternalLink className="h-3.5 w-3.5 text-teal-700" />
             </a>
           </div>
-        </div>
-        <div className="bg-teal-800 text-white px-4 py-2 text-center text-xs">
-          <span className="font-semibold">Call the hospital number from your mobile phone to experience our AI-powered hospital IVR:</span>{' '}
-          <span className="font-mono font-bold tracking-wider bg-white/15 px-2 py-0.5 rounded ml-1">{info.telephony?.displayNumber || '1800-XXX-XXXX'}</span>{' '}
-          <span className="text-teal-200 ml-1">(Demo placeholder only — use the virtual phone below for live simulation)</span>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: Realistic Feature Phone Handset */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* LEFT COLUMN: Feature Phone Handset */}
         <div className="lg:col-span-4 flex flex-col items-center">
-          {/* Caller Profile Selector */}
           <div className="w-full max-w-[360px] mb-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm space-y-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Demo Caller Profile</label>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Caller Line</label>
             <select
               className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium"
               value={callerMobile}
@@ -332,7 +339,7 @@ export default function App() {
               onChange={(e) => setCallerMobile(e.target.value)}
             >
               {(info.demoProfiles || []).map((p: any) => (
-                <option key={p.label} value={p.mobile}>{p.label} ({p.mobile || 'No ID'})</option>
+                <option key={p.label} value={p.mobile}>{p.label} ({p.mobile || 'Private'})</option>
               ))}
             </select>
             <div className="flex gap-1.5">
@@ -349,7 +356,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Handset Body */}
           <div className="w-full max-w-[360px] rounded-[2rem] bg-slate-900 p-4 shadow-2xl border-4 border-slate-800">
             <div className="mx-auto mb-3 h-1.5 w-14 rounded-full bg-slate-700" />
 
@@ -363,14 +369,14 @@ export default function App() {
               <div className="flex-1 flex flex-col items-center justify-center text-center px-1 overflow-hidden">
                 {!callActive && stage === 'IDLE' ? (
                   <>
-                    <div className="text-[11px] font-semibold text-teal-900/70">READY TO DIAL</div>
-                    <div className="font-mono text-base font-bold mt-1">1800-XXX-XXXX</div>
-                    <div className="text-[11px] text-slate-700 mt-1">Caller: {callerMobile || 'Anonymous'}</div>
+                    <div className="text-[11px] font-semibold text-teal-900/70">READY TO CALL</div>
+                    <div className="font-mono text-base font-bold mt-1">{info.telephony?.displayNumber || '1800-XXX-XXXX'}</div>
+                    <div className="text-[11px] text-slate-700 mt-1">Line: {callerMobile || 'Private'}</div>
                   </>
                 ) : (
                   <>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-teal-800">
-                      {callActive ? `● CONNECTED · ${STAGE_LABELS[stage] || stage}` : 'CALL ENDED'}
+                      {callActive ? `● CONNECTED · ANANYA (RECEPTION)` : 'CALL ENDED'}
                     </div>
                     <div className="mt-1.5 text-xs font-medium text-slate-900 line-clamp-3 leading-snug">
                       {turns.length > 0 ? turns[turns.length - 1].text : 'Connecting...'}
@@ -385,9 +391,9 @@ export default function App() {
               </div>
 
               <div className="flex items-center justify-between text-[10px] text-teal-950/80 font-mono">
-                <span>{callSid || 'NO SESSION'}</span>
+                <span>{callSid || 'STANDBY'}</span>
                 {lastAudio && (
-                  <button type="button" onClick={() => playAudioPayload(lastAudio)} className="inline-flex items-center gap-0.5 underline font-semibold">
+                  <button type="button" onClick={() => playAudioPayload(lastAudio, true)} className="inline-flex items-center gap-0.5 underline font-semibold">
                     <Play className="h-2.5 w-2.5" /> Replay
                   </button>
                 )}
@@ -409,7 +415,7 @@ export default function App() {
                 onClick={toggleRecording}
                 disabled={!callActive || busy}
                 className={`flex flex-col items-center justify-center rounded-xl py-2.5 text-white transition disabled:opacity-40 ${recording ? 'bg-amber-500 animate-pulse' : 'bg-sky-700 hover:bg-sky-600'}`}
-                title="Hold / Toggle Voice Mic"
+                title="Speak to Reception"
               >
                 {recording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
                 <span className="text-[9px] font-bold mt-0.5">{recording ? 'STOP' : 'SPEAK'}</span>
@@ -427,7 +433,7 @@ export default function App() {
                 onClick={endCall}
                 disabled={!callActive}
                 className="flex flex-col items-center justify-center rounded-xl bg-rose-600 py-2.5 text-white hover:bg-rose-500 disabled:opacity-40 transition"
-                title="Disconnect"
+                title="End Call"
               >
                 <PhoneOff className="h-5 w-5" />
                 <span className="text-[9px] font-bold mt-0.5">END</span>
@@ -446,14 +452,14 @@ export default function App() {
           {errorMsg && <div className="mt-3 w-full max-w-[360px] rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-700">{errorMsg}</div>}
         </div>
 
-        {/* RIGHT COLUMN: Live IVR Console, Token Ticket, SMS Inbox */}
+        {/* RIGHT COLUMN: Conversation, Token Confirmation, SMS */}
         <div className="lg:col-span-8 space-y-5">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">IVR Workflow Progress</h2>
-              <span className="font-mono text-xs text-teal-700 font-semibold">{stage}</span>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">Call Status</h2>
+              <span className="text-xs text-teal-700 font-semibold">{STAGE_LABELS[stage] || 'Ready'}</span>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {STAGES.map((st, idx) => {
                 const active = st === stage;
                 const done = stageIdx > idx || stage === 'COMPLETED';
@@ -471,7 +477,9 @@ export default function App() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-7 w-7 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">Confirmed Backend OPD Token</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    Confirmed OPD Token {tokenAnnounced ? '· Announced Aloud' : ''}
+                  </div>
                   <div className="font-mono text-2xl font-extrabold text-emerald-950 mt-0.5">{confirmedToken.tokenNumber}</div>
                   <div className="text-sm text-emerald-900 mt-1">
                     {confirmedToken.departmentName} · {confirmedToken.doctorName}
@@ -481,8 +489,19 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              <div className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
-                <Ticket className="h-4 w-4" /> SMS Sent
+              <div className="flex flex-col gap-2">
+                {tokenAudio && (
+                  <button
+                    type="button"
+                    onClick={() => playAudioPayload({ available: true, ...tokenAudio }, true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-800 transition"
+                  >
+                    <Volume2 className="h-4 w-4" /> Replay Announcement
+                  </button>
+                )}
+                <div className="rounded-lg bg-white px-3 py-1.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200 text-center">
+                  SMS Copy Sent
+                </div>
               </div>
             </div>
           )}
@@ -493,31 +512,41 @@ export default function App() {
                 onClick={() => setActiveTab('transcript')}
                 className={`flex-1 py-3 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${activeTab === 'transcript' ? 'border-teal-700 text-teal-800 bg-white' : 'border-transparent text-slate-500'}`}
               >
-                <Phone className="h-4 w-4" /> Live Conversation Transcript ({turns.length})
+                <Phone className="h-4 w-4" /> Conversation ({turns.length})
               </button>
               <button
                 id="sim-sms-tab"
                 onClick={() => setActiveTab('sms')}
                 className={`flex-1 py-3 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${activeTab === 'sms' ? 'border-teal-700 text-teal-800 bg-white' : 'border-transparent text-slate-500'}`}
               >
-                <MessageSquare className="h-4 w-4" /> Virtual Phone SMS Inbox ({smsList.length})
+                <MessageSquare className="h-4 w-4" /> SMS Messages ({smsList.length})
               </button>
             </div>
 
             {activeTab === 'transcript' ? (
-              <div className="flex flex-col h-[420px]">
+              <div className="flex flex-col h-[430px]">
                 <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
                   {turns.length === 0 ? (
-                    <div className="h-full flex flex-col items-center justify-center text-center text-sm text-slate-400">
+                    <div className="h-full flex flex-col items-center justify-center text-center text-sm text-slate-400 max-w-md mx-auto">
                       <Phone className="h-8 w-8 mb-2 text-slate-300" />
-                      Click the green <strong>CALL</strong> button on the virtual phone to start a live IVR session.
+                      Press <strong>CALL</strong> to speak with <strong>Ananya</strong> at reception for hospital timings, doctor availability, consultation schedules, or OPD token booking.
                     </div>
                   ) : (
                     turns.map((t, i) => (
                       <div key={i} className={`flex ${t.speaker === 'PATIENT' ? 'justify-end' : 'justify-start'}`}>
                         <div className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${t.speaker === 'PATIENT' ? 'bg-teal-700 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}`}>
-                          <div className={`text-[10px] font-semibold uppercase mb-0.5 ${t.speaker === 'PATIENT' ? 'text-teal-200' : 'text-slate-400'}`}>
-                            {t.speaker} {t.intent ? `· ${t.intent}` : ''} {t.language ? `· ${t.language}` : ''}
+                          <div className={`flex items-center justify-between gap-2 text-[10px] font-semibold uppercase mb-0.5 ${t.speaker === 'PATIENT' ? 'text-teal-200' : 'text-slate-400'}`}>
+                            <span>{t.speaker === 'IVR' ? 'ANANYA · RECEPTION' : 'CALLER'}</span>
+                            {t.speaker === 'IVR' && t.audio?.available && (
+                              <button
+                                type="button"
+                                onClick={() => playAudioPayload(t.audio, true)}
+                                className="inline-flex items-center gap-0.5 text-teal-700 hover:underline"
+                                title="Play audio"
+                              >
+                                <Volume2 className="h-3 w-3" /> Play
+                              </button>
+                            )}
                           </div>
                           <div>{t.text}</div>
                         </div>
@@ -528,29 +557,27 @@ export default function App() {
                 </div>
 
                 <div className="border-t border-slate-200 bg-white p-3 space-y-2.5">
-                  {/* Contextual One-Click Quick Action Chips */}
                   {callActive && (
                     <div className="flex flex-wrap gap-1.5">
-                      {stage === 'LANGUAGE_SELECTION' && (
-                        <>
-                          <button type="button" disabled={busy} onClick={() => sendTurn({ dtmfDigit: '1' })} className="rounded-full border border-teal-700/25 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100">1 · English</button>
-                          <button type="button" disabled={busy} onClick={() => sendTurn({ dtmfDigit: '2' })} className="rounded-full border border-teal-700/25 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100">2 · தமிழ்</button>
-                          <button type="button" disabled={busy} onClick={() => sendTurn({ dtmfDigit: '3' })} className="rounded-full border border-teal-700/25 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100">3 · Tanglish</button>
-                        </>
-                      )}
-                      {stage === 'OTP_VERIFICATION' && latestOtp && (
-                        <button type="button" disabled={busy} onClick={() => sendTurn({ userText: latestOtp })} className="rounded-full border border-emerald-600/30 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
-                          Verify Mock OTP: {latestOtp}
-                        </button>
-                      )}
-                      {stage === 'DEPARTMENT_SELECTION' && quickDepts.map((d: any) => (
-                        <button key={d.code} type="button" disabled={busy} onClick={() => sendTurn({ userText: `${d.name} token` })} className="rounded-full border border-sky-600/25 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 hover:bg-sky-100">
-                          {d.name}
+                      {chips.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          disabled={busy}
+                          onClick={() => sendTurn({ userText: prompt })}
+                          className="rounded-full border border-teal-700/20 bg-teal-50/70 px-3 py-1 text-xs font-medium text-teal-800 hover:bg-teal-100 transition"
+                        >
+                          {prompt}
                         </button>
                       ))}
-                      {stage === 'CONFIRMATION' && (
-                        <button type="button" disabled={busy} onClick={endCall} className="rounded-full border border-rose-600/25 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                          End Call
+                      {stage === 'PATIENT_REGISTRATION' && (
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => sendTurn({ userText: 'Name Ravi Kumar, age 32, male' })}
+                          className="rounded-full border border-sky-600/25 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 hover:bg-sky-100"
+                        >
+                          Sample: Ravi Kumar, 32, male
                         </button>
                       )}
                     </div>
@@ -563,7 +590,7 @@ export default function App() {
                     <input
                       id="sim-text-input"
                       className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15"
-                      placeholder={callActive ? 'Type reply (English, தமிழ், or Tanglish) — e.g., OTP or "Cardiology token"...' : 'Press CALL on the virtual phone first'}
+                      placeholder={callActive ? 'Ask about timings, doctors, queues, or book an OPD token...' : 'Press CALL to connect to reception'}
                       value={textInput}
                       disabled={!callActive || busy}
                       onChange={(e) => setTextInput(e.target.value)}
@@ -580,17 +607,17 @@ export default function App() {
                 </div>
               </div>
             ) : (
-              <div className="h-[420px] overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+              <div className="h-[430px] overflow-y-auto p-4 space-y-3 bg-slate-50/50">
                 {smsList.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-sm text-slate-400">
-                    Mock OTP and token confirmation SMS messages will appear here during your call.
+                    Token confirmation and cancellation SMS copies will appear here.
                   </div>
                 ) : (
                   smsList.map((s) => (
                     <div key={s.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="font-bold text-teal-800">{s.messageType.replace(/_/g, ' ')}</span>
-                        <span className="rounded bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10px] font-semibold">{s.status} · mock</span>
+                        <span className="rounded bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10px] font-semibold">{s.status}</span>
                       </div>
                       <p className="text-sm text-slate-800 font-medium">{s.messageBody}</p>
                       <div className="mt-1 text-[11px] text-slate-400">{new Date(s.sentAt).toLocaleTimeString()}</div>
@@ -602,6 +629,10 @@ export default function App() {
           </div>
         </div>
       </main>
+
+      <footer className="py-3 text-center text-[11px] text-slate-400 border-t border-slate-200/70 bg-white/60">
+        Aarogya Multi-Specialty Hospital · Simulated Patient Helpline (Mock Environment)
+      </footer>
     </div>
   );
 }

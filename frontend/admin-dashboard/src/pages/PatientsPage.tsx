@@ -49,7 +49,7 @@ export const PatientsPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Patient Management</h1>
-          <p className="text-sm text-slate-500">{total} synthetic patient records · role-based mobile masking enforced.</p>
+          <p className="text-sm text-slate-500">{total} registered patient records · contact masking enabled for standard staff.</p>
         </div>
         <button onClick={() => setShowNew(true)} className="btn-primary">
           <Plus className="h-4 w-4" /> Register Patient
@@ -60,7 +60,7 @@ export const PatientsPage: React.FC = () => {
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-          <input className="input-field pl-9" placeholder="Search name, PAT code, mobile, or DEMO-ABHA..." value={search} onChange={(e) => { setPage(0); setSearch(e.target.value); }} />
+          <input className="input-field !pl-9" placeholder="Search name, patient ID, mobile, or ABHA..." value={search} onChange={(e) => { setPage(0); setSearch(e.target.value); }} />
         </div>
         <select className="input-field w-auto" value={status} onChange={(e) => { setPage(0); setStatus(e.target.value); }}>
           <option value="">All Statuses</option>
@@ -178,7 +178,7 @@ export const PatientsPage: React.FC = () => {
             <input className="input-field" placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
             <label className="flex items-center gap-2 text-xs text-slate-700">
               <input type="checkbox" checked={form.abhaLinked} onChange={(e) => setForm({ ...form, abhaLinked: e.target.checked })} />
-              Link optional placeholder ABHA ID (DEMO-ABHA-XXXX-XXXX)
+              Link optional ABHA Health ID
             </label>
             {form.abhaLinked && <input className="input-field font-mono" placeholder="DEMO-ABHA-9999-1234" value={form.abhaId} onChange={(e) => setForm({ ...form, abhaId: e.target.value })} />}
             {msg && <div className="text-xs text-rose-600">{msg}</div>}

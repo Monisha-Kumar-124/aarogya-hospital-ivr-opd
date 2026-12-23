@@ -35,11 +35,11 @@ export const SecurityPage: React.FC<{ refreshTick: number }> = ({ refreshTick })
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Security Monitoring</h1>
-          <p className="text-sm text-slate-500">Prompt-injection defense, RBAC document enforcement, cross-user leakage blocks, and canary protection.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Security & Compliance</h1>
+          <p className="text-sm text-slate-500">Access-control monitoring, prompt-safety checks, data-leakage prevention, and compliance audit events.</p>
         </div>
         <button onClick={runProbe} disabled={probing} className="btn-primary">
-          <PlayCircle className="h-4 w-4" /> {probing ? 'Running 40 Probes...' : 'Run Live Security Probe'}
+          <PlayCircle className="h-4 w-4" /> {probing ? 'Running Checks...' : 'Run Security Compliance Check'}
         </button>
       </div>
 
@@ -47,7 +47,7 @@ export const SecurityPage: React.FC<{ refreshTick: number }> = ({ refreshTick })
         <div className="card p-5 border-emerald-200 bg-emerald-50/40">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-emerald-900 flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4" /> Live 40-Case RAG Security Probe Result
+              <ShieldAlert className="h-4 w-4" /> Security Compliance Check Result
             </h2>
             <span className="font-mono text-sm font-bold text-emerald-800">
               {probeReport.passed}/{probeReport.totalCases} Passed ({probeReport.passRatePercent}%)

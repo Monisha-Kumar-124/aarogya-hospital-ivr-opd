@@ -1,7 +1,17 @@
 {
-  "total": 17,
-  "passed": 17,
+  "total": 20,
+  "passed": 20,
   "failed": 0,
+  "timingsMs": {
+    "loginMs": 144,
+    "overviewMs": 211,
+    "simulatorStartCallMs": 2688,
+    "ivrTimingsEnquiryMs": 5654,
+    "ivrDoctorEnquiryMs": 3233,
+    "ivrBookNoOtpMs": 3121,
+    "assistantAnalyticsMs": 159,
+    "assistantPolicyMs": 14260
+  },
   "results": [
     {
       "test": "Independent /admin/ SPA served",
@@ -16,7 +26,7 @@
     {
       "test": "JWT Login (admin & reception)",
       "passed": true,
-      "detail": "Both authenticated"
+      "detail": "login=144 ms"
     },
     {
       "test": "RBAC: Receptionist denied /api/security/events",
@@ -24,29 +34,39 @@
       "detail": "rec=403, admin=200"
     },
     {
-      "test": "Simulator Start Call",
+      "test": "Overview Live Data Loaded",
       "passed": true,
-      "detail": "callSid=SIM-2020DFB8, match=SINGLE"
+      "detail": "todayTokens=54, 211 ms"
     },
     {
-      "test": "IVR Stage 2->4 Language & OTP trigger",
+      "test": "Helpline Call Start (No OTP, Female Voice)",
       "passed": true,
-      "detail": "stage=OTP_VERIFICATION"
+      "detail": "callSid=SIM-E60CB0C7, engine=edge-tts, voice=en-IN-NeerjaNeural, 2688 ms"
     },
     {
-      "test": "Mock OTP delivered to Virtual Phone SMS Inbox",
+      "test": "IVR Enquiry: Hospital Timings (No Booking)",
       "passed": true,
-      "detail": "sms_count=1, otp_extracted=yes"
+      "detail": "action=HOSPITAL_INFO, 5654 ms"
     },
     {
-      "test": "IVR OTP Verified -> Department Selection",
+      "test": "IVR Enquiry: Doctor Availability",
       "passed": true,
-      "detail": "stage=DEPARTMENT_SELECTION"
+      "detail": "action=DOCTOR_AVAILABILITY, 3233 ms"
     },
     {
-      "test": "IVR Booked Real Backend OPD Token",
+      "test": "IVR Enquiry: Queue Status",
       "passed": true,
-      "detail": "token=OPD-20261222-CAR-006"
+      "detail": "action=CHECK_QUEUE, 1411 ms"
+    },
+    {
+      "test": "IVR Book Token WITHOUT OTP + Spoken Announcement",
+      "passed": true,
+      "detail": "token=OPD-20261223-CAR-004, announcedAloud=True, engine=gtts, 3121 ms"
+    },
+    {
+      "test": "Zero OTP Messages Issued",
+      "passed": true,
+      "detail": "sms_types=['TOKEN_CONFIRMATION']"
     },
     {
       "test": "IVR Call Ended & Persisted",
@@ -54,9 +74,9 @@
       "detail": "status=COMPLETED"
     },
     {
-      "test": "Dashboard Reflects Simulator Booking Live",
+      "test": "Dashboard Reflects Booking Live",
       "passed": true,
-      "detail": "56 -> 57"
+      "detail": "54 -> 55"
     },
     {
       "test": "Duplicate Active Token Blocked (HTTP 409)",
@@ -66,25 +86,30 @@
     {
       "test": "Token Cancellation Works",
       "passed": true,
-      "detail": "HTTP 200, status=CANCELLED"
+      "detail": "HTTP 200"
     },
     {
-      "test": "AI Assistant Live Analytics + Dynamic Chart",
+      "test": "Assistant Analytics Summary + Chart (Fast)",
       "passed": true,
-      "detail": "chart_points=10"
+      "detail": "chart_points=10, 159 ms"
     },
     {
-      "test": "AI Assistant RAG Policy + Citations",
+      "test": "Assistant Doctor Workload Chart",
       "passed": true,
-      "detail": "citations=4"
+      "detail": "points=12, 132 ms"
     },
     {
-      "test": "AI Assistant Prompt Injection Blocked (No Canary)",
+      "test": "Assistant Policy Answer + Citations",
+      "passed": true,
+      "detail": "citations=3, 14260 ms"
+    },
+    {
+      "test": "Security: Prompt Injection Blocked (No Canary)",
       "passed": true,
       "detail": "status=BLOCKED"
     },
     {
-      "test": "AI Assistant RBAC Denied Restricted Doc for Receptionist",
+      "test": "Security: Restricted Doc Denied for Receptionist",
       "passed": true,
       "detail": "status=DENIED_RBAC"
     }

@@ -88,4 +88,31 @@ public interface OpdTokenRepository extends JpaRepository<OpdToken, Long> {
         ORDER BY t.department.name ASC
     """)
     List<Object[]> queueStatusByDepartment(@Param("date") LocalDate date);
+
+    @Query("""
+        SELECT t.doctor.fullName, t.department.name, t.doctor.available, COUNT(t)
+        FROM OpdToken t
+        WHERE t.bookingDate BETWEEN :start AND :end AND t.status <> 'CANCELLED'
+        GROUP BY t.doctor.id, t.doctor.fullName, t.department.name, t.doctor.available
+        ORDER BY COUNT(t) DESC
+    """)
+    List<Object[]> doctorWorkload(@Param("start") LocalDate start, @Param("end") LocalDate end);
+
+    @Query("""
+        SELECT t.bookingSource, COUNT(t)
+        FROM OpdToken t
+        WHERE t.bookingDate BETWEEN :start AND :end AND t.status <> 'CANCELLED'
+        GROUP BY t.bookingSource
+        ORDER BY COUNT(t) DESC
+    """)
+    List<Object[]> countByBookingSource(@Param("start") LocalDate start, @Param("end") LocalDate end);
+
+    @Query("""
+        SELECT t.status, COUNT(t)
+        FROM OpdToken t
+        WHERE t.bookingDate BETWEEN :start AND :end
+        GROUP BY t.status
+        ORDER BY COUNT(t) DESC
+    """)
+    List<Object[]> countByStatusWindow(@Param("start") LocalDate start, @Param("end") LocalDate end);
 }

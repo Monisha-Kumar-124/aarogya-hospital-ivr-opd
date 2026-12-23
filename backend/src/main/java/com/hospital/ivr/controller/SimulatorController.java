@@ -35,11 +35,11 @@ public class SimulatorController {
                 "telephony", telephonyService.getStatus(),
                 "departments", ivrService.listLiveDepartments(),
                 "demoProfiles", List.of(
-                        Map.of("label", "Existing Patient (w/ ABHA)", "mobile", "+91-90000-00001", "language", "en", "note", "Aravind Krishnan"),
-                        Map.of("label", "Existing Patient (No ABHA, Tamil)", "mobile", "+91-90000-00181", "language", "ta", "note", "Meenakshi Sundaram"),
-                        Map.of("label", "Shared Family Mobile (2 Patients)", "mobile", "+91-90000-00901", "language", "en-ta", "note", "Shared mobile edge case"),
-                        Map.of("label", "New Unregistered Caller", "mobile", "+91-90000-00988", "language", "en", "note", "Triggers registration flow"),
-                        Map.of("label", "Missing Caller ID", "mobile", "", "language", "en", "note", "Anonymous call edge case")
+                        Map.of("label", "Existing Patient (English · ABHA Linked)", "mobile", "+91-90000-00001", "language", "en", "note", "Aravind Krishnan"),
+                        Map.of("label", "Existing Patient (Tamil)", "mobile", "+91-90000-00181", "language", "ta", "note", "Meenakshi Sundaram"),
+                        Map.of("label", "Family Shared Mobile (Tanglish)", "mobile", "+91-90000-00901", "language", "en-ta", "note", "Shared household number"),
+                        Map.of("label", "New Caller (First Visit)", "mobile", "+91-90000-00988", "language", "en", "note", "New patient registration"),
+                        Map.of("label", "Private Number (No Caller ID)", "mobile", "", "language", "en", "note", "Number not detected")
                 )
         );
     }

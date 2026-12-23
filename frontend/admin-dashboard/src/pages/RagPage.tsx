@@ -39,12 +39,12 @@ export const RagPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">RAG Monitoring</h1>
-          <p className="text-sm text-slate-500">ChromaDB knowledge base documents, classification levels, and audited retrieval logs.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Knowledge Base</h1>
+          <p className="text-sm text-slate-500">Hospital policies, operating procedures, classification levels, and query audit history.</p>
         </div>
         {user?.role === 'SUPER_ADMIN' && (
           <button onClick={reindex} disabled={indexing} className="btn-primary">
-            <RefreshCw className={`h-4 w-4 ${indexing ? 'animate-spin' : ''}`} /> {indexing ? 'Indexing...' : 'Re-Index Knowledge Base'}
+            <RefreshCw className={`h-4 w-4 ${indexing ? 'animate-spin' : ''}`} /> {indexing ? 'Updating...' : 'Refresh Index'}
           </button>
         )}
       </div>
@@ -53,12 +53,12 @@ export const RagPage: React.FC = () => {
 
       <div className="card overflow-hidden">
         <div className="border-b border-slate-100 px-5 py-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2"><BookOpen className="h-4 w-4 text-teal-700" /> Indexed Knowledge Base ({filteredDocs.length})</h2>
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2"><BookOpen className="h-4 w-4 text-teal-700" /> Policy Documents ({filteredDocs.length})</h2>
           <select className="input-field w-auto py-1 text-xs" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
             <option value="">All Access Levels</option>
-            <option value="public">public</option>
-            <option value="internal">internal</option>
-            <option value="restricted">restricted</option>
+            <option value="public">Public</option>
+            <option value="internal">Internal</option>
+            <option value="restricted">Restricted</option>
           </select>
         </div>
         <div className="overflow-x-auto max-h-96 overflow-y-auto">
@@ -70,7 +70,7 @@ export const RagPage: React.FC = () => {
                 <th className="th-cell">Category</th>
                 <th className="th-cell">Access Level</th>
                 <th className="th-cell">Department</th>
-                <th className="th-cell">Your Access</th>
+                <th className="th-cell">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -81,7 +81,7 @@ export const RagPage: React.FC = () => {
                   <td className="td-cell text-xs">{d.category}</td>
                   <td className="td-cell"><StatusBadge value={d.accessLevel} /></td>
                   <td className="td-cell text-xs">{d.department}</td>
-                  <td className="td-cell text-xs font-semibold">{d.accessibleToRole ? <span className="text-emerald-700">Allowed</span> : <span className="text-rose-600">Blocked (RBAC)</span>}</td>
+                  <td className="td-cell text-xs font-semibold">{d.accessibleToRole ? <span className="text-emerald-700">Available</span> : <span className="text-rose-600">Restricted</span>}</td>
                 </tr>
               ))}
             </tbody>

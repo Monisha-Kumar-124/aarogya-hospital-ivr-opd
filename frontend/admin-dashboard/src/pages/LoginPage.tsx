@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { HeartPulse, Lock, User, ExternalLink } from 'lucide-react';
 import { resolveApiUrl, setSession } from '../lib/api';
 
-const DEMO_ACCOUNTS = [
-  { label: 'Super Admin', username: 'admin', password: 'Admin@123', desc: 'Full access incl. restricted KB' },
-  { label: 'Hospital Admin', username: 'ops_admin', password: 'OpsAdmin@123', desc: 'Analytics, OPD, internal KB' },
-  { label: 'Receptionist', username: 'reception', password: 'Reception@123', desc: 'Patients, tokens, public KB' },
-  { label: 'Security Auditor', username: 'auditor', password: 'Auditor@123', desc: 'RAG, security probes, audits' },
+const STAFF_PROFILES = [
+  { label: 'Super Admin', username: 'admin', password: 'Admin@123', desc: 'Full hospital operations access' },
+  { label: 'Hospital Admin', username: 'ops_admin', password: 'OpsAdmin@123', desc: 'Analytics, OPD & internal docs' },
+  { label: 'Receptionist', username: 'reception', password: 'Reception@123', desc: 'Patients, tokens & front desk' },
+  { label: 'Compliance Officer', username: 'auditor', password: 'Auditor@123', desc: 'Security audits & policies' },
 ];
 
 export const LoginPage: React.FC = () => {
@@ -42,7 +42,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {/* Left Clinical Brand Panel */}
         <div className="flex flex-col justify-between bg-teal-800 p-8 text-white">
@@ -53,21 +53,21 @@ export const LoginPage: React.FC = () => {
               </div>
               <div>
                 <h1 className="text-lg font-bold tracking-tight">Aarogya Multi-Specialty</h1>
-                <p className="text-xs text-teal-200">AI-Powered Hospital IVR & OPD System</p>
+                <p className="text-xs text-teal-200">Hospital Operations & OPD Portal</p>
               </div>
             </div>
             <h2 className="text-2xl font-bold leading-snug tracking-tight mb-3">
-              Unified Administration, Analytics & Secure RAG
+              Outpatient Operations, Scheduling & Patient Helpline
             </h2>
             <p className="text-sm text-teal-100 leading-relaxed">
-              Monitor live patient queues, multilingual English/Tamil IVR calls, mock SMS notifications, and RBAC-protected hospital knowledge retrieval in real time.
+              Manage patient queues, multilingual reception calls, OPD token scheduling, doctor rosters, and hospital policy guidelines from one place.
             </p>
           </div>
           <div className="mt-8 rounded-xl bg-white/10 p-4 text-xs text-teal-50 space-y-2">
-            <div className="font-semibold">Patient Simulator Available Separately</div>
-            <p className="text-teal-200">Test a complete voice & keypad OPD booking call without logging in here.</p>
+            <div className="font-semibold">Patient Helpline Interface</div>
+            <p className="text-teal-200">Place a call to check doctor timings, hospital hours, or book an OPD token.</p>
             <a href="../simulator/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-white underline underline-offset-4">
-              Launch Virtual Phone Simulator <ExternalLink className="h-3.5 w-3.5" />
+              Open Patient Call Desk <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -75,7 +75,7 @@ export const LoginPage: React.FC = () => {
         {/* Right Form Panel */}
         <div className="p-8">
           <h2 className="text-xl font-bold text-slate-900">Staff Sign In</h2>
-          <p className="mt-1 text-sm text-slate-500">Enter your hospital credentials to access the dashboard.</p>
+          <p className="mt-1 text-sm text-slate-500">Enter your hospital credentials to continue.</p>
 
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div>
@@ -100,10 +100,10 @@ export const LoginPage: React.FC = () => {
 
           <div className="mt-6 border-t border-slate-100 pt-5">
             <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Development Demo Accounts (Quick Fill)
+              Staff Access Profiles
             </div>
             <div className="grid grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map((acc) => (
+              {STAFF_PROFILES.map((acc) => (
                 <button
                   key={acc.username}
                   type="button"
@@ -118,6 +118,7 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
       </div>
+      <p className="mt-6 text-[11px] text-slate-400">Aarogya Multi-Specialty Hospital · Simulated Portal (Mock Environment)</p>
     </div>
   );
 };

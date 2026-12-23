@@ -65,7 +65,7 @@ export const TokensPage: React.FC<{ refreshTick: number }> = ({ refreshTick }) =
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">OPD Token Management</h1>
-          <p className="text-sm text-slate-500">{total} tokens · concurrency-safe queue numbering with duplicate booking protection.</p>
+          <p className="text-sm text-slate-500">{total} tokens · live outpatient queue and duplicate-booking safeguards active.</p>
         </div>
         <button onClick={() => setShowBook(true)} className="btn-primary">
           <Plus className="h-4 w-4" /> Book OPD Token
@@ -75,7 +75,7 @@ export const TokensPage: React.FC<{ refreshTick: number }> = ({ refreshTick }) =
       <div className="card p-4 flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-          <input className="input-field pl-9" placeholder="Search token number or patient name..." value={search} onChange={(e) => { setPage(0); setSearch(e.target.value); }} />
+          <input className="input-field !pl-9" placeholder="Search token number or patient name..." value={search} onChange={(e) => { setPage(0); setSearch(e.target.value); }} />
         </div>
         <select className="input-field w-auto" value={deptCode} onChange={(e) => { setPage(0); setDeptCode(e.target.value); }}>
           <option value="">All Departments</option>

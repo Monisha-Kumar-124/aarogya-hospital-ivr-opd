@@ -43,7 +43,7 @@ services:
     container_name: hospital-ollama
     restart: unless-stopped
     environment:
-      OLLAMA_KEEP_ALIVE: "10m"
+      OLLAMA_KEEP_ALIVE: "30m"
       OLLAMA_NUM_PARALLEL: "1"
     volumes:
       - ollama_models:/root/.ollama
@@ -100,7 +100,7 @@ services:
       TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER:-}
       EXOTEL_CALLER_ID: ${EXOTEL_CALLER_ID:-}
     ports:
-      - "${BACKEND_PORT:-8080}:8080"
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8080/actuator/health || exit 1"]
       interval: 10s
@@ -153,9 +153,10 @@ services:
       CHROMA_HOST: chromadb
       CHROMA_PORT: 8000
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
-      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_MODEL: ${WHISPER_MODEL:-large-v3-turbo}
       WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
       WHISPER_CPU_THREADS: ${WHISPER_CPU_THREADS:-4}
+      PRELOAD_MODELS: ${PRELOAD_MODELS:-true}
       TTS_EN_VOICE: ${TTS_EN_VOICE:-en-IN-NeerjaNeural}
       TTS_TA_VOICE: ${TTS_TA_VOICE:-ta-IN-PallaviNeural}
       DATASETS_DIR: /datasets
@@ -167,7 +168,7 @@ services:
       - hf_cache:/models/hf
       - whisper_cache:/models/whisper
     ports:
-      - "${AI_SERVICE_PORT:-8000}:8000"
+      - "127.0.0.1:${AI_SERVICE_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
       interval: 15s

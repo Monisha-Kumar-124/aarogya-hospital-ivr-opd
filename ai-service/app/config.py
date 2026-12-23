@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     chroma_host: str = "chromadb"
     chroma_port: int = 8000
     embedding_model: str = "intfloat/multilingual-e5-base"
-    whisper_model: str = "small"
+    whisper_model: str = "large-v3-turbo"
     whisper_compute_type: str = "int8"
     whisper_cpu_threads: int = 4
     whisper_cache_dir: str = "/models/whisper"
@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     datasets_dir: str = "/datasets"
     eval_results_dir: str = "/datasets/eval_results"
     auto_ingest_kb: bool = True
-    preload_models: bool = False
+    preload_models: bool = True
 
     class Config:
         env_file = ".env"

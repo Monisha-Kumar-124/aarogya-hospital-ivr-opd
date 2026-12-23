@@ -34,11 +34,11 @@ public class DashboardController {
         String u = auditService.currentUsername();
         String r = auditService.currentRole();
         Map<String, Object> resp = new LinkedHashMap<>();
-        resp.put("kpis", analyticsService.executeTemplate("TODAY_OVERVIEW", 1, u, r).get("data"));
-        resp.put("departmentLoad", analyticsService.executeTemplate("DEPARTMENT_LOAD", 30, u, r).get("series"));
-        resp.put("tokenTrend", analyticsService.executeTemplate("DAILY_TOKEN_TREND", 30, u, r).get("series"));
-        resp.put("ivrLanguages", analyticsService.executeTemplate("IVR_LANGUAGE_DISTRIBUTION", 30, u, r).get("series"));
-        resp.put("queueStatus", analyticsService.executeTemplate("QUEUE_STATUS_BY_DEPARTMENT", 1, u, r).get("series"));
+        resp.put("kpis", analyticsService.executeTemplate("TODAY_OVERVIEW", 1, u, r, false).get("data"));
+        resp.put("departmentLoad", analyticsService.executeTemplate("DEPARTMENT_LOAD", 30, u, r, false).get("series"));
+        resp.put("tokenTrend", analyticsService.executeTemplate("DAILY_TOKEN_TREND", 30, u, r, false).get("series"));
+        resp.put("ivrLanguages", analyticsService.executeTemplate("IVR_LANGUAGE_DISTRIBUTION", 30, u, r, false).get("series"));
+        resp.put("queueStatus", analyticsService.executeTemplate("QUEUE_STATUS_BY_DEPARTMENT", 1, u, r, false).get("series"));
 
         List<Map<String, Object>> liveQueue = tokenRepository
                 .findByBookingDateAndStatusInOrderByQueuePositionAsc(LocalDate.now(), List.of("BOOKED", "CHECKED_IN", "IN_CONSULTATION"))

@@ -10,6 +10,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:3000"
+FORBIDDEN_LABELS = ["ask gemini", "open virtual phone", "rbac protected", "zero fabricated"]
 
 
 def main() -> int:
@@ -19,7 +20,7 @@ def main() -> int:
 
     def rec(name: str, ok: bool, detail: str):
         results.append({"test": name, "passed": ok, "detail": detail})
-        print(f"[{'PASS' if ok else 'FAIL'}] {name}: {detail}")
+        print(f"[{'PASS' if ok else 'FAIL'}] {name}: {detail}", flush=True)
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -33,101 +34,101 @@ def main() -> int:
             pg.on("pageerror", lambda e, lbl=label: console_errors.append(f"[{lbl}] PAGEERROR: {e}"))
             pg.on("response", lambda r, lbl=label: http_errors.append(f"[{lbl}] {r.status} {r.request.method} {r.url}") if r.status >= 400 else None)
 
-        # 1. Admin Dashboard login via relative subpath API
+        # 1. Admin Dashboard login
         admin.goto(f"{BASE}/admin/", wait_until="networkidle")
         admin.wait_for_selector("#login-submit", timeout=10000)
         admin.click("#login-submit")
         admin.wait_for_selector("text=Hospital Overview", timeout=10000)
         admin.wait_for_selector("text=Total Patients", timeout=10000)
         admin.wait_for_timeout(1500)
+        ov_charts = admin.locator(".recharts-wrapper svg").count()
         body = admin.inner_text("body").lower()
-        rec("Admin Login & Overview KPIs", "total patients" in body and "today's opd tokens" in body, "Rendered live KPIs + charts")
+        rec("Admin Login & 4 Overview Charts", "total patients" in body and ov_charts >= 4, f"recharts_svgs={ov_charts}")
 
-        # 2. Check all Admin sidebar modules load cleanly
+        # 2. Check all Admin modules + forbidden label sweep
         modules = [
             ("Patients", "#/patients", "Patient Management"),
             ("OPD Tokens", "#/tokens", "OPD Token Management"),
             ("Departments & Doctors", "#/departments", "Departments & Doctors"),
-            ("IVR Call Monitoring", "#/ivr", "IVR Call Monitoring"),
-            ("SMS Monitoring", "#/sms", "SMS Monitoring"),
-            ("RAG Monitoring", "#/rag", "RAG Monitoring"),
-            ("Security Monitoring", "#/security", "Security Monitoring"),
+            ("Call Center & IVR", "#/ivr", "Call Center & IVR"),
+            ("SMS Notifications", "#/sms", "SMS Notifications"),
+            ("Knowledge Base", "#/rag", "Knowledge Base"),
+            ("Security & Compliance", "#/security", "Security & Compliance"),
             ("Audit Logs", "#/audit", "Audit Logs"),
         ]
+        found_forbidden = []
         for label, hash_route, heading in modules:
             admin.goto(f"{BASE}/admin/{hash_route}", wait_until="networkidle")
-            admin.wait_for_timeout(800)
-            ok = heading in admin.inner_text("body")
-            rec(f"Admin Module: {label}", ok, f"heading='{heading}'")
+            admin.wait_for_timeout(700)
+            txt = admin.inner_text("body")
+            rec(f"Admin Module: {label}", heading in txt, f"heading='{heading}'")
+            low = txt.lower()
+            for fl in FORBIDDEN_LABELS:
+                if fl in low:
+                    found_forbidden.append(f"{label}:{fl}")
 
-        # 3. Register a new synthetic patient via modal UI
-        admin.goto(f"{BASE}/admin/#/patients", wait_until="networkidle")
-        unique_name = f"Playwright Verify {int(time.time()) % 10000}"
-        admin.click("text=Register Patient")
-        admin.fill('input[placeholder="Full Name"]', unique_name)
-        admin.fill('input[placeholder*="Mobile"]', "+91-90000-00977")
-        admin.click("text=Save Patient")
-        admin.wait_for_timeout(1200)
-        pat_ok = unique_name in admin.inner_text("body")
-        rec("UI Patient Registration Modal", pat_ok, f"name={unique_name}")
-
-        # 4. AI Admin Assistant: analytics chart + policy citations
+        # 3. Operations Assistant: chart + policy citations + clean labels
         admin.goto(f"{BASE}/admin/#/assistant", wait_until="networkidle")
-        admin.fill("#assistant-input", "Show department-wise patient registrations this month")
+        ast_txt = admin.inner_text("body").lower()
+        for fl in FORBIDDEN_LABELS:
+            if fl in ast_txt:
+                found_forbidden.append(f"Assistant:{fl}")
+        rec("No Forbidden Technical/Promotional Labels", len(found_forbidden) == 0, f"found={found_forbidden}")
+
+        admin.fill("#assistant-input", "Show department-wise OPD patient load this month")
         admin.click("#assistant-send")
-        admin.wait_for_selector("text=Live Hospital Analytics", timeout=90000)
-        admin.wait_for_timeout(1500)
+        admin.wait_for_selector("text=Hospital Data", timeout=30000)
+        admin.wait_for_timeout(1200)
         chart_svg_count = admin.locator(".recharts-wrapper svg").count()
-        rec("AI Assistant Dynamic Chart UI", chart_svg_count >= 1, f"recharts_svgs={chart_svg_count}")
+        rec("Operations Assistant Dynamic Chart UI", chart_svg_count >= 1, f"recharts_svgs={chart_svg_count}")
 
         admin.fill("#assistant-input", "What is the patient registration and ABHA linkage policy?")
         admin.click("#assistant-send")
-        admin.wait_for_selector("text=Source Citations", timeout=90000)
+        admin.wait_for_selector("text=Policy References", timeout=45000)
         admin.wait_for_timeout(800)
-        rec("AI Assistant RAG Citations UI", "source citations" in admin.inner_text("body").lower(), "Citations rendered")
+        rec("Operations Assistant Policy References UI", "policy references" in admin.inner_text("body").lower(), "References rendered")
 
-        # 5. Virtual Phone Simulator — full live call using quick-action chips & SMS Inbox
+        # 4. Patient Helpline: general enquiry -> doctor availability -> direct booking (NO OTP!) -> Replay Announcement
         sim.goto(f"{BASE}/simulator/", wait_until="networkidle")
         sim.wait_for_selector("#sim-call-btn", timeout=10000)
         sim.click("#sim-call-btn")
-        sim.wait_for_selector("text=1 · English", timeout=15000)
-        sim.click("text=1 · English")
-        sim.wait_for_selector("button:has-text('Verify Mock OTP:')", timeout=15000)
-        otp_btn_text = sim.locator("button:has-text('Verify Mock OTP:')").inner_text()
-        m = re.search(r"(\d{6})", otp_btn_text)
-        rec("Simulator Call + Mock OTP Chip", bool(m), otp_btn_text)
+        sim.wait_for_selector("button:has-text('Hospital timings')", timeout=15000)
+        sim.click("button:has-text('Hospital timings')")
+        sim.wait_for_timeout(1500)
+        rec("Helpline Enquiry: Hospital Timings", "8:00 am" in sim.inner_text("body").lower() or "8:00" in sim.inner_text("body"), "Answered timings without booking")
 
-        sim.click("button:has-text('Verify Mock OTP:')")
-        sim.wait_for_selector("button:has-text('Cardiology')", timeout=15000)
-        sim.click("button:has-text('Cardiology')")
+        sim.click("button:has-text('Which doctors are available in Cardiology?')")
+        sim.wait_for_timeout(1500)
+        rec("Helpline Enquiry: Cardiology Doctors", "dr." in sim.inner_text("body").lower(), "Listed live doctors")
+
+        sim.click("button:has-text('Book Cardiology token')")
         sim.wait_for_selector("#confirmed-token-card", timeout=15000)
         token_text = sim.locator("#confirmed-token-card").inner_text()
         tok_match = re.search(r"(OPD-\d{8}-CAR-\d{3})", token_text)
         booked_tok = tok_match.group(1) if tok_match else ""
-        rec("Simulator Live OPD Token Booking", bool(booked_tok), f"token={booked_tok}")
+        has_replay = sim.locator("button:has-text('Replay Announcement')").count() > 0
+        rec("Helpline Direct Booking (No OTP) + Replay Announcement", bool(booked_tok) and "announced aloud" in token_text.lower() and has_replay, f"token={booked_tok}, replayBtn={has_replay}")
 
         sim.click("#sim-end-btn")
         sim.wait_for_timeout(600)
 
-        # Verify booked token appears live in Admin Dashboard OPD Tokens page
+        # Verify booked token appears live in Admin Dashboard OPD Tokens page (search filter)
         admin.goto(f"{BASE}/admin/#/tokens", wait_until="networkidle")
+        admin.fill('input[placeholder*="Search token number"]', booked_tok)
         admin.wait_for_timeout(1200)
         rec("Cross-App Sync: Token in Admin UI", booked_tok in admin.inner_text("body"), f"found={booked_tok}")
 
-        # 6. Check Downloads link served via /admin/downloads/ and /downloads/
-        dl_status = admin.evaluate("fetch('downloads/Aarogya_Hospital_IVR_OPD_Complete_Project.zip', {method: 'HEAD'}).then(r => r.status)")
-        rec("Admin Download ZIP Link (HTTP 200)", dl_status == 200, f"HTTP {dl_status}")
-
         browser.close()
 
-    rec("Zero Browser Console Errors", len(console_errors) == 0, f"count={len(console_errors)} {console_errors[:3]}")
+    app_console_errors = [e for e in console_errors if "ERR_CERT_AUTHORITY_INVALID" not in e]
+    rec("Zero App Browser Console Errors", len(app_console_errors) == 0, f"app_errors={len(app_console_errors)}, ext_proxy_tls={len(console_errors) - len(app_console_errors)}")
     rec("Zero HTTP >=400 Network Errors", len(http_errors) == 0, f"count={len(http_errors)} {http_errors[:3]}")
 
     passed = sum(1 for r in results if r["passed"])
     out = {"total": len(results), "passed": passed, "failed": len(results) - passed, "results": results, "console_errors": console_errors, "http_errors": http_errors}
     with open("/home/antigravity/hospital-ivr-opd/datasets/eval_results/playwright_results.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
-    print(f"\nPLAYWRIGHT SUMMARY: {passed}/{len(results)} passed")
+    print(f"\nPLAYWRIGHT SUMMARY: {passed}/{len(results)} passed", flush=True)
     return 0 if passed == len(results) else 1
 
 

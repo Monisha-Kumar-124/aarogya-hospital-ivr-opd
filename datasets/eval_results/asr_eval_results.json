@@ -1,112 +1,234 @@
 {
-  "timestamp": "2026-12-22T18:46:57.889373Z",
-  "model": "faster-whisper (small, int8, CPU threads=4)",
-  "methodology": "Synthetic TTS-to-ASR roundtrip using Dataset 6 transcripts (no real human audio fine-tuning claimed).",
-  "evaluatedSamples": 9,
-  "avgWer": 0.722,
-  "avgCer": 0.382,
-  "avgLatencyMs": 19147.0,
+  "timestamp": "2026-12-23T13:15:34.517056Z",
+  "model": "faster-whisper (large-v3-turbo, int8, CPU threads=4)",
+  "methodology": "Synthetic TTS-to-ASR roundtrip using Dataset 6 transcripts plus accent & SNR noise robustness tests (no real human-speech fine-tuning claimed).",
+  "evaluatedSamples": 15,
+  "avgWer": 0.863,
+  "avgCer": 0.335,
+  "avgLatencyMs": 18469.3,
   "byLanguage": {
     "en": {
-      "samples": 3,
-      "avgWer": 0.473,
-      "avgCer": 0.438,
-      "avgLatencyMs": 8682.7
+      "samples": 5,
+      "avgWer": 0.304,
+      "avgCer": 0.267,
+      "wordAccuracyPct": 69.6,
+      "avgLatencyMs": 16434.2
     },
     "ta": {
-      "samples": 3,
-      "avgWer": 1.011,
-      "avgCer": 0.554,
-      "avgLatencyMs": 43855.7
+      "samples": 5,
+      "avgWer": 0.699,
+      "avgCer": 0.295,
+      "wordAccuracyPct": 30.1,
+      "avgLatencyMs": 13928.2
     },
     "en-ta": {
-      "samples": 3,
-      "avgWer": 0.682,
-      "avgCer": 0.155,
-      "avgLatencyMs": 4902.7
+      "samples": 5,
+      "avgWer": 1.586,
+      "avgCer": 0.441,
+      "wordAccuracyPct": 0.0,
+      "avgLatencyMs": 25045.4
     }
   },
+  "accentRobustness": [
+    {
+      "accent": "en-IN",
+      "wer": 0.067,
+      "cer": 0.012,
+      "latencyMs": 13325,
+      "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning with Dr. Kavita."
+    },
+    {
+      "accent": "en-GB",
+      "wer": 0.0,
+      "cer": 0.0,
+      "latencyMs": 12420,
+      "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning with Dr Kavitha."
+    },
+    {
+      "accent": "en-US",
+      "wer": 0.067,
+      "cer": 0.012,
+      "latencyMs": 12144,
+      "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning with Dr. Kavatha."
+    },
+    {
+      "accent": "en-AU",
+      "wer": 0.0,
+      "cer": 0.0,
+      "latencyMs": 13005,
+      "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning with Dr Kavitha."
+    }
+  ],
+  "noiseRobustness": [
+    {
+      "condition": "clean",
+      "wer": 0.0,
+      "latencyMs": 11250,
+      "hypothesis": "Please check the queue waiting time for Orthopedics department."
+    },
+    {
+      "condition": "15dB_SNR",
+      "wer": 0.0,
+      "latencyMs": 12333,
+      "hypothesis": "Please check the queue waiting time for Orthopedics department."
+    },
+    {
+      "condition": "10dB_SNR",
+      "wer": 0.222,
+      "latencyMs": 12938,
+      "hypothesis": "Please check the free waiting time for Walkapedics department."
+    }
+  ],
   "samples": [
     {
       "id": "ASR-EN-001",
       "language": "en",
+      "ttsEngine": "edge-tts",
       "reference": "I would like to book an OPD token for Cardiology tomorrow morning.",
       "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning.",
       "wer": 0.0,
       "cer": 0.0,
-      "latencyMs": 12069
+      "latencyMs": 32172
     },
     {
       "id": "ASR-EN-002",
       "language": "en",
+      "ttsEngine": "edge-tts",
       "reference": "My mobile number is nine zero zero zero zero zero zero zero zero one.",
-      "hypothesis": "My mobile number is I0000000001.",
+      "hypothesis": "My mobile number is 900000000001.",
       "wer": 0.714,
-      "cer": 0.681,
-      "latencyMs": 6465
+      "cer": 0.706,
+      "latencyMs": 12228
     },
     {
       "id": "ASR-EN-003",
       "language": "en",
+      "ttsEngine": "edge-tts",
       "reference": "Please cancel my token OPD two zero two six one two two two GEN zero zero five.",
-      "hypothesis": "Please cancel my token OPD 20261222DN005.",
+      "hypothesis": "Please cancel my token OPD to 0261222 Gen005.",
       "wer": 0.706,
-      "cer": 0.633,
-      "latencyMs": 7514
+      "cer": 0.564,
+      "latencyMs": 12729
+    },
+    {
+      "id": "ASR-EN-004",
+      "language": "en",
+      "ttsEngine": "edge-tts",
+      "reference": "Can I consult Dr. Priya Sundaram in Pediatrics today?",
+      "hypothesis": "Can I consult Dr Priya Sundaram in Pediatrics today?",
+      "wer": 0.0,
+      "cer": 0.0,
+      "latencyMs": 12960
+    },
+    {
+      "id": "ASR-EN-005",
+      "language": "en",
+      "ttsEngine": "edge-tts",
+      "reference": "What is the queue status in Orthopedics department right now?",
+      "hypothesis": "What is the Q status in Orthopedics department right now?",
+      "wer": 0.1,
+      "cer": 0.067,
+      "latencyMs": 12082
     },
     {
       "id": "ASR-TA-001",
       "language": "ta",
+      "ttsEngine": "edge-tts",
       "reference": "இன்று காலை இதய மருத்துவம் பிரிவில் டோக்கன் பதிவு செய்ய வேண்டும்.",
-      "hypothesis": "இன்று காலாயிடாயா மருத்து வம்பிரிவில் தோக்க்காண்பாடி விசையா மேஞ்சியம்.",
-      "wer": 0.889,
-      "cer": 0.422,
-      "latencyMs": 9534
+      "hypothesis": "இன்று காலை இதைய மருத்துவம் பிரிவில் டோக்கன் பதிவு செய்ய வேண்டும்.",
+      "wer": 0.111,
+      "cer": 0.016,
+      "latencyMs": 13837
     },
     {
       "id": "ASR-TA-002",
       "language": "ta",
+      "ttsEngine": "edge-tts",
       "reference": "எனது மொபைல் எண் ஒன்பது பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று.",
-      "hypothesis": "எனாகு விடு வாயல் எண்ணாகு... மாஞ்சாயா",
-      "wer": 1.0,
-      "cer": 0.872,
-      "latencyMs": 117426
+      "hypothesis": "எனது மோபைல் ஏன் ஒன்பது கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜியம் கூஜ",
+      "wer": 2.154,
+      "cer": 1.231,
+      "latencyMs": 16053
     },
     {
       "id": "ASR-TA-003",
       "language": "ta",
+      "ttsEngine": "edge-tts",
       "reference": "எனக்கு குழந்தைகள் மருத்துவம் துறையில் டாக்டர் முன்பதிவு வேண்டும்.",
-      "hypothesis": "ஏன் குக்கும் நாய்கள் மறுத்துவம் துக்காயில் தாக்கார் முன்பாடி விவேண்டும்.",
-      "wer": 1.143,
-      "cer": 0.369,
-      "latencyMs": 4607
+      "hypothesis": "எனக்கு குறந்தைகள் மருத்துவம் துரையில் டாக்டர் முன்பதிவு வேண்டும்.",
+      "wer": 0.286,
+      "cer": 0.031,
+      "latencyMs": 13519
+    },
+    {
+      "id": "ASR-TA-004",
+      "language": "ta",
+      "ttsEngine": "edge-tts",
+      "reference": "பொது மருத்துவம் பிரிவில் தற்போது எவ்வளவு பேர் வரிசையில் உள்ளனர்?",
+      "hypothesis": "போது மருத்துவம் பிரிவில் தர்ப்போது எவ்வளவு பேர் வருசையில் உள்ளனர்.",
+      "wer": 0.375,
+      "cer": 0.079,
+      "latencyMs": 13641
+    },
+    {
+      "id": "ASR-TA-005",
+      "language": "ta",
+      "ttsEngine": "edge-tts",
+      "reference": "எனது இன்றைய கண் மருத்துவம் டோக்கனை ரத்து செய்யவும்.",
+      "hypothesis": "எடுதி இன்றிய காண் மருத்துவம் டோக்கனை ரத்து செய்யவம்",
+      "wer": 0.571,
+      "cer": 0.12,
+      "latencyMs": 12591
     },
     {
       "id": "ASR-ENTA-001",
       "language": "en-ta",
+      "ttsEngine": "edge-tts",
       "reference": "Enakku Cardiology-la morning token book pannanum.",
-      "hypothesis": "An Aku Cardiology, a Morning Token Book Panam.",
-      "wer": 0.833,
-      "cer": 0.163,
-      "latencyMs": 5084
+      "hypothesis": "एनकको काडियोलोजी ला मौनिंग टोकन बुक पन्नानूम",
+      "wer": 2.571,
+      "cer": 0.875,
+      "latencyMs": 25812
     },
     {
       "id": "ASR-ENTA-002",
       "language": "en-ta",
+      "ttsEngine": "edge-tts",
       "reference": "General Medicine doctor today afternoon available-aa?",
-      "hypothesis": "General Medicine Doctor, Today afternoon available are",
-      "wer": 0.5,
-      "cer": 0.075,
-      "latencyMs": 4633
+      "hypothesis": "General Medicine doctor today afternoon available.",
+      "wer": 0.143,
+      "cer": 0.058,
+      "latencyMs": 25028
     },
     {
       "id": "ASR-ENTA-003",
       "language": "en-ta",
+      "ttsEngine": "edge-tts",
       "reference": "En mobile number 90000 00181, OTP anuppunga.",
-      "hypothesis": "Mobile number 90,00181, OTP, Anapunga.",
-      "wer": 0.714,
-      "cer": 0.227,
-      "latencyMs": 4991
+      "hypothesis": "and mobile number 9 0 0 0 0 0 0 1 8 1 OTP Anupunga",
+      "wer": 1.714,
+      "cer": 0.262,
+      "latencyMs": 25122
+    },
+    {
+      "id": "ASR-ENTA-004",
+      "language": "en-ta",
+      "ttsEngine": "edge-tts",
+      "reference": "OPD token cancel pannanum, department Orthopedics.",
+      "hypothesis": "OPD token cancelled Pannanum, Department Orthopedics.",
+      "wer": 0.167,
+      "cer": 0.062,
+      "latencyMs": 24218
+    },
+    {
+      "id": "ASR-ENTA-005",
+      "language": "en-ta",
+      "ttsEngine": "edge-tts",
+      "reference": "Pediatrics-la Dr. appointment iruka ippo?",
+      "hypothesis": "पेडियार्ट्रिक्स ला डियार अपॉइंट्मेंट रुका इपो",
+      "wer": 3.333,
+      "cer": 0.949,
+      "latencyMs": 25047
     }
   ]
 }

@@ -30,10 +30,10 @@ Returns backend health, telephony adapter status, and AI service readiness.
 Returns aggregated live KPIs (`TODAY_OVERVIEW`), 30-day token trend, department load, IVR language distribution, live queue, and recent audit activity.
 
 ### `GET /api/analytics/templates` (Authenticated)
-Returns the 11 strictly allow-listed read-only analytics template names.
+Returns the 15 strictly allow-listed read-only analytics template names.
 
 ### `GET /api/analytics/{template}?days=30` (Authenticated)
-Executes a validated analytics template (e.g., `DEPARTMENT_LOAD`, `DAILY_TOKEN_TREND`, `WEEK_OVER_WEEK_COMPARISON`, `CANCELLATIONS_BY_DEPARTMENT`, `IVR_LANGUAGE_DISTRIBUTION`, `IVR_CALL_STATS`, `PATIENT_CATEGORY_DISTRIBUTION`, `MONTHLY_PERFORMANCE_SUMMARY`, `HOURLY_CALL_ACTIVITY`, `QUEUE_STATUS_BY_DEPARTMENT`). Rejects unknown templates with `400 Bad Request`.
+Executes a validated analytics template: `TODAY_OVERVIEW`, `DAILY_TOKEN_TREND` (includes `bookings`, `activeBookings`, `cancellations`), `DEPARTMENT_LOAD`, `WEEK_OVER_WEEK_COMPARISON`, `CANCELLATIONS_BY_DEPARTMENT`, `IVR_LANGUAGE_DISTRIBUTION`, `IVR_CALL_STATS`, `PATIENT_CATEGORY_DISTRIBUTION`, `MONTHLY_PERFORMANCE_SUMMARY`, `HOURLY_CALL_ACTIVITY`, `QUEUE_STATUS_BY_DEPARTMENT`, `DOCTOR_WORKLOAD`, `BOOKING_SOURCE_DISTRIBUTION`, `TOKEN_STATUS_SUMMARY`, `DEPARTMENT_CAPACITY_UTILIZATION`. Rejects unknown templates with `400 Bad Request`.
 
 ---
 
@@ -96,23 +96,26 @@ Returns paginated OPD tokens.
 
 ---
 
-## 7. AI Admin Assistant
+## 7. Operations Assistant
 
 ### `POST /api/assistant/chat`
 Derives `username` and `role` strictly from verified JWT (never trusting client payload).
-- **Request**: `{"message": "Show department-wise patient registrations this month", "conversationId": "conv-1"}`
-- **Response `200`**: `{"answer": "...", "dataSources": ["Live Hospital Analytics"], "citations": [...], "chart": {"type": "bar", "title": "...", "xKey": "label", "series": [...], "data": [...]}, "securityStatus": "OK", "followUps": [...]}`
+- **Request**: `{"message": "Show doctor workload this month", "conversationId": "conv-1"}`
+- **Response `200`**: `{"answer": "...", "dataSources": ["Hospital Data"], "citations": [...], "chart": {"type": "bar", "title": "...", "xKey": "label", "series": [...], "data": [...]}, "securityStatus": "OK", "followUps": [...]}`
 
 ---
 
-## 8. Virtual Phone Simulator (Public)
+## 8. Patient Helpline / IVR Endpoints (Public)
 
-- `GET /api/simulator/info` — Telephony mode, demo helpline (`1800-XXX-XXXX`), live departments, demo caller profiles.
-- `POST /api/simulator/call/start` — `{"callerMobile": "+91-90000-00001", "language": "en"}`
-- `POST /api/simulator/call/turn` — `{"callSid": "SIM-...", "userText": "...", "dtmfDigit": null}`
-- `POST /api/simulator/call/voice` — Multipart audio (`file`, `callSid`, `language`) -> Whisper ASR -> IVR turn -> TTS audio.
+- `GET /api/simulator/info` — Telephony mode, helpline placeholder (`1800-XXX-XXXX`), live departments, caller line profiles.
+- `POST /api/simulator/call/start` — `{"callerMobile": "+91-90000-00001", "language": "en"}` → Links existing caller directly (no OTP), returns greeting + female TTS audio (`gender: "female"`) + live departments & doctors.
+- `POST /api/simulator/call/turn` — `{"callSid": "SIM-...", "userText": "...", "dtmfDigit": null}` → Handles general hospital enquiries (`HOSPITAL_INFO`, `DOCTOR_AVAILABILITY`, `CONSULTATION_TIMINGS`, `DEPARTMENT_INFO`, `CHECK_QUEUE`, `POLICY_INFO`) and direct booking/cancellation **without OTP**. When a token is booked, sets `tokenAnnouncedAloud: true` and returns female TTS audio explicitly speaking the token number, department, doctor, room, date, and queue position.
+- `POST /api/simulator/call/voice` — Multipart audio (`file`, `callSid`, `language`) → Whisper `large-v3-turbo` ASR → receptionist turn → female TTS audio.
 - `POST /api/simulator/call/end` — `{"callSid": "SIM-..."}`
-- `GET /api/simulator/call/{callSid}/sms` — Session mock SMS inbox (includes mock OTP & token confirmation).
+- `GET /api/simulator/call/{callSid}/sms` — Session SMS log (token confirmation & cancellation copies; no OTP messages generated).
+
+### Internal Service Endpoint (Service Key Required)
+- `GET /api/internal/doctors` — Live doctor roster, room numbers, fees, availability, and active OPD session schedules consumed by `ai-service`.
 
 ---
 

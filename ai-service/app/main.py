@@ -34,6 +34,11 @@ def verify_internal_key(x_internal_service_key: str | None = Header(default=None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from app import backend_client
+    from app.llm.ollama_client import close_client as close_ollama, warmup_ollama
+    from app.rag.embeddings import get_embedding_model
+    from app.speech.asr import get_whisper_model
+
     # Auto-ingest hospital KB into ChromaDB on startup (non-blocking retry if Chroma is warming up)
     if settings.auto_ingest_kb:
         async def _bg_ingest():
@@ -45,7 +50,24 @@ async def lifespan(app: FastAPI):
                     logger.warning("Startup KB ingestion attempt %d failed: %s", attempt, exc)
                     await asyncio.sleep(4)
         asyncio.create_task(_bg_ingest())
+
+    if settings.preload_models:
+        async def _bg_preload():
+            try:
+                await asyncio.to_thread(get_embedding_model)
+            except Exception as exc:
+                logger.warning("Embedding preload failed: %s", exc)
+            try:
+                await asyncio.to_thread(get_whisper_model)
+            except Exception as exc:
+                logger.warning("Whisper preload failed: %s", exc)
+            await warmup_ollama()
+        asyncio.create_task(_bg_preload())
+
     yield
+
+    await backend_client.close_client()
+    await close_ollama()
 
 
 app = FastAPI(title="Hospital AI / RAG / Speech Service", version="1.0.0", lifespan=lifespan)

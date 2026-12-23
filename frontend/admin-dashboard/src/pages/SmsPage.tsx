@@ -23,16 +23,16 @@ export const SmsPage: React.FC<{ refreshTick: number }> = ({ refreshTick }) => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">SMS Monitoring</h1>
-        <p className="text-sm text-slate-500">Mock and provider SMS delivery logs. Raw OTP digits are masked in admin monitoring views.</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">SMS Notifications</h1>
+        <p className="text-sm text-slate-500">Appointment confirmation, cancellation, and registration delivery logs.</p>
       </div>
       <div className="card p-4 flex flex-wrap gap-3">
         <select className="input-field w-auto" value={type} onChange={(e) => { setPage(0); setType(e.target.value); }}>
           <option value="">All Message Types</option>
-          <option value="OTP">OTP</option>
           <option value="TOKEN_CONFIRMATION">Token Confirmation</option>
           <option value="TOKEN_CANCELLATION">Token Cancellation</option>
           <option value="REGISTRATION">Registration</option>
+          <option value="OTP">Verification (Legacy)</option>
         </select>
         <select className="input-field w-auto" value={status} onChange={(e) => { setPage(0); setStatus(e.target.value); }}>
           <option value="">All Statuses</option>

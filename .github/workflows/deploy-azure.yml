@@ -1,0 +1,198 @@
+name: Deploy Aarogya Hospital to Azure VM
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-azure-vm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Existing Azure VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Validate required Azure VM secrets
+        env:
+          AZURE_VM_HOST: ${{ secrets.AZURE_VM_HOST }}
+          AZURE_VM_USER: ${{ secrets.AZURE_VM_USER }}
+          AZURE_VM_SSH_KEY: ${{ secrets.AZURE_VM_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          MISSING=""
+          [ -n "${AZURE_VM_HOST:-}" ] || MISSING="${MISSING} AZURE_VM_HOST"
+          [ -n "${AZURE_VM_USER:-}" ] || MISSING="${MISSING} AZURE_VM_USER"
+          [ -n "${AZURE_VM_SSH_KEY:-}" ] || MISSING="${MISSING} AZURE_VM_SSH_KEY"
+          if [ -n "$MISSING" ]; then
+            echo "::error::Missing required GitHub repository secrets:${MISSING}"
+            echo "Add them under: Settings -> Secrets and variables -> Actions -> New repository secret"
+            exit 1
+          fi
+          echo "All required Azure deployment secrets are present."
+
+      - name: Configure SSH client
+        env:
+          AZURE_VM_HOST: ${{ secrets.AZURE_VM_HOST }}
+          AZURE_VM_SSH_KEY: ${{ secrets.AZURE_VM_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          printf '%s\n' "$AZURE_VM_SSH_KEY" > "$HOME/.ssh/azure_deploy_key"
+          chmod 600 "$HOME/.ssh/azure_deploy_key"
+          ssh-keygen -y -f "$HOME/.ssh/azure_deploy_key" >/dev/null
+          echo "SSH private key validated successfully."
+
+      - name: Deploy updates to /opt/aarogya-hospital on Azure VM
+        env:
+          AZURE_VM_HOST: ${{ secrets.AZURE_VM_HOST }}
+          AZURE_VM_USER: ${{ secrets.AZURE_VM_USER }}
+          TRIGGER_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          ssh -i "$HOME/.ssh/azure_deploy_key" \
+            -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=60 \
+            "${AZURE_VM_USER}@${AZURE_VM_HOST}" \
+            "TRIGGER_EVENT='${TRIGGER_EVENT}' bash -s" <<'REMOTE_EOF'
+          set -euo pipefail
+
+          PROJECT_DIR="/opt/aarogya-hospital"
+          if [ ! -d "$PROJECT_DIR" ]; then
+            echo "::error::Project directory $PROJECT_DIR does not exist on the Azure VM."
+            exit 1
+          fi
+          cd "$PROJECT_DIR"
+
+          # Detect whether git / docker / .env require sudo (e.g. cloud-init owned dir)
+          if [ -w "$PROJECT_DIR/.git" ]; then
+            GIT_CMD="git -c safe.directory=$PROJECT_DIR"
+            SUDO_ENV=""
+          else
+            GIT_CMD="sudo git -c safe.directory=$PROJECT_DIR"
+            SUDO_ENV="sudo"
+          fi
+
+          if docker info >/dev/null 2>&1; then
+            DOCKER_CMD="docker"
+          else
+            DOCKER_CMD="sudo docker"
+          fi
+
+          echo "==> Checking current commit in $PROJECT_DIR..."
+          PREV_SHA="$($GIT_CMD rev-parse HEAD)"
+          echo "Previous commit: $PREV_SHA"
+
+          echo "==> Fetching latest main branch from GitHub..."
+          $GIT_CMD fetch origin main
+          $GIT_CMD reset --hard origin/main
+          NEW_SHA="$($GIT_CMD rev-parse HEAD)"
+          echo "Updated commit : $NEW_SHA"
+
+          # Preserve all existing secrets/passwords in .env while upgrading old non-secret defaults
+          if [ -f .env ]; then
+            $SUDO_ENV sed -i 's/^WHISPER_MODEL=small$/WHISPER_MODEL=large-v3-turbo/' .env
+            if ! grep -q '^PRELOAD_MODELS=' .env; then
+              echo 'PRELOAD_MODELS=true' | $SUDO_ENV tee -a .env >/dev/null
+            fi
+            echo "==> Existing .env preserved (non-secret defaults checked)."
+          else
+            echo "::warning::No .env file found in $PROJECT_DIR; ensure required secrets are configured."
+          fi
+
+          # Selective Docker rebuild optimization (never runs down -v or volume prune)
+          CHANGED_FILES="$($GIT_CMD diff --name-only "$PREV_SHA" "$NEW_SHA" || true)"
+          echo "==> Changed files between $PREV_SHA and $NEW_SHA:"
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "$CHANGED_FILES"
+          else
+            echo "(none or same commit)"
+          fi
+
+          if [ "$TRIGGER_EVENT" = "workflow_dispatch" ] || [ "$PREV_SHA" = "$NEW_SHA" ] || [ -z "$CHANGED_FILES" ] || echo "$CHANGED_FILES" | grep -qE '^docker-compose\.yml$|^docker-compose\.gpu\.yml$|^\.env\.example$'; then
+            echo "==> Running full safe rebuild & restart (volumes preserved)..."
+            $DOCKER_CMD compose up -d --build --remove-orphans
+          else
+            SERVICES=""
+            echo "$CHANGED_FILES" | grep -q '^backend/' && SERVICES="${SERVICES} backend" || true
+            echo "$CHANGED_FILES" | grep -q '^ai-service/' && SERVICES="${SERVICES} ai-service" || true
+            echo "$CHANGED_FILES" | grep -q '^frontend/' && SERVICES="${SERVICES} frontend" || true
+            echo "$CHANGED_FILES" | grep -q '^datasets/Dockerfile\.seeder$' && SERVICES="${SERVICES} db-seeder" || true
+
+            if [ -n "$SERVICES" ]; then
+              echo "==> Rebuilding changed services only:${SERVICES}"
+              $DOCKER_CMD compose build $SERVICES
+            else
+              echo "==> No Docker build contexts changed; skipping image rebuild."
+            fi
+            echo "==> Starting/updating services (volumes preserved)..."
+            $DOCKER_CMD compose up -d --remove-orphans
+          fi
+
+          echo "==> Waiting for all 6 core containers to report healthy (up to 180s)..."
+          CORE_CONTAINERS="hospital-mysql hospital-chromadb hospital-ollama hospital-backend hospital-ai-service hospital-frontend"
+          ALL_HEALTHY=0
+          for attempt in $(seq 1 36); do
+            UNHEALTHY=""
+            for c in $CORE_CONTAINERS; do
+              STATUS="$($DOCKER_CMD inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$c" 2>/dev/null || echo 'missing')"
+              if [ "$STATUS" != "healthy" ]; then
+                UNHEALTHY="${UNHEALTHY} ${c}(${STATUS})"
+              fi
+            done
+            if [ -z "$UNHEALTHY" ]; then
+              ALL_HEALTHY=1
+              echo "All core containers are healthy (attempt $attempt/36)."
+              break
+            fi
+            echo "Attempt $attempt/36 - waiting for:${UNHEALTHY}"
+            sleep 5
+          done
+
+          echo "==> Current Docker Compose status:"
+          $DOCKER_CMD compose ps
+
+          if [ "$ALL_HEALTHY" -ne 1 ]; then
+            echo "::error::One or more containers failed health verification."
+            for c in $CORE_CONTAINERS; do
+              STATUS="$($DOCKER_CMD inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$c" 2>/dev/null || echo 'missing')"
+              if [ "$STATUS" != "healthy" ]; then
+                echo "--- Logs for $c ($STATUS) ---"
+                $DOCKER_CMD logs --tail=40 "$c" 2>&1 || true
+              fi
+            done
+            exit 1
+          fi
+
+          echo "==> Running local HTTP endpoint verification..."
+          curl -sf http://127.0.0.1:3000/admin/ >/dev/null && echo "OK: /admin/"
+          curl -sf http://127.0.0.1:3000/simulator/ >/dev/null && echo "OK: /simulator/"
+          curl -sf http://127.0.0.1:3000/api/simulator/info >/dev/null && echo "OK: /api/simulator/info"
+          echo "AI health:"
+          curl -sf http://127.0.0.1:3000/ai/health && echo ""
+
+          if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files caddy.service >/dev/null 2>&1; then
+            echo "==> Caddy HTTPS reverse proxy status: $(systemctl is-active caddy || true)"
+          fi
+
+          echo "================================================================"
+          echo "Deployment succeeded! Commit $NEW_SHA is live on Azure VM."
+          echo "Persistent volumes (MySQL, ChromaDB, Ollama, HF, Whisper) intact."
+          echo "================================================================"
+          REMOTE_EOF
+
+      - name: Cleanup SSH private key
+        if: always()
+        run: |
+          rm -f "$HOME/.ssh/azure_deploy_key"
+          echo "Temporary SSH key removed."
