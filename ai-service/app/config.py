@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     whisper_cache_dir: str = "/models/whisper"
     tts_en_voice: str = "en-IN-NeerjaNeural"
     tts_ta_voice: str = "ta-IN-PallaviNeural"
+    tts_speech_rate: str = "+8%"
+    tts_tempo_factor: float = 1.08
     datasets_dir: str = "/datasets"
     eval_results_dir: str = "/datasets/eval_results"
     auto_ingest_kb: bool = True

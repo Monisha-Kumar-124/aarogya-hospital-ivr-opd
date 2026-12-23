@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Phone, PhoneOff, Mic, MicOff, Volume2, VolumeX, Send, MessageSquare,
   Signal, BatteryFull, ExternalLink, HeartPulse, CheckCircle2, Play,
+  ChevronDown, ChevronUp, ShieldCheck, User, Sparkles, Check,
 } from 'lucide-react';
 
 interface Turn {
@@ -10,7 +11,7 @@ interface Turn {
   stage?: string;
   intent?: string;
   language?: string;
-  audio?: { available: boolean; audioBase64: string; mimeType: string; voice?: string; engine?: string } | null;
+  audio?: { available: boolean; audioBase64: string; mimeType: string; voice?: string; engine?: string; speechRate?: string } | null;
 }
 
 interface SmsItem {
@@ -20,6 +21,18 @@ interface SmsItem {
   tokenNumber?: string;
   messageBody: string;
   sentAt: string;
+}
+
+interface DemoProfile {
+  id: string;
+  category: 'ABHA_LINKED' | 'NO_ABHA' | 'DEMO_SCENARIOS' | string;
+  categoryLabel: string;
+  mobile: string;
+  label: string;
+  scenario: string;
+  language: 'en' | 'ta' | 'en-ta';
+  abhaExpected?: boolean;
+  hint?: string;
 }
 
 const STAGES = [
@@ -47,7 +60,7 @@ const ENQUIRY_CHIPS: Record<'en' | 'ta' | 'en-ta', string[]> = {
   en: [
     'Hospital timings',
     'Which doctors are available in Cardiology?',
-    'Pediatrics consultation timings',
+    'Check my booking',
     'Check Orthopedics queue',
     'Book General Medicine token',
     'Book Cardiology token',
@@ -55,8 +68,8 @@ const ENQUIRY_CHIPS: Record<'en' | 'ta' | 'en-ta', string[]> = {
   ta: [
     'மருத்துவமனை நேரங்கள் என்ன?',
     'இதய மருத்துவம் மருத்துவர் இருப்பு',
+    'என் டோக்கன் நிலை என்ன?',
     'பொது மருத்துவம் டோக்கன் பதிவு',
-    'குழந்தைகள் மருத்துவம் வரிசை நிலை',
   ],
   'en-ta': [
     'Hospital timings enna?',
@@ -64,6 +77,18 @@ const ENQUIRY_CHIPS: Record<'en' | 'ta' | 'en-ta', string[]> = {
     'General Medicine token book pannanum',
     'Orthopedics queue evlo iruku?',
   ],
+};
+
+const CATEGORY_ORDER = [
+  { key: 'ABHA_LINKED', title: 'Patients with ABHA Linked', badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  { key: 'NO_ABHA', title: 'Patients without ABHA Linked', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' },
+  { key: 'DEMO_SCENARIOS', title: 'Additional Scenarios', badgeClass: 'bg-sky-50 text-sky-800 border-sky-200' },
+];
+
+const LANG_BADGE: Record<string, string> = {
+  en: 'EN',
+  ta: 'TA',
+  'en-ta': 'EN-TA',
 };
 
 function resolveApiUrl(path: string): string {
@@ -76,9 +101,15 @@ function resolveApiUrl(path: string): string {
 }
 
 export default function App() {
-  const [info, setInfo] = useState<any>({ departments: [], demoProfiles: [], telephony: { displayNumber: '1800-XXX-XXXX' } });
+  const [info, setInfo] = useState<{ departments: any[]; demoProfiles: DemoProfile[]; telephony: { displayNumber: string } }>({
+    departments: [],
+    demoProfiles: [],
+    telephony: { displayNumber: '1800-XXX-XXXX' },
+  });
+  const [selectedProfileId, setSelectedProfileId] = useState<string>('abha-1');
   const [callerMobile, setCallerMobile] = useState('+91-90000-00001');
   const [language, setLanguage] = useState<'en' | 'ta' | 'en-ta'>('en');
+  const [selectorOpen, setSelectorOpen] = useState(true);
   const [callSid, setCallSid] = useState<string | null>(null);
   const [callActive, setCallActive] = useState(false);
   const [stage, setStage] = useState('IDLE');
@@ -94,6 +125,7 @@ export default function App() {
   const [recording, setRecording] = useState(false);
   const [confirmedToken, setConfirmedToken] = useState<any>(null);
   const [tokenAnnounced, setTokenAnnounced] = useState(false);
+  const [activeTodayTokens, setActiveTodayTokens] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState('');
   const [activeTab, setActiveTab] = useState<'transcript' | 'sms'>('transcript');
 
@@ -108,7 +140,15 @@ export default function App() {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
-      .then((d) => setInfo(d))
+      .then((d) => {
+        setInfo(d);
+        if (Array.isArray(d.demoProfiles) && d.demoProfiles.length > 0) {
+          const first = d.demoProfiles[0] as DemoProfile;
+          setSelectedProfileId(first.id);
+          setCallerMobile(first.mobile);
+          setLanguage(first.language || 'en');
+        }
+      })
       .catch((e) => setErrorMsg(`Could not load hospital info: ${e.message}`));
   }, []);
 
@@ -135,6 +175,57 @@ export default function App() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [turns]);
 
+  const stopPlaybackAndMic = () => {
+    try {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current.removeAttribute('src');
+      }
+    } catch { /* ignore */ }
+    if (recording && mediaRef.current) {
+      try { mediaRef.current.stop(); } catch { /* ignore */ }
+      setRecording(false);
+    }
+  };
+
+  const resetSessionState = () => {
+    setCallSid(null);
+    setCallActive(false);
+    setStage('IDLE');
+    setSeconds(0);
+    setTurns([]);
+    setSmsList([]);
+    setTextInput('');
+    setDtmfBuffer('');
+    setLastAudio(null);
+    setTokenAudio(null);
+    setConfirmedToken(null);
+    setTokenAnnounced(false);
+    setActiveTodayTokens([]);
+    setErrorMsg('');
+    setActiveTab('transcript');
+  };
+
+  // Switching patient number cleanly ends any active call and isolates session state
+  const selectProfile = async (profile: DemoProfile) => {
+    if (profile.id === selectedProfileId && profile.mobile === callerMobile && !callActive) return;
+    stopPlaybackAndMic();
+    if (callSid && callActive) {
+      try {
+        await fetch(resolveApiUrl('/api/simulator/call/end'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ callSid }),
+        });
+      } catch { /* ignore */ }
+    }
+    resetSessionState();
+    setSelectedProfileId(profile.id);
+    setCallerMobile(profile.mobile);
+    setLanguage(profile.language || 'en');
+  };
+
   const playAudioPayload = (audio: any, forcePlay = false) => {
     if (!audio?.available || !audio?.audioBase64) return;
     setLastAudio({ audioBase64: audio.audioBase64, mimeType: audio.mimeType || 'audio/mpeg', voice: audio.voice });
@@ -151,15 +242,9 @@ export default function App() {
   };
 
   const startCall = async () => {
-    setErrorMsg('');
+    stopPlaybackAndMic();
+    resetSessionState();
     setBusy(true);
-    setTurns([]);
-    setSmsList([]);
-    setConfirmedToken(null);
-    setTokenAudio(null);
-    setTokenAnnounced(false);
-    setDtmfBuffer('');
-    setSeconds(0);
     try {
       const res = await fetch(resolveApiUrl('/api/simulator/call/start'), {
         method: 'POST',
@@ -171,8 +256,12 @@ export default function App() {
       setCallSid(data.callSid);
       setCallActive(true);
       setStage(data.stage);
+      if (Array.isArray(data.activeTodayTokens)) {
+        setActiveTodayTokens(data.activeTodayTokens);
+      }
       setTurns([{ speaker: 'IVR', text: data.greeting, stage: data.stage, intent: 'GREETING', language: data.selectedLanguage, audio: data.audio }]);
       playAudioPayload(data.audio);
+      setSelectorOpen(false);
     } catch (e: any) {
       setErrorMsg(e.message);
     } finally {
@@ -222,6 +311,7 @@ export default function App() {
   };
 
   const endCall = async () => {
+    stopPlaybackAndMic();
     if (!callSid) return;
     try {
       await fetch(resolveApiUrl('/api/simulator/call/end'), {
@@ -298,6 +388,7 @@ export default function App() {
   const fmtTimer = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   const stageIdx = STAGES.indexOf(stage);
   const chips = ENQUIRY_CHIPS[language] || ENQUIRY_CHIPS.en;
+  const selectedProfile = info.demoProfiles.find((p) => p.id === selectedProfileId) || null;
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
@@ -328,20 +419,92 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: Feature Phone Handset */}
+        {/* LEFT COLUMN: Categorized Patient Number Selector + Feature Phone Handset */}
         <div className="lg:col-span-4 flex flex-col items-center">
-          <div className="w-full max-w-[360px] mb-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm space-y-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Caller Line</label>
-            <select
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium"
-              value={callerMobile}
-              disabled={callActive}
-              onChange={(e) => setCallerMobile(e.target.value)}
-            >
-              {(info.demoProfiles || []).map((p: any) => (
-                <option key={p.label} value={p.mobile}>{p.label} ({p.mobile || 'Private'})</option>
-              ))}
-            </select>
+          <div className="w-full max-w-[360px] mb-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Caller Line</span>
+              <button
+                type="button"
+                id="toggle-line-selector"
+                onClick={() => setSelectorOpen((o) => !o)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:text-teal-800"
+              >
+                {selectorOpen ? 'Hide Numbers' : 'Switch Number'}
+                {selectorOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+
+            {/* Currently Selected Patient Summary (privacy-safe — no PII exposed) */}
+            <div id="selected-caller-card" className="rounded-lg border border-teal-700/30 bg-teal-50/60 px-2.5 py-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-teal-950">{callerMobile || 'Private Number'}</span>
+                <span className="inline-flex items-center rounded border border-teal-700/20 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
+                  {LANG_BADGE[language] || 'EN'}
+                </span>
+              </div>
+              <div className="text-[11px] font-medium text-teal-900 mt-0.5">
+                {selectedProfile?.scenario || 'Custom Test Number'}
+              </div>
+              {selectedProfile?.hint && (
+                <div className="text-[10px] text-teal-700/90 mt-0.5">{selectedProfile.hint}</div>
+              )}
+            </div>
+
+            {/* Expandable Grouped Test Numbers List */}
+            {selectorOpen && (
+              <div id="patient-number-groups" className="max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50/70 divide-y divide-slate-200">
+                {CATEGORY_ORDER.map(({ key, title, badgeClass }) => {
+                  const items = info.demoProfiles.filter((p) => p.category === key);
+                  if (items.length === 0) return null;
+                  const Icon = key === 'ABHA_LINKED' ? ShieldCheck : key === 'NO_ABHA' ? User : Sparkles;
+                  return (
+                    <div key={key} className="p-2 space-y-1">
+                      <div className="flex items-center justify-between px-1 pb-0.5">
+                        <h3 className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <Icon className="h-3 w-3 text-teal-700" />
+                          {title}
+                        </h3>
+                        <span className={`rounded-full border px-1.5 py-0.2 text-[9px] font-bold ${badgeClass}`}>
+                          {items.length}
+                        </span>
+                      </div>
+                      {items.map((p) => {
+                        const isSelected = p.id === selectedProfileId;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            data-profile-id={p.id}
+                            data-mobile={p.mobile}
+                            onClick={() => selectProfile(p)}
+                            className={`w-full text-left rounded-md px-2 py-1.5 border transition flex items-start justify-between gap-2 ${
+                              isSelected
+                                ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                                : 'bg-white text-slate-800 border-slate-200 hover:border-teal-600/50 hover:bg-teal-50/40'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[11px] font-bold truncate">{p.mobile}</span>
+                                <span className={`rounded px-1 text-[9px] font-semibold ${isSelected ? 'bg-teal-600 text-teal-50' : 'bg-slate-100 text-slate-600'}`}>
+                                  {LANG_BADGE[p.language] || 'EN'}
+                                </span>
+                              </div>
+                              <div className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-teal-50' : 'text-slate-600'}`}>
+                                {p.scenario}
+                              </div>
+                            </div>
+                            {isSelected && <Check className="h-3.5 w-3.5 shrink-0 mt-0.5 text-white" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="flex gap-1.5">
               {(['en', 'ta', 'en-ta'] as const).map((l) => (
                 <button
@@ -376,7 +539,7 @@ export default function App() {
                 ) : (
                   <>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-teal-800">
-                      {callActive ? `● CONNECTED · ANANYA (RECEPTION)` : 'CALL ENDED'}
+                      {callActive ? (busy ? '● ANANYA IS RESPONDING...' : '● CONNECTED · ANANYA (RECEPTION)') : 'CALL ENDED'}
                     </div>
                     <div className="mt-1.5 text-xs font-medium text-slate-900 line-clamp-3 leading-snug">
                       {turns.length > 0 ? turns[turns.length - 1].text : 'Connecting...'}
@@ -506,6 +669,24 @@ export default function App() {
             </div>
           )}
 
+          {!confirmedToken && callActive && activeTodayTokens.length > 0 && (
+            <div id="existing-booking-banner" className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-900">
+              <div>
+                <span className="font-bold">Active Booking Today: </span>
+                <span className="font-mono font-semibold">{activeTodayTokens[0].tokenNumber}</span>
+                <span> · {activeTodayTokens[0].departmentName} · Queue #{activeTodayTokens[0].queuePosition}</span>
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => sendTurn({ userText: 'What is my token today?' })}
+                className="rounded-md bg-sky-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-sky-800"
+              >
+                Hear Booking Details
+              </button>
+            </div>
+          )}
+
           <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             <div className="flex border-b border-slate-200 bg-slate-50">
               <button
@@ -524,12 +705,12 @@ export default function App() {
             </div>
 
             {activeTab === 'transcript' ? (
-              <div className="flex flex-col h-[430px]">
+              <div className="flex flex-col h-[460px]">
                 <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
                   {turns.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center text-sm text-slate-400 max-w-md mx-auto">
                       <Phone className="h-8 w-8 mb-2 text-slate-300" />
-                      Press <strong>CALL</strong> to speak with <strong>Ananya</strong> at reception for hospital timings, doctor availability, consultation schedules, or OPD token booking.
+                      Select a caller line on the left and press <strong>CALL</strong> to speak with <strong>Ananya</strong> at reception for hospital timings, doctor availability, consultation schedules, or OPD token booking.
                     </div>
                   ) : (
                     turns.map((t, i) => (
@@ -552,6 +733,13 @@ export default function App() {
                         </div>
                       </div>
                     ))
+                  )}
+                  {busy && (
+                    <div className="flex justify-start">
+                      <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-2 text-xs text-slate-500 shadow-sm animate-pulse">
+                        Ananya is responding...
+                      </div>
+                    </div>
                   )}
                   <div ref={bottomRef} />
                 </div>
@@ -607,7 +795,7 @@ export default function App() {
                 </div>
               </div>
             ) : (
-              <div className="h-[430px] overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+              <div className="h-[460px] overflow-y-auto p-4 space-y-3 bg-slate-50/50">
                 {smsList.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-sm text-slate-400">
                     Token confirmation and cancellation SMS copies will appear here.

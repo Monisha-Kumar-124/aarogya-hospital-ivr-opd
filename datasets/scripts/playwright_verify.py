@@ -88,17 +88,41 @@ def main() -> int:
         admin.wait_for_timeout(800)
         rec("Operations Assistant Policy References UI", "policy references" in admin.inner_text("body").lower(), "References rendered")
 
-        # 4. Patient Helpline: general enquiry -> doctor availability -> direct booking (NO OTP!) -> Replay Announcement
+        # 4. Patient Helpline: verify 3 grouped headings, 14 privacy-safe profiles, patient switching isolation, enquiries & no-OTP booking
         sim.goto(f"{BASE}/simulator/", wait_until="networkidle")
+        sim.wait_for_selector("#patient-number-groups", timeout=10000)
+        grp_txt = sim.locator("#patient-number-groups").inner_text()
+        has_headings = (
+            "patients with abha linked" in grp_txt.lower()
+            and "patients without abha linked" in grp_txt.lower()
+            and "additional scenarios" in grp_txt.lower()
+        )
+        btn_count = sim.locator("#patient-number-groups button[data-profile-id]").count()
+        pii_leak = any(x in grp_txt.lower() for x in ("demo-abha-", "aravind", "meenakshi", "jayakumar"))
+        rec("Simulator Grouped Selector (3 Headings, 14 Numbers, Zero PII)", has_headings and btn_count == 14 and not pii_leak, f"headings={has_headings}, count={btn_count}, pii_leak={pii_leak}")
+
+        # Start call with ABHA-linked patient, ask timings, then switch to Existing Booking caller to confirm state resets
+        sim.locator("button[data-profile-id='abha-1']").click()
         sim.wait_for_selector("#sim-call-btn", timeout=10000)
         sim.click("#sim-call-btn")
         sim.wait_for_selector("button:has-text('Hospital timings')", timeout=15000)
         sim.click("button:has-text('Hospital timings')")
-        sim.wait_for_timeout(1500)
-        rec("Helpline Enquiry: Hospital Timings", "8:00 am" in sim.inner_text("body").lower() or "8:00" in sim.inner_text("body"), "Answered timings without booking")
+        sim.wait_for_timeout(1200)
+        sim_txt = sim.inner_text("body").lower()
+        rec("Helpline Enquiry: Hospital Timings", ("8 am" in sim_txt or "8:00" in sim_txt) and "24/7" in sim_txt, "Answered timings without booking")
 
+        # Switch mid-call to existing booking profile -> must reset transcript & show active booking banner after calling
+        sim.click("#toggle-line-selector")
+        sim.locator("button[data-profile-id='scen-booked']").click()
+        sim.wait_for_timeout(800)
+        cleared_ok = "conversation (0)" in sim.inner_text("body").lower() and "+91-90000-00365" in sim.locator("#selected-caller-card").inner_text()
+        rec("Patient Switch Resets Session State", cleared_ok, f"cleared={cleared_ok}")
+
+        sim.click("#sim-call-btn")
+        sim.wait_for_selector("#existing-booking-banner", timeout=15000)
+        sim.wait_for_selector("button:has-text('Which doctors are available in Cardiology?')", timeout=10000)
         sim.click("button:has-text('Which doctors are available in Cardiology?')")
-        sim.wait_for_timeout(1500)
+        sim.wait_for_timeout(2000)
         rec("Helpline Enquiry: Cardiology Doctors", "dr." in sim.inner_text("body").lower(), "Listed live doctors")
 
         sim.click("button:has-text('Book Cardiology token')")

@@ -12,10 +12,10 @@ All metrics below are **real, unfabricated measurements** recorded on the live D
 
 | Role | Model / Engine | Runtime / Config | License | Approx. Size |
 |---|---|---|---|---|
-| Dialogue & Admin LLM | `Qwen/Qwen3-4B` (`ollama/qwen3:4b`) | Ollama `/api/chat`, `think: false`, `num_ctx: 4096`, `num_thread: 4`, `keep_alive: "30m"`, pooled `httpx.AsyncClient` | Apache-2.0 | ~2.5 GB (Q4_K_M) |
-| Multilingual Embeddings | `intfloat/multilingual-e5-base` | Sentence-Transformers (CPU, normalized cosine + lexical hybrid reranking `0.75 * semantic + 0.25 * lexical`) | MIT | ~1.1 GB |
-| Speech-to-Text (ASR) | `faster-whisper` (`large-v3-turbo`, ~809M params) | CTranslate2 `int8`, `cpu_threads=4`, `num_workers=2`, `beam_size=1`, `best_of=1`, `temperature=0.0`, `condition_on_previous_text=false`, `no_speech_threshold=0.6`, `compression_ratio_threshold=2.2`, VAD enabled | MIT | ~1.6 GB |
-| Text-to-Speech (TTS) | 3-tier **100% female** pipeline: `edge-tts 7.4.2` (`en-IN-NeerjaNeural`, `ta-IN-PallaviNeural`) → `gTTS 2.5.4` (`co.in` Indian female) → offline `espeak-ng` (`en+f3` / `ta+f3`) | 4 s timeout + 300 s circuit breaker on `edge-tts`; LRU cache (256 entries); `format_for_speech()` spells OPD tokens clearly | LGPLv3 / MIT / GPLv3 | ~20 MB local |
+| Dialogue & Admin LLM | `Qwen/Qwen3-4B` (`ollama/qwen3:4b`) | Ollama `/api/chat` streaming (`chat_completion_stream` w/ early JSON stop for IVR), `think: false`, `num_ctx: 1024` (IVR) / `4096` (Admin), `num_predict: 75` (IVR), `num_thread: 4`, `keep_alive: "30m"`, pooled `httpx.AsyncClient` | Apache-2.0 | ~2.5 GB (Q4_K_M) |
+| Multilingual Embeddings | `intfloat/multilingual-e5-base` | Sentence-Transformers (CPU, normalized cosine + lexical hybrid reranking `0.75 * semantic + 0.25 * lexical`; smart RAG gating skips lookup on simple IVR utterances) | MIT | ~1.1 GB |
+| Speech-to-Text (ASR) | `faster-whisper` (`large-v3-turbo`, ~809M params) | CTranslate2 `int8`, `cpu_threads=4`, `num_workers=1`, `beam_size=1`, `without_timestamps=True`, `max_new_tokens=64`, single-pass bandpass ffmpeg filter, VAD (`min_silence_duration_ms=250`) | MIT | ~1.6 GB |
+| Text-to-Speech (TTS) | 3-tier **100% female** pipeline at **`+8%` speaking pace**: `edge-tts 7.4.2` (`en-IN-NeerjaNeural` / `ta-IN-PallaviNeural`, `rate="+8%"`, 2.5 s timeout) → `gTTS 2.5.4` (`co.in` + pitch-preserving `ffmpeg atempo=1.08`) → offline `espeak-ng` (`en+f3` / `ta+f3`, `-s 162`) | 2.5 s timeout + 300 s circuit breaker on `edge-tts`; LRU cache (512 entries) + 6 pre-warmed common phrases at startup; `format_for_speech()` spells OPD tokens clearly | LGPLv3 / MIT / GPLv3 | ~20 MB local |
 
 ## 3. ASR Evaluation — Before vs After (`datasets/eval_results/asr_eval_results.json`)
 

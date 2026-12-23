@@ -7,4 +7,5 @@ import java.util.List;
 public interface OpdSessionRepository extends JpaRepository<OpdSession, Long> {
     List<OpdSession> findByDepartmentIdAndActiveTrue(Long departmentId);
     List<OpdSession> findByDoctorIdAndActiveTrue(Long doctorId);
+    List<OpdSession> findByActiveTrue();
 }

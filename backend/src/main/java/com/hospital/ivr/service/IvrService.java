@@ -18,6 +18,7 @@ import java.util.*;
 public class IvrService {
 
     private static final Logger log = LoggerFactory.getLogger(IvrService.class);
+    private static final List<String> ACTIVE_TOKEN_STATUSES = List.of("BOOKED", "CHECKED_IN", "IN_CONSULTATION");
 
     private final IvrCallSessionRepository sessionRepository;
     private final IvrTranscriptTurnRepository turnRepository;
@@ -33,6 +34,16 @@ public class IvrService {
     private final AiClientService aiClientService;
     private final AuditService auditService;
     private final RealtimeEventService eventService;
+
+    // Lightweight in-memory TTL caches to eliminate repeated N+1 queries on every IVR turn
+    private volatile List<Map<String, Object>> cachedDepts = List.of();
+    private volatile long deptsCachedAtMs = 0L;
+    private volatile LocalDate deptsCachedDate = null;
+    private static final long DEPT_CACHE_TTL_MS = 15_000L;
+
+    private volatile List<Map<String, Object>> cachedDoctors = List.of();
+    private volatile long doctorsCachedAtMs = 0L;
+    private static final long DOCTOR_CACHE_TTL_MS = 60_000L;
 
     public IvrService(IvrCallSessionRepository sessionRepository,
                       IvrTranscriptTurnRepository turnRepository,
@@ -64,8 +75,13 @@ public class IvrService {
         this.eventService = eventService;
     }
 
+    private void invalidateDeptCache() {
+        deptsCachedAtMs = 0L;
+    }
+
     @Transactional
     public Map<String, Object> startCall(String callerMobile, String initialLanguage) {
+        long tStart = System.nanoTime();
         String normalized = PatientService.normalizeMobile(callerMobile);
         String callSid = "SIM-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         String lang = (initialLanguage != null && List.of("en", "ta", "en-ta").contains(initialLanguage)) ? initialLanguage : "en";
@@ -75,6 +91,8 @@ public class IvrService {
                 ? patientRepository.findByMobileNumber(normalized)
                 : List.of();
         Patient linkedPatient = matched.isEmpty() ? null : matched.get(0);
+        boolean abhaLinked = linkedPatient != null && linkedPatient.isAbhaLinked();
+        List<Map<String, Object>> activeTokensToday = linkedPatient != null ? getActiveTokensToday(linkedPatient.getId()) : List.of();
 
         IvrCallSession session = new IvrCallSession();
         session.setCallSid(callSid);
@@ -87,23 +105,17 @@ public class IvrService {
         session.setStartedAt(LocalDateTime.now());
         IvrCallSession saved = sessionRepository.save(session);
 
-        String greeting;
-        if (linkedPatient != null) {
-            greeting = localized(lang,
-                    "Hello " + linkedPatient.getFullName() + ", thank you for calling Aarogya Multi-Specialty Hospital. I am Ananya at reception. You can ask me about doctor availability, consultation timings, departments, hospital hours, or I can book an OPD token for you right away. How may I help you today?",
-                    "வணக்கம் " + linkedPatient.getFullName() + ", ஆரோக்கியா பல்நோக்கு மருத்துவமனை வரவேற்பறையில் இருந்து அனன்யா பேசுகிறேன். மருத்துவர் இருப்பு, ஆலோசனை நேரங்கள், துறை விவரங்கள், மருத்துவமனை நேரங்கள் பற்றி கேட்கலாம் அல்லது உடனே ஓபிடி டோக்கன் பதிவு செய்யலாம். இன்று நான் உங்களுக்கு எப்படி உதவலாம்?",
-                    "Vanakkam " + linkedPatient.getFullName() + "! Aarogya Multi-Specialty Hospital reception-la irundhu Ananya pesuren. Doctor availability, consultation timings, departments, hospital hours pathi kekalam — illa udane OPD token book pannalam. Enna help venum?");
-        } else {
-            greeting = localized(lang,
-                    "Hello, thank you for calling Aarogya Multi-Specialty Hospital. I am Ananya at reception. You can ask me about our departments, doctor availability, consultation timings, or hospital hours — or ask to book an OPD token directly. How may I assist you today?",
-                    "வணக்கம், ஆரோக்கியா பல்நோக்கு மருத்துவமனை வரவேற்பறையில் இருந்து அனன்யா பேசுகிறேன். துறைகள், மருத்துவர் இருப்பு, ஆலோசனை நேரங்கள், மருத்துவமனை நேரங்கள் பற்றி கேட்கலாம் அல்லது ஓபிடி டோக்கன் பதிவு செய்யலாம். இன்று நான் உங்களுக்கு எப்படி உதவலாம்?",
-                    "Vanakkam! Aarogya Multi-Specialty Hospital reception-la irundhu Ananya pesuren. Departments, doctor availability, timings, hospital hours pathi kekalam — illa direct-aa OPD token book pannalam. Enna help venum?");
-        }
+        String greeting = buildGreeting(linkedPatient, abhaLinked, activeTokensToday, lang);
 
         addTurn(saved, "IVR", lang, "RECEPTION_ASSIST", "GREETING", greeting);
         eventService.broadcast("IVR_CALL_UPDATED", sessionSummaryDto(saved));
 
         Map<String, Object> lookup = patientService.lookupByMobile(normalized, linkedPatient != null);
+        long tTts = System.nanoTime();
+        Map<String, Object> audio = safeTts(greeting, lang);
+        long ttsMs = (System.nanoTime() - tTts) / 1_000_000L;
+        long totalMs = (System.nanoTime() - tStart) / 1_000_000L;
+
         Map<String, Object> resp = new LinkedHashMap<>();
         resp.put("callSid", callSid);
         resp.put("sessionId", saved.getId());
@@ -113,15 +125,50 @@ public class IvrService {
         resp.put("lookupMatchType", lookup.get("matchType"));
         resp.put("patientLinked", linkedPatient != null);
         resp.put("patientName", linkedPatient != null ? linkedPatient.getFullName() : null);
+        resp.put("patientCode", linkedPatient != null ? linkedPatient.getPatientCode() : null);
+        resp.put("abhaLinked", abhaLinked);
+        resp.put("activeTodayTokens", activeTokensToday);
         resp.put("greeting", greeting);
         resp.put("departments", listLiveDepartments());
         resp.put("doctors", listLiveDoctors());
-        resp.put("audio", safeTts(greeting, lang));
+        resp.put("audio", audio);
+        resp.put("timingsMs", Map.of("ttsMs", ttsMs, "backendTotalMs", totalMs));
         return resp;
+    }
+
+    private String buildGreeting(Patient linkedPatient, boolean abhaLinked, List<Map<String, Object>> activeTokensToday, String lang) {
+        if (linkedPatient == null) {
+            return localized(lang,
+                    "Hello, thank you for calling Aarogya Hospital. I am Ananya at reception. Ask about hospital hours, doctors, or queues, or say a department to book an OPD token.",
+                    "வணக்கம், ஆரோக்கியா மருத்துவமனையில் இருந்து அனன்யா பேசுகிறேன். மருத்துவர் இருப்பு, நேரங்கள் பற்றி கேட்கலாம் அல்லது ஓபிடி டோக்கன் பதிவு செய்யலாம்.",
+                    "Vanakkam! Aarogya Hospital reception-la irundhu Ananya pesuren. Doctors, timings, queue pathi kekalam illa OPD token book pannalam.");
+        }
+        String name = linkedPatient.getFullName();
+        if (!activeTokensToday.isEmpty()) {
+            Map<String, Object> t = activeTokensToday.get(0);
+            String abhaTag = abhaLinked ? " Your ABHA profile is linked." : "";
+            String tokNum = String.valueOf(t.get("tokenNumber"));
+            String deptName = String.valueOf(t.get("departmentName"));
+            return localized(lang,
+                    "Hello " + name + ", I am Ananya at Aarogya Hospital." + abhaTag + " I see your active token " + tokNum + " for " + deptName + " today. How can I help?",
+                    "வணக்கம் " + name + ", அனன்யா பேசுகிறேன். இன்று " + deptName + " பிரிவில் உங்கள் டோக்கன் " + tokNum + " உள்ளது. எப்படி உதவலாம்?",
+                    "Vanakkam " + name + "! Ananya pesuren. Today " + deptName + "-la unga token " + tokNum + " iruku. Enna help venum?");
+        }
+        if (abhaLinked) {
+            return localized(lang,
+                    "Hello " + name + ", welcome back to Aarogya Hospital. I am Ananya, and your ABHA profile is linked. How can I help you today?",
+                    "வணக்கம் " + name + ", ஆரோக்கியா மருத்துவமனைக்கு மீண்டும் வருக. உங்கள் ABHA சுயவிவரம் இணைக்கப்பட்டுள்ளது. இன்று எப்படி உதவலாம்?",
+                    "Vanakkam " + name + "! Welcome back. Unga ABHA profile link-aa iruku. Enna help venum?");
+        }
+        return localized(lang,
+                "Hello " + name + ", welcome back to Aarogya Hospital. I am Ananya at reception. Ask about doctors, timings, or tell me a department to book an OPD token.",
+                "வணக்கம் " + name + ", ஆரோக்கியா மருத்துவமனைக்கு மீண்டும் வருக. மருத்துவர் இருப்பு, நேரங்கள் கேட்கலாம் அல்லது ஓபிடி டோக்கன் பதிவு செய்யலாம்.",
+                "Vanakkam " + name + "! Welcome back. Ananya pesuren. Doctors, timings kekalam illa OPD token book pannalam.");
     }
 
     @Transactional
     public Map<String, Object> processTurn(String callSid, String userText, String dtmfDigit, String languageOverride) {
+        long tStart = System.nanoTime();
         IvrCallSession session = sessionRepository.findByCallSid(callSid)
                 .orElseThrow(() -> new NotFoundException("IVR session not found: " + callSid));
         if (!"ACTIVE".equals(session.getCallStatus())) {
@@ -138,6 +185,9 @@ public class IvrService {
         List<Map<String, Object>> liveDepts = listLiveDepartments();
         List<Map<String, Object>> liveDoctors = listLiveDoctors();
         Map<String, Object> lookup = patientService.lookupByMobile(session.getCallerMobile(), session.getPatient() != null);
+        List<Map<String, Object>> activeTokensToday = session.getPatient() != null
+                ? getActiveTokensToday(session.getPatient().getId())
+                : List.of();
 
         Map<String, Object> aiPayload = new LinkedHashMap<>();
         aiPayload.put("call_sid", callSid);
@@ -147,16 +197,20 @@ public class IvrService {
         aiPayload.put("stage", session.getCurrentStage());
         aiPayload.put("caller_mobile_present", session.getCallerMobile() != null && !session.getCallerMobile().isBlank());
         aiPayload.put("verified", true);
+        aiPayload.put("include_tts", true);
         aiPayload.put("lookup", lookup);
         aiPayload.put("departments", liveDepts);
         aiPayload.put("doctors", liveDoctors);
         aiPayload.put("booked_token_number", session.getBookedTokenNumber());
+        aiPayload.put("active_tokens_today", activeTokensToday);
         aiPayload.put("patient_linked", session.getPatient() != null);
+        aiPayload.put("abha_linked", session.getPatient() != null && session.getPatient().isAbhaLinked());
         if (session.getPatient() != null) {
             aiPayload.put("patient_name", session.getPatient().getFullName());
             aiPayload.put("patient_code", session.getPatient().getPatientCode());
         }
 
+        long tAi = System.nanoTime();
         Map<String, Object> aiResult;
         try {
             aiResult = aiClientService.ivrTurn(aiPayload);
@@ -164,6 +218,7 @@ public class IvrService {
             log.warn("AI service unreachable during IVR turn, using local receptionist fallback: {}", e.getMessage());
             aiResult = deterministicFallback(session, input, dtmfDigit, liveDepts);
         }
+        long aiMs = (System.nanoTime() - tAi) / 1_000_000L;
 
         String nextLang = String.valueOf(aiResult.getOrDefault("language", session.getSelectedLanguage()));
         if (List.of("en", "ta", "en-ta").contains(nextLang)) {
@@ -179,23 +234,26 @@ public class IvrService {
         Map<String, Object> actionOutcome = new LinkedHashMap<>();
         OpdToken confirmedToken = null;
         boolean tokenAnnouncedAloud = false;
+        boolean replyModifiedByBackend = false;
 
         switch (action) {
             case "SET_LANGUAGE" -> {
+                replyModifiedByBackend = true;
                 nextStage = "RECEPTION_ASSIST";
                 reply = localized(nextLang,
-                        "Sure, I will speak with you in English. You can ask about doctor availability, consultation timings, departments, or book an OPD token directly.",
-                        "நிச்சயமாக, இனி தமிழில் பேசலாம். மருத்துவர் இருப்பு, ஆலோசனை நேரங்கள், துறை விவரங்கள் பற்றி கேட்கலாம் அல்லது ஓபிடி டோக்கன் பதிவு செய்யலாம்.",
-                        "Sure! Ippo Tanglish-la pesalam. Doctor availability, timings, departments pathi kekalam illa direct-aa OPD token book pannalam.");
+                        "Sure, I will speak with you in English. Ask about doctors, timings, or book an OPD token.",
+                        "நிச்சயமாக, இனி தமிழில் பேசலாம். மருத்துவர் இருப்பு, நேரங்கள் அல்லது ஓபிடி டோக்கன் பற்றி கேட்கலாம்.",
+                        "Sure! Ippo Tanglish-la pesalam. Doctors, timings, illa OPD token book pannalam.");
             }
             case "IDENTIFY_MOBILE" -> {
+                replyModifiedByBackend = true;
                 String rawMob = slots.get("mobile_number") != null ? String.valueOf(slots.get("mobile_number")) : input;
                 String normalized = PatientService.normalizeMobile(rawMob);
                 if (normalized == null || normalized.isBlank()) {
                     reply = localized(nextLang,
-                            "Please share a valid 10-digit mobile number, or tell me your full name, age, and gender to register.",
-                            "சரியான 10 இலக்க மொபைல் எண்ணைக் கூறவும், அல்லது புதிய பதிவிற்கு பெயர், வயது, பாலினம் கூறவும்.",
-                            "Valid 10-digit mobile number sollunga, illa name, age, gender solli register pannunga.");
+                            "Please share a valid 10-digit mobile number, or your name, age, and gender to register.",
+                            "சரியான 10 இலக்க மொபைல் எண்ணை அல்லது பெயர், வயது, பாலினம் கூறவும்.",
+                            "Valid 10-digit mobile number, illa name, age, gender sollunga.");
                 } else {
                     session.setCallerMobile(normalized);
                     List<Patient> matched = patientRepository.findByMobileNumber(normalized);
@@ -213,20 +271,21 @@ public class IvrService {
                         } else {
                             nextStage = "RECEPTION_ASSIST";
                             reply = localized(nextLang,
-                                    "Thank you! I found your profile under " + matched.get(0).getFullName() + ". Would you like to book an OPD token or ask about doctor timings?",
-                                    "நன்றி! " + matched.get(0).getFullName() + " என்ற பெயரில் உங்கள் பதிவு உள்ளது. எந்த பிரிவில் டோக்கன் வேண்டும் அல்லது மருத்துவர் நேரம் அறிய வேண்டுமா?",
-                                    "Thanks! " + matched.get(0).getFullName() + " profile kedaichuduchu. Token book pannalama illa doctor timings kekanuma?");
+                                    "Thank you! I found your profile under " + matched.get(0).getFullName() + ". Shall I book a token or check doctor timings?",
+                                    "நன்றி! " + matched.get(0).getFullName() + " என்ற பதிவு உள்ளது. டோக்கன் பதிவு செய்யட்டுமா?",
+                                    "Thanks! " + matched.get(0).getFullName() + " profile kedaichuduchu. Token book pannalama?");
                         }
                     } else {
                         nextStage = "PATIENT_REGISTRATION";
                         reply = localized(nextLang,
-                                "Thank you! I see this is a new number. Please tell me your full name, age, and gender (for example: 'Name Ravi Kumar, age 32, male'). ABHA linkage is completely optional.",
-                                "நன்றி! இது புதிய எண். தயவுசெய்து உங்கள் முழுப் பெயர், வயது மற்றும் பாலினம் கூறவும் (உதாரணம்: பெயர் ரவி குமார், வயது 32, ஆண்).",
-                                "Thanks! Idhu new number. Unga full name, age, gender sollunga (ex: 'Name Ravi Kumar, age 32, male'). ABHA optional dhan.");
+                                "This looks like a new number. Please tell me your full name, age, and gender (for example: 'Name Ravi Kumar, age 32, male'). ABHA is optional.",
+                                "இது புதிய எண். உங்கள் பெயர், வயது மற்றும் பாலினம் கூறவும் (உதாரணம்: பெயர் ரவி குமார், வயது 32, ஆண்).",
+                                "Idhu new number. Full name, age, gender sollunga (ex: 'Name Ravi Kumar, age 32, male'). ABHA optional.");
                     }
                 }
             }
             case "REGISTER_PATIENT" -> {
+                replyModifiedByBackend = true;
                 Map<String, Object> pReq = new LinkedHashMap<>();
                 pReq.put("fullName", slots.getOrDefault("full_name", "New Patient"));
                 pReq.put("age", slots.getOrDefault("age", 30));
@@ -246,36 +305,36 @@ public class IvrService {
                     confirmedToken = tryBookToken(session, pendingDept, nextLang, callSid, actionOutcome);
                     if (confirmedToken != null) {
                         reply = localized(nextLang,
-                                "Thank you, " + registered.getFullName() + ". You are now registered with Patient ID " + registered.getPatientCode() + ". " + buildSpokenTokenAnnouncement(confirmedToken, nextLang, registered.getFullName()),
-                                "நன்றி, " + registered.getFullName() + ". உங்கள் நோயாளி எண் " + registered.getPatientCode() + ". " + buildSpokenTokenAnnouncement(confirmedToken, nextLang, registered.getFullName()),
+                                "Thank you, " + registered.getFullName() + ". Registered with ID " + registered.getPatientCode() + ". " + buildSpokenTokenAnnouncement(confirmedToken, nextLang, registered.getFullName()),
+                                "நன்றி, " + registered.getFullName() + ". நோயாளி எண் " + registered.getPatientCode() + ". " + buildSpokenTokenAnnouncement(confirmedToken, nextLang, registered.getFullName()),
                                 "Thanks " + registered.getFullName() + "! Patient ID " + registered.getPatientCode() + ". " + buildSpokenTokenAnnouncement(confirmedToken, nextLang, registered.getFullName()));
                         nextStage = "TOKEN_CONFIRMED";
                         tokenAnnouncedAloud = true;
                     } else {
                         nextStage = "RECEPTION_ASSIST";
                         reply = localized(nextLang,
-                                "Registration complete! Your Patient ID is " + registered.getPatientCode() + ". " + actionOutcome.getOrDefault("errorMessage", "Which department would you like to book?"),
-                                "பதிவு முடிந்தது! உங்கள் நோயாளி எண் " + registered.getPatientCode() + ". எந்த துறையில் டோக்கன் பதிவு செய்ய வேண்டும்?",
-                                "Registration complete! Patient ID " + registered.getPatientCode() + ". Endha department-la token venum?");
+                                "Registration complete! Patient ID " + registered.getPatientCode() + ". " + actionOutcome.getOrDefault("errorMessage", "Which department would you like?"),
+                                "பதிவு முடிந்தது! நோயாளி எண் " + registered.getPatientCode() + ". எந்த துறை வேண்டும்?",
+                                "Registration complete! Patient ID " + registered.getPatientCode() + ". Endha department venum?");
                     }
                 } else {
                     nextStage = "RECEPTION_ASSIST";
                     reply = localized(nextLang,
-                            "Thank you, " + registered.getFullName() + ". Your registration is complete with Patient ID " + registered.getPatientCode() + ". Which department would you like to book an OPD token for, or do you have any questions?",
-                            "நன்றி, " + registered.getFullName() + ". உங்கள் பதிவு முடிந்தது, நோயாளி எண் " + registered.getPatientCode() + ". எந்த துறையில் ஓபிடி டோக்கன் வேண்டும்?",
-                            "Thanks " + registered.getFullName() + "! Registration complete, Patient ID " + registered.getPatientCode() + ". Endha department-la OPD token book pannanum?");
+                            "Thank you, " + registered.getFullName() + ". Patient ID " + registered.getPatientCode() + " is ready. Which department would you like to book?",
+                            "நன்றி, " + registered.getFullName() + ". நோயாளி எண் " + registered.getPatientCode() + ". எந்த துறையில் டோக்கன் வேண்டும்?",
+                            "Thanks " + registered.getFullName() + "! Patient ID " + registered.getPatientCode() + ". Endha department token venum?");
                 }
             }
             case "BOOK_TOKEN" -> {
+                replyModifiedByBackend = true;
                 String deptCode = String.valueOf(slots.getOrDefault("department_code", "GEN")).toUpperCase();
                 if (session.getPatient() == null) {
-                    // Direct registration prompt — NO OTP step
                     nextStage = "PATIENT_REGISTRATION";
                     String deptName = departmentRepository.findByCodeIgnoreCase(deptCode).map(Department::getName).orElse(deptCode);
                     reply = localized(nextLang,
-                            "I would be happy to book a " + deptName + " OPD token for you. Since you are a new caller, please share your full name, age, and gender (for example: 'Name Ravi Kumar, age 32, male').",
-                            deptName + " பிரிவில் ஓபிடி டோக்கன் பதிவு செய்கிறேன். புதிய நோயாளி என்பதால் உங்கள் பெயர், வயது, பாலினம் கூறவும் (உதாரணம்: பெயர் ரவி குமார், வயது 32, ஆண்).",
-                            deptName + "-la token book panna ready! New caller-na unga full name, age, gender sollunga (ex: 'Name Ravi Kumar, age 32, male').");
+                            "I can book a " + deptName + " token right away. Since you are a new caller, please share your full name, age, and gender (for example: 'Name Ravi Kumar, age 32, male').",
+                            deptName + " பிரிவில் டோக்கன் பதிவு செய்கிறேன். புதிய நோயாளி என்பதால் பெயர், வயது, பாலினம் கூறவும்.",
+                            deptName + "-la token book panna ready! Full name, age, gender sollunga (ex: 'Name Ravi Kumar, age 32, male').");
                 } else {
                     confirmedToken = tryBookToken(session, deptCode, nextLang, callSid, actionOutcome);
                     if (confirmedToken != null) {
@@ -285,37 +344,39 @@ public class IvrService {
                     } else if (Boolean.TRUE.equals(actionOutcome.get("duplicate"))) {
                         nextStage = "RECEPTION_ASSIST";
                         reply = localized(nextLang,
-                                "You already have an active OPD token in that department for today. Would you like to choose another department, check the queue, or cancel your existing token?",
-                                "அந்தத் துறையில் இன்று உங்களுக்கு ஏற்கனவே செயலில் உள்ள டோக்கன் உள்ளது. வேறு துறை வேண்டுமா அல்லது பழைய டோக்கனை ரத்து செய்ய வேண்டுமா?",
-                                "Andha department-la ungaluku today already active token iruku. Vera department book pannalama illa cancel pannalama?");
+                                "You already have an active OPD token in that department today. Would you like another department or to check your booking?",
+                                "அந்தத் துறையில் இன்று உங்களுக்கு ஏற்கனவே டோக்கன் உள்ளது. வேறு துறை வேண்டுமா?",
+                                "Andha department-la ungaluku today already active token iruku. Vera department venuma?");
                     } else {
                         nextStage = "RECEPTION_ASSIST";
                         reply = localized(nextLang,
-                                "I could not book that token right now: " + actionOutcome.getOrDefault("errorMessage", "Department unavailable") + ". Would you like to check another department?",
+                                "I could not book that token: " + actionOutcome.getOrDefault("errorMessage", "Department unavailable") + ". Would you like another department?",
                                 "இப்போது டோக்கன் பதிவு செய்ய முடியவில்லை: " + actionOutcome.getOrDefault("errorMessage", "பிரிவு கிடைக்கவில்லை"),
                                 "Ippo token book panna mudiyala: " + actionOutcome.getOrDefault("errorMessage", "Department unavailable"));
                     }
                 }
             }
             case "CANCEL_TOKEN" -> {
+                replyModifiedByBackend = true;
                 String tokNum = String.valueOf(slots.getOrDefault("token_number", session.getBookedTokenNumber() != null ? session.getBookedTokenNumber() : ""));
                 if (tokNum.isBlank()) {
                     reply = localized(nextLang,
-                            "Please share the OPD token number you would like to cancel, for example OPD-20261223-GEN-001.",
+                            "Please share the OPD token number to cancel, for example OPD-20261223-GEN-001.",
                             "ரத்து செய்ய வேண்டிய ஓபிடி டோக்கன் எண்ணைக் கூறவும்.",
                             "Cancel panna vendiya OPD token number sollunga.");
                 } else {
                     try {
                         Long patientId = session.getPatient() != null ? session.getPatient().getId() : null;
                         OpdToken cancelled = tokenService.cancelByTokenNumber(tokNum, patientId, "Cancelled via Reception Helpline", "ivr-system", "IVR");
+                        invalidateDeptCache();
                         actionOutcome.put("cancelledToken", cancelled.getTokenNumber());
                         reply = localized(nextLang,
-                                "Your token " + cancelled.getTokenNumber() + " for " + cancelled.getDepartment().getName() + " has been cancelled. I have also sent a cancellation SMS for your records. Is there anything else I can help you with?",
-                                "உங்கள் டோக்கன் " + cancelled.getTokenNumber() + " ரத்து செய்யப்பட்டது. வேறு ஏதேனும் உதவி வேண்டுமா?",
-                                "Unga token " + cancelled.getTokenNumber() + " cancel aayiduchu. Vera edhavadhu help venuma?");
+                                "Your token " + cancelled.getTokenNumber() + " for " + cancelled.getDepartment().getName() + " has been cancelled. Anything else I can help with?",
+                                "உங்கள் டோக்கன் " + cancelled.getTokenNumber() + " ரத்து செய்யப்பட்டது. வேறு உதவி வேண்டுமா?",
+                                "Unga token " + cancelled.getTokenNumber() + " cancel aayiduchu. Vera help venuma?");
                     } catch (Exception ex) {
                         reply = localized(nextLang,
-                                "I could not cancel that token: " + ex.getMessage() + ". Please double-check the token number.",
+                                "Could not cancel that token: " + ex.getMessage() + ".",
                                 "டோக்கனை ரத்து செய்ய முடியவில்லை: " + ex.getMessage(),
                                 "Cancel panna mudiyala: " + ex.getMessage());
                     }
@@ -323,23 +384,23 @@ public class IvrService {
                 nextStage = "RECEPTION_ASSIST";
             }
             case "CHECK_QUEUE" -> {
+                replyModifiedByBackend = true;
                 String deptCode = String.valueOf(slots.getOrDefault("department_code", "GEN")).toUpperCase();
                 Optional<Department> opt = departmentRepository.findByCodeIgnoreCase(deptCode);
                 if (opt.isPresent()) {
                     Department d = opt.get();
                     long waiting = tokenRepository.countByBookingDateAndDepartmentIdAndStatusIn(
-                            LocalDate.now(), d.getId(), List.of("BOOKED", "CHECKED_IN", "IN_CONSULTATION"));
+                            LocalDate.now(), d.getId(), ACTIVE_TOKEN_STATUSES);
                     long booked = tokenRepository.countByBookingDateAndDepartmentIdAndStatusNot(LocalDate.now(), d.getId(), "CANCELLED");
                     long rem = Math.max(0, d.getDailyCapacity() - booked);
                     reply = localized(nextLang,
-                            d.getName() + " (" + d.getLocation() + ") currently has " + waiting + " patient(s) in the active queue, with " + rem + " token slot(s) remaining today. Would you like me to book a token for you?",
-                            d.getTamilName() + " பிரிவில் தற்போது " + waiting + " நோயாளிகள் வரிசையில் உள்ளனர். இன்று " + rem + " டோக்கன் இடங்கள் மீதமுள்ளன. டோக்கன் பதிவு செய்யட்டுமா?",
-                            d.getName() + "-la ippo " + waiting + " patients queue-la irukanga, today " + rem + " slots remaining. Token book pannava?");
+                            d.getName() + " has " + waiting + " patient(s) in queue and " + rem + " slot(s) left today. Shall I book a token?",
+                            d.getTamilName() + " வரிசையில் " + waiting + " நோயாளிகள் உள்ளனர்; " + rem + " இடங்கள் மீதமுள்ளன. டோக்கன் பதிவு செய்யட்டுமா?",
+                            d.getName() + "-la " + waiting + " patients queue-la irukanga, " + rem + " slots left. Token book pannava?");
                 }
                 nextStage = "RECEPTION_ASSIST";
             }
-            case "DOCTOR_AVAILABILITY", "CONSULTATION_TIMINGS", "DEPARTMENT_INFO", "HOSPITAL_INFO", "POLICY_INFO", "LIST_DEPARTMENTS" -> {
-                // Keep rich reply generated by dialogue_engine and stay in RECEPTION_ASSIST for natural follow-up
+            case "DOCTOR_AVAILABILITY", "CONSULTATION_TIMINGS", "DEPARTMENT_INFO", "HOSPITAL_INFO", "POLICY_INFO", "LIST_DEPARTMENTS", "MY_BOOKING" -> {
                 nextStage = "RECEPTION_ASSIST";
             }
             case "END_CALL" -> {
@@ -347,6 +408,7 @@ public class IvrService {
                 session.setEndedAt(LocalDateTime.now());
                 session.setDurationSeconds((int) Duration.between(session.getStartedAt(), session.getEndedAt()).toSeconds());
                 nextStage = "COMPLETED";
+                aiClientService.clearIvrContext(callSid);
             }
             default -> {
                 if (!"COMPLETED".equals(nextStage)) {
@@ -355,11 +417,37 @@ public class IvrService {
             }
         }
 
+        // Reuse inline TTS synthesized by ai-service when the backend did not modify reply (saves 1 full HTTP hop!)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> inlineAudio = aiResult.get("audio") instanceof Map ? (Map<String, Object>) aiResult.get("audio") : null;
+        Map<String, Object> audio;
+        long ttsMs = 0L;
+        if (!replyModifiedByBackend && inlineAudio != null && Boolean.TRUE.equals(inlineAudio.get("available"))) {
+            audio = inlineAudio;
+            Object lm = inlineAudio.get("latencyMs");
+            ttsMs = lm instanceof Number ? ((Number) lm).longValue() : 0L;
+        } else {
+            long tTts = System.nanoTime();
+            audio = safeTts(reply, session.getSelectedLanguage());
+            ttsMs = (System.nanoTime() - tTts) / 1_000_000L;
+        }
+
         session.setCurrentStage(nextStage);
         session.setDurationSeconds((int) Math.max(1, Duration.between(session.getStartedAt(), LocalDateTime.now()).toSeconds()));
         sessionRepository.save(session);
         addTurn(session, "IVR", session.getSelectedLanguage(), nextStage, intent, reply);
         eventService.broadcast("IVR_CALL_UPDATED", sessionSummaryDto(session));
+
+        Map<String, Object> aiTimings = aiResult.get("timingsMs") instanceof Map
+                ? (Map<String, Object>) aiResult.get("timingsMs")
+                : Map.of();
+        long backendTotalMs = (System.nanoTime() - tStart) / 1_000_000L;
+        Map<String, Object> timingsMs = new LinkedHashMap<>();
+        timingsMs.put("aiMs", aiMs);
+        timingsMs.put("ragMs", aiTimings.getOrDefault("ragMs", 0));
+        timingsMs.put("llmMs", aiTimings.getOrDefault("llmMs", 0));
+        timingsMs.put("ttsMs", ttsMs);
+        timingsMs.put("backendTotalMs", backendTotalMs);
 
         Map<String, Object> resp = new LinkedHashMap<>();
         resp.put("callSid", callSid);
@@ -372,12 +460,30 @@ public class IvrService {
         resp.put("verified", session.isVerified());
         resp.put("patientLinked", session.getPatient() != null);
         resp.put("patientName", session.getPatient() != null ? session.getPatient().getFullName() : null);
+        resp.put("abhaLinked", session.getPatient() != null && session.getPatient().isAbhaLinked());
         resp.put("bookedTokenNumber", session.getBookedTokenNumber());
         resp.put("tokenAnnouncedAloud", tokenAnnouncedAloud);
         resp.put("actionOutcome", actionOutcome);
         resp.put("token", confirmedToken != null ? tokenService.toDto(confirmedToken) : null);
-        resp.put("audio", safeTts(reply, session.getSelectedLanguage()));
+        resp.put("audio", audio);
+        resp.put("timingsMs", timingsMs);
         return resp;
+    }
+
+    private List<Map<String, Object>> getActiveTokensToday(Long patientId) {
+        return tokenRepository.findByPatientIdAndBookingDateAndStatusInOrderByBookedAtDesc(
+                        patientId, LocalDate.now(), ACTIVE_TOKEN_STATUSES)
+                .stream()
+                .map(t -> {
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("tokenNumber", t.getTokenNumber());
+                    m.put("departmentCode", t.getDepartment().getCode());
+                    m.put("departmentName", t.getDepartment().getName());
+                    m.put("doctorName", t.getDoctor().getFullName());
+                    m.put("queuePosition", t.getQueuePosition());
+                    m.put("status", t.getStatus());
+                    return m;
+                }).toList();
     }
 
     private OpdToken tryBookToken(IvrCallSession session, String deptCode, String lang, String callSid, Map<String, Object> actionOutcome) {
@@ -392,6 +498,7 @@ public class IvrService {
                     callSid,
                     "ivr-system",
                     "IVR");
+            invalidateDeptCache();
             session.setBookedTokenNumber(tok.getTokenNumber());
             actionOutcome.put("token", tokenService.toDto(tok));
             return tok;
@@ -407,30 +514,28 @@ public class IvrService {
     private String buildSpokenTokenAnnouncement(OpdToken tok, String lang, String patientName) {
         String room = tok.getDoctor().getRoomNumber() != null ? tok.getDoctor().getRoomNumber() : tok.getDepartment().getLocation();
         return localized(lang,
-                "Your appointment is confirmed, " + patientName + ". Please note your OPD token number carefully: "
-                        + tok.getTokenNumber()
-                        + ". Department: " + tok.getDepartment().getName()
-                        + ". Consulting doctor: " + tok.getDoctor().getFullName()
-                        + ", Room " + room
-                        + ". Appointment date: " + tok.getBookingDate()
-                        + ". Your queue position is number " + tok.getQueuePosition()
-                        + ". Please arrive 15 minutes early. I have also sent these details by SMS for your convenience. Is there anything else I can assist you with?",
-                "உங்கள் முன்பதிவு உறுதி செய்யப்பட்டது, " + patientName + ". உங்கள் ஓபிடி டோக்கன் எண்ணை கவனமாகக் குறித்துக் கொள்ளுங்கள்: "
-                        + tok.getTokenNumber()
-                        + ". துறை: " + tok.getDepartment().getTamilName()
-                        + ". மருத்துவர்: " + tok.getDoctor().getFullName()
-                        + ", அறை " + room
-                        + ". தேதி: " + tok.getBookingDate()
-                        + ". வரிசை எண்: " + tok.getQueuePosition()
-                        + ". தயவுசெய்து 15 நிமிடங்களுக்கு முன்பாக வரவும். உங்கள் வசதிக்காக SMS வழியாகவும் இந்த விவரங்களை அனுப்பியுள்ளேன். வேறு ஏதேனும் உதவி வேண்டுமா?",
-                "Unga appointment confirm aayiduchu, " + patientName + ". Unga OPD token number-a gavanama note pannikkonga: "
+                "Your appointment is confirmed, " + patientName + ". OPD token number: "
                         + tok.getTokenNumber()
                         + ". Department: " + tok.getDepartment().getName()
                         + ". Doctor: " + tok.getDoctor().getFullName()
                         + ", Room " + room
                         + ". Date: " + tok.getBookingDate()
-                        + ". Queue position number " + tok.getQueuePosition()
-                        + ". Please 15 minutes munnaadi vaanga. Extra convenience-kaga SMS-um anupiruken. Vera edhavadhu help venuma?");
+                        + ". Queue position: " + tok.getQueuePosition()
+                        + ". Please arrive 15 minutes early. An SMS copy has also been sent. Anything else I can help with?",
+                "முன்பதிவு உறுதி செய்யப்பட்டது, " + patientName + ". உங்கள் ஓபிடி டோக்கன் எண்: "
+                        + tok.getTokenNumber()
+                        + ". துறை: " + tok.getDepartment().getTamilName()
+                        + ". மருத்துவர்: " + tok.getDoctor().getFullName()
+                        + ", அறை " + room
+                        + ". வரிசை எண்: " + tok.getQueuePosition()
+                        + ". 15 நிமிடம் முன்பாக வரவும். SMS அனுப்பப்பட்டுள்ளது. வேறு உதவி வேண்டுமா?",
+                "Appointment confirm aayiduchu, " + patientName + ". OPD token number: "
+                        + tok.getTokenNumber()
+                        + ". Department: " + tok.getDepartment().getName()
+                        + ". Doctor: " + tok.getDoctor().getFullName()
+                        + ", Room " + room
+                        + ". Queue #" + tok.getQueuePosition()
+                        + ". 15 minutes munnaadi vaanga. SMS anupiruken. Vera help venuma?");
     }
 
     @Transactional
@@ -438,13 +543,14 @@ public class IvrService {
         IvrCallSession session = sessionRepository.findByCallSid(callSid)
                 .orElseThrow(() -> new NotFoundException("IVR session not found: " + callSid));
         if ("ACTIVE".equals(session.getCallStatus())) {
-            session.setCallStatus(session.getBookedTokenNumber() != null ? "COMPLETED" : "COMPLETED");
+            session.setCallStatus("COMPLETED");
             session.setEndedAt(LocalDateTime.now());
             session.setDurationSeconds((int) Math.max(1, Duration.between(session.getStartedAt(), session.getEndedAt()).toSeconds()));
             session.setCurrentStage("COMPLETED");
             sessionRepository.save(session);
             eventService.broadcast("IVR_CALL_UPDATED", sessionSummaryDto(session));
         }
+        aiClientService.clearIvrContext(callSid);
         return sessionSummaryDto(session);
     }
 
@@ -463,8 +569,17 @@ public class IvrService {
 
     public List<Map<String, Object>> listLiveDepartments() {
         LocalDate today = LocalDate.now();
-        return departmentRepository.findByActiveTrueOrderByNameAsc().stream().map(d -> {
-            long used = tokenRepository.countByBookingDateAndDepartmentIdAndStatusNot(today, d.getId(), "CANCELLED");
+        long now = System.currentTimeMillis();
+        if (!cachedDepts.isEmpty() && today.equals(deptsCachedDate) && (now - deptsCachedAtMs) < DEPT_CACHE_TTL_MS) {
+            return cachedDepts;
+        }
+        // Single grouped count query replaces 10 per-department COUNT queries
+        Map<Long, Long> usedMap = new HashMap<>();
+        for (Object[] row : tokenRepository.countActiveByDepartmentOnDate(today)) {
+            usedMap.put(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
+        }
+        List<Map<String, Object>> result = departmentRepository.findByActiveTrueOrderByNameAsc().stream().map(d -> {
+            long used = usedMap.getOrDefault(d.getId(), 0L);
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("id", d.getId());
             m.put("code", d.getCode());
@@ -477,16 +592,29 @@ public class IvrService {
             m.put("description", d.getDescription());
             return m;
         }).toList();
+        cachedDepts = result;
+        deptsCachedDate = today;
+        deptsCachedAtMs = now;
+        return result;
     }
 
     public List<Map<String, Object>> listLiveDoctors() {
-        return doctorRepository.findAll().stream().map(doc -> {
-            List<Map<String, Object>> sessions = opdSessionRepository.findByDoctorIdAndActiveTrue(doc.getId()).stream()
-                    .map(s -> Map.<String, Object>of(
+        long now = System.currentTimeMillis();
+        if (!cachedDoctors.isEmpty() && (now - doctorsCachedAtMs) < DOCTOR_CACHE_TTL_MS) {
+            return cachedDoctors;
+        }
+        // Single bulk query for all active sessions replaces 30 per-doctor queries
+        Map<Long, List<Map<String, Object>>> sessionsByDoctor = new HashMap<>();
+        for (OpdSession s : opdSessionRepository.findByActiveTrue()) {
+            if (s.getDoctor() == null) continue;
+            sessionsByDoctor.computeIfAbsent(s.getDoctor().getId(), k -> new ArrayList<>())
+                    .add(Map.<String, Object>of(
                             "label", s.getSessionLabel(),
                             "days", s.getDayPattern(),
                             "time", s.getStartTime() + "-" + s.getEndTime()
-                    )).toList();
+                    ));
+        }
+        List<Map<String, Object>> result = doctorRepository.findAll().stream().map(doc -> {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("fullName", doc.getFullName());
             m.put("departmentCode", doc.getDepartment().getCode());
@@ -496,9 +624,12 @@ public class IvrService {
             m.put("roomNumber", doc.getRoomNumber());
             m.put("consultationFee", doc.getConsultationFee());
             m.put("available", doc.isAvailable());
-            m.put("sessions", sessions);
+            m.put("sessions", sessionsByDoctor.getOrDefault(doc.getId(), List.of()));
             return m;
         }).toList();
+        cachedDoctors = result;
+        doctorsCachedAtMs = now;
+        return result;
     }
 
     public Map<String, Object> getSessionWithTranscript(Long id) {
@@ -581,6 +712,6 @@ public class IvrService {
                 return Map.of("action", "BOOK_TOKEN", "language", session.getSelectedLanguage(), "intent", "BOOK_TOKEN", "next_stage", "TOKEN_CONFIRMED", "slots", Map.of("department_code", code), "reply", "Booking token.");
             }
         }
-        return Map.of("action", "NONE", "language", session.getSelectedLanguage(), "intent", "RETRY", "next_stage", "RECEPTION_ASSIST", "slots", Map.of(), "reply", "Could you please repeat that? You can ask about doctor availability, consultation timings, departments, or book an OPD token.");
+        return Map.of("action", "NONE", "language", session.getSelectedLanguage(), "intent", "RETRY", "next_stage", "RECEPTION_ASSIST", "slots", Map.of(), "reply", "Could you repeat that? Ask about doctors, timings, queues, or book an OPD token.");
     }
 }

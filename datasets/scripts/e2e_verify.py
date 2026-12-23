@@ -78,7 +78,7 @@ def main() -> int:
 
     _, q1, ms_q1 = req("POST", "/api/simulator/call/turn", {"callSid": call_sid, "userText": "What are your hospital timings?"})
     timings["ivrTimingsEnquiryMs"] = ms_q1
-    check("IVR Enquiry: Hospital Timings (No Booking)", q1.get("action") == "HOSPITAL_INFO" and "8:00" in q1.get("reply", "") and not q1.get("bookedTokenNumber"), f"action={q1.get('action')}, {ms_q1} ms")
+    check("IVR Enquiry: Hospital Timings (No Booking)", q1.get("action") == "HOSPITAL_INFO" and ("8 am" in q1.get("reply", "").lower() or "8:00" in q1.get("reply", "")) and not q1.get("bookedTokenNumber"), f"action={q1.get('action')}, {ms_q1} ms")
 
     _, q2, ms_q2 = req("POST", "/api/simulator/call/turn", {"callSid": call_sid, "userText": "Which doctors are available in Cardiology?"})
     timings["ivrDoctorEnquiryMs"] = ms_q2

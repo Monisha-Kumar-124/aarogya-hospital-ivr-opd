@@ -1,6 +1,6 @@
 {
-  "total": 18,
-  "passed": 18,
+  "total": 20,
+  "passed": 20,
   "failed": 0,
   "results": [
     {
@@ -64,9 +64,19 @@
       "detail": "References rendered"
     },
     {
+      "test": "Simulator Grouped Selector (3 Headings, 14 Numbers, Zero PII)",
+      "passed": true,
+      "detail": "headings=True, count=14, pii_leak=False"
+    },
+    {
       "test": "Helpline Enquiry: Hospital Timings",
       "passed": true,
       "detail": "Answered timings without booking"
+    },
+    {
+      "test": "Patient Switch Resets Session State",
+      "passed": true,
+      "detail": "cleared=True"
     },
     {
       "test": "Helpline Enquiry: Cardiology Doctors",
@@ -76,12 +86,12 @@
     {
       "test": "Helpline Direct Booking (No OTP) + Replay Announcement",
       "passed": true,
-      "detail": "token=OPD-20261223-CAR-006, replayBtn=True"
+      "detail": "token=OPD-20261223-CAR-009, replayBtn=True"
     },
     {
       "test": "Cross-App Sync: Token in Admin UI",
       "passed": true,
-      "detail": "found=OPD-20261223-CAR-006"
+      "detail": "found=OPD-20261223-CAR-009"
     },
     {
       "test": "Zero App Browser Console Errors",

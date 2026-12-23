@@ -1,0 +1,167 @@
+{
+  "before": {
+    "call_start_cold_ms": 12210,
+    "turns": {
+      "timings_en": {
+        "totalMs": 2034,
+        "ttsMs": 1,
+        "action": "HOSPITAL_INFO"
+      },
+      "doctor_en": {
+        "totalMs": 8051,
+        "ttsMs": 7823,
+        "action": "DOCTOR_AVAILABILITY"
+      },
+      "queue_en": {
+        "totalMs": 1296,
+        "ttsMs": 1136,
+        "action": "CHECK_QUEUE"
+      },
+      "policy_en": {
+        "totalMs": 2917,
+        "ttsMs": 2717,
+        "action": "BOOK_TOKEN (misrouted!)"
+      },
+      "freeform_en": {
+        "totalMs": 14590,
+        "ttsMs": 1091,
+        "action": "POLICY_INFO"
+      },
+      "timings_ta": {
+        "totalMs": 1483,
+        "ttsMs": 1318,
+        "action": "HOSPITAL_INFO"
+      }
+    },
+    "voice_e2e": {
+      "totalMs": 17640,
+      "asrMs": 17374,
+      "ttsMs": 1,
+      "action": "DOCTOR_AVAILABILITY"
+    }
+  },
+  "after": {
+    "call_start_cold_ms": 2321,
+    "call_start_tts": {
+      "available": true,
+      "engine": "gtts",
+      "voice": "gTTS-en-IN-female",
+      "gender": "female",
+      "speechRate": "+8%",
+      "mimeType": "audio/mpeg",
+      "bytesLength": 110396,
+      "latencyMs": 1683
+    },
+    "call_start_timings": {
+      "backendTotalMs": 2064,
+      "ttsMs": 1889
+    },
+    "turns": {
+      "timings_en": {
+        "totalMs": 172,
+        "action": "HOSPITAL_INFO",
+        "intent": "HOSPITAL_TIMINGS",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-en-IN-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 1,
+        "ragMs": 0,
+        "llmMs": 0,
+        "ttsCached": true,
+        "replyLen": 228
+      },
+      "doctor_en": {
+        "totalMs": 1751,
+        "action": "DOCTOR_AVAILABILITY",
+        "intent": "DOCTOR_AVAILABILITY",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-en-IN-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 1555,
+        "ragMs": 0,
+        "llmMs": 0,
+        "ttsCached": false,
+        "replyLen": 187
+      },
+      "queue_en": {
+        "totalMs": 917,
+        "action": "CHECK_QUEUE",
+        "intent": "CHECK_QUEUE",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-en-IN-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 372,
+        "ragMs": 0,
+        "llmMs": 0,
+        "ttsCached": false,
+        "replyLen": 86
+      },
+      "policy_en": {
+        "totalMs": 12590,
+        "action": "POLICY_INFO",
+        "intent": "POLICY_ENQUIRY",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-en-IN-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 1488,
+        "ragMs": 237,
+        "llmMs": 8517,
+        "ttsCached": false,
+        "replyLen": 312
+      },
+      "freeform_en": {
+        "totalMs": 10742,
+        "action": "POLICY_INFO",
+        "intent": "POLICY_ENQUIRY",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-en-IN-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 1148,
+        "ragMs": 201,
+        "llmMs": 8506,
+        "ttsCached": false,
+        "replyLen": 270
+      },
+      "timings_ta": {
+        "totalMs": 585,
+        "action": "HOSPITAL_INFO",
+        "intent": "HOSPITAL_TIMINGS",
+        "ttsEngine": "gtts",
+        "ttsVoice": "gTTS-ta-female",
+        "ttsSpeechRate": "+8%",
+        "ttsMs": 1,
+        "ragMs": 0,
+        "llmMs": 0,
+        "ttsCached": true,
+        "replyLen": 163
+      }
+    },
+    "voice_e2e": {
+      "totalMs": 12285,
+      "asrMs": 12040,
+      "transcript": "Which doctors are available in Cardiology?",
+      "ttsMs": 1,
+      "ttsEngine": "gtts",
+      "ttsSpeechRate": "+8%",
+      "ttsCached": true,
+      "action": "DOCTOR_AVAILABILITY"
+    },
+    "warm_repeat": {
+      "call_start_warm_ms": 69,
+      "timings_en_warm_ms": 85,
+      "doctor_en_warm_ms": 79
+    }
+  },
+  "summary": {
+    "avgTextTurnBeforeMs": 5061.8,
+    "avgTextTurnAfterMs": 4459.5,
+    "avgTextTurnReductionPct": 11.9,
+    "callStartBeforeMs": 12210,
+    "callStartAfterColdMs": 2321,
+    "callStartAfterWarmMs": 69,
+    "voiceE2eBeforeMs": 17640,
+    "voiceE2eAfterMs": 12285,
+    "asrBeforeMs": 17374,
+    "asrAfterMs": 12040
+  }
+}

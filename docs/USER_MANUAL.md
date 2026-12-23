@@ -35,13 +35,22 @@ Both applications run against the same backend and database and can be kept open
 10. **Audit Logs**: Filterable log of administrative, booking, authentication, and analytics actions.
 
 ## 4. Using the Patient Helpline Desk (Ananya — Receptionist)
-1. Choose a **Caller Line** profile and preferred language (`English`, `தமிழ்`, or `Tanglish`).
-2. Press the green **CALL** button. **Ananya** answers in a natural female voice and welcomes both general enquiries and OPD token booking — **no OTP step is required**.
+1. Expand **Caller Line** and select one of the **14 synthetic test numbers**, organized into 3 privacy-safe groups (no names or ABHA IDs are shown in the selector):
+   - **Patients with ABHA Linked (5)**: `+91-90000-00001` (EN), `+91-90000-00002` (EN-TA), `+91-90000-00003` (TA), `+91-90000-00006` (EN · Senior), `+91-90000-00007` (EN · General OPD).
+   - **Patients without ABHA Linked (5)**: `+91-90000-00181` (TA), `+91-90000-00182` (EN-TA), `+91-90000-00183` (EN), `+91-90000-00187` (EN · General OPD), `+91-90000-00188` (TA).
+   - **Additional Scenarios (4)**:
+     - `+91-90000-00988` — First-Time Patient (new registration without ABHA)
+     - `+91-90000-00189` — Returning Patient (No ABHA · quick booking)
+     - `+91-90000-00365` — Patient with Existing Booking Today (try *"Check my booking"*)
+     - `+91-90000-00991` — Hospital Enquiries Only (no booking created)
+   Switching to another number automatically ends any active call, clears conversation history and session state, and loads the selected patient scenario cleanly.
+2. Press the green **CALL** button. **Ananya** answers in a natural female voice at a slightly brisk **+8%** speaking pace (`en-IN-NeerjaNeural` / `ta-IN-PallaviNeural` with `gTTS` `1.08×` and offline female `espeak-ng` fallbacks) and welcomes both general enquiries and OPD token booking — **no OTP step is required**.
 3. Speak (using the **SPEAK** microphone button powered by Whisper Large-v3-Turbo), type naturally, or tap a quick prompt chip to ask about:
-   - **Hospital timings** (*"What are your hospital timings?"*)
+   - **Hospital timings** (*"Hospital timings"*)
    - **Department details** (*"Which departments do you have?"*)
-   - **Doctor availability & consultation timings** (*"Which doctors are available in Cardiology?"*, *"Pediatrics consultation timings"*)
+   - **Doctor availability & consultation timings** (*"Which doctors are available in Cardiology?"*)
    - **Queue wait status** (*"Check Orthopedics queue"*)
-   - **Hospital policies** (registration requirements, optional ABHA, cancellation rules)
+   - **Existing booking today** (*"Check my booking"* / *"What is my token today?"*)
+   - **Hospital policies** (documents to bring, registration requirements, cancellation policy, wheelchair/parking)
    - **OPD token booking** (*"Book Cardiology token"*) — new callers simply provide name, age, and gender in natural language to register and receive a token in the same call.
 4. **Spoken Token Confirmation**: When a token is booked, Ananya **announces the OPD token number aloud** along with the department, consulting doctor, room number, appointment date, and queue position. Use **Replay Announcement** on the green confirmation card anytime to replay the voice confirmation. An SMS copy is also logged under **SMS Messages**.

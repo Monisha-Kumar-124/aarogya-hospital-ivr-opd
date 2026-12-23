@@ -159,6 +159,8 @@ services:
       PRELOAD_MODELS: ${PRELOAD_MODELS:-true}
       TTS_EN_VOICE: ${TTS_EN_VOICE:-en-IN-NeerjaNeural}
       TTS_TA_VOICE: ${TTS_TA_VOICE:-ta-IN-PallaviNeural}
+      TTS_SPEECH_RATE: ${TTS_SPEECH_RATE:-+8%}
+      TTS_TEMPO_FACTOR: ${TTS_TEMPO_FACTOR:-1.08}
       DATASETS_DIR: /datasets
       EVAL_RESULTS_DIR: /eval_results
       AUTO_INGEST_KB: "true"

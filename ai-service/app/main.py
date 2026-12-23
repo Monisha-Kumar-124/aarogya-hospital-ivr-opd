@@ -15,13 +15,13 @@ from pydantic import BaseModel
 
 from app.assistant.admin_assistant import handle_admin_chat
 from app.config import settings
-from app.ivr.dialogue_engine import process_ivr_turn
+from app.ivr.dialogue_engine import clear_call_context, process_ivr_turn
 from app.llm.ollama_client import ollama_health
 from app.rag.embeddings import embedding_status
 from app.rag.ingestion import ingest_knowledge_base, list_indexed_documents
 from app.rag.retriever import retrieve_secure
 from app.speech.asr import asr_status, transcribe_bytes
-from app.speech.tts import synthesize_speech
+from app.speech.tts import prewarm_common_phrases, synthesize_speech
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("ai-service")
@@ -62,6 +62,7 @@ async def lifespan(app: FastAPI):
             except Exception as exc:
                 logger.warning("Whisper preload failed: %s", exc)
             await warmup_ollama()
+            await prewarm_common_phrases()
         asyncio.create_task(_bg_preload())
 
     yield
@@ -152,6 +153,12 @@ async def assistant_chat(
 @app.post("/ai/ivr/turn", dependencies=[Depends(verify_internal_key)])
 async def ivr_turn(payload: dict[str, Any]) -> dict[str, Any]:
     return await process_ivr_turn(payload)
+
+
+@app.delete("/ai/ivr/context/{call_sid}", dependencies=[Depends(verify_internal_key)])
+async def ivr_clear_context(call_sid: str) -> dict[str, Any]:
+    cleared = clear_call_context(call_sid)
+    return {"callSid": call_sid, "cleared": cleared}
 
 
 @app.post("/ai/speech/asr", dependencies=[Depends(verify_internal_key)])

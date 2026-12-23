@@ -58,6 +58,19 @@ public class AiClientService {
                 .body(new ParameterizedTypeReference<>() {});
     }
 
+    public void clearIvrContext(String callSid) {
+        if (callSid == null || callSid.isBlank()) return;
+        try {
+            restClient.delete()
+                    .uri("/ai/ivr/context/{callSid}", callSid)
+                    .header("X-Internal-Service-Key", internalKey)
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (Exception ignored) {
+            // Never block call termination if AI context eviction fails
+        }
+    }
+
     public Map<String, Object> ragDocuments(String role) {
         return restClient.get()
                 .uri("/ai/rag/documents")

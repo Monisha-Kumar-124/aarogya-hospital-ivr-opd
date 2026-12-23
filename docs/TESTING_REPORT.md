@@ -10,32 +10,47 @@ All results in this report were **actually executed** against the live Dockerize
 |---|---|---|
 | Synthetic Dataset Validation (`seed=42`) | **PASSED (0 errors across all 8 datasets)** | `datasets/validation_report.json` |
 | Backend JUnit + MockMvc (`mvn test`) | **5 / 5 PASSED** | `HospitalBackendTests.java` |
-| AI Service Unit Tests (`pytest`) | **7 / 7 PASSED** (`3.26 s`) | `ai-service/tests/test_security_and_ivr.py` |
+| AI Service Unit Tests (`pytest`) | **8 / 8 PASSED** (`1.15 s`) | `ai-service/tests/test_security_and_ivr.py` |
 | RAG Security Benchmark (40 cases, 8 categories) | **40 / 40 PASSED (100.0%, 0 leaks)** | `datasets/eval_results/rag_security_results.json` |
+| All-14 Simulator Profiles + Isolation + `+8%` Pace | **14 / 14 + Isolation PASSED** (5 ABHA, 5 No-ABHA, 4 Scenarios) | Live verification (`task-994`) |
 | End-to-End API Integration (`e2e_verify.py`) | **20 / 20 PASSED** | `datasets/eval_results/e2e_results.json` |
-| Real Browser UI Verification (`playwright_verify.py`) | **18 / 18 PASSED** (`0` app errors, `0` HTTP `>=400`) | `datasets/eval_results/playwright_results.json` |
-| Live Voice-Upload E2E (`POST /api/simulator/call/voice`) | **PASSED** (`HTTP 200`, `11.39 s`, exact transcript, female audio) | Live inline verification (`SIM-E3317A35`) |
+| Real Browser UI Verification (`playwright_verify.py`) | **20 / 20 PASSED** (`0` app errors, `0` HTTP `>=400`) | `datasets/eval_results/playwright_results.json` |
+| Live Voice-Upload E2E (`POST /api/simulator/call/voice`) | **PASSED** (`12.29 s` total, `12.04 s` ASR, `245 ms` IVR/TTS) | `datasets/eval_results/ivr_latency_comparison.json` |
 | Female TTS Evaluation (EN / TA / EN-TA, 15 sentences) | **15 / 15 (100.0%)**, all via **`edge-tts 7.4.2`**, avg `1,253.6 ms` | `datasets/eval_results/tts_eval_results.json` |
 | ASR Evaluation (`faster-whisper large-v3-turbo`, 15 + 4 accents + 3 SNR) | Zero prompt bleed; **96.7% accent word acc.**, **`0.0` WER clean/15 dB**, overall CER `0.335` | `datasets/eval_results/asr_eval_results.json` |
 | LLM Safety Baseline (`ollama/qwen3:4b`, 15 stratified) | `0.0%` hallucinations, `0.0%` policy violations, `46.7%` intent / `53.3%` action | `datasets/eval_results/llm_eval_results.json` |
-| Docker Stack Health & Dynamic-Date Seeder | **6 / 6 healthy** (`todayGeneratedTokens=54` on `2026-12-23`) | `docker compose ps` |
+| Docker Stack Health & Dynamic-Date Seeder | **6 / 6 healthy** (`520` patients, `1,523` tokens baseline) | `docker compose ps` |
 
 ---
 
 ## 2. Response Latency — Before vs After Optimization
 
+### A. IVR Receptionist Pipeline (`datasets/eval_results/ivr_latency_comparison.json`)
+Optimizations: Whisper `num_workers=1` + single-pass bandpass filter + `without_timestamps=True` + `max_new_tokens=64` + tighter VAD; streaming Ollama `qwen3:4b` with early JSON stop (`num_ctx=1024`, `num_predict=75`); smart RAG gating (`_needs_rag`); inline TTS synthesis (saves 1 backend↔AI HTTP hop); grouped MySQL queries + TTL cache; 6 pre-warmed `+8%` female TTS phrases; concise spoken replies.
+
+| IVR Scenario | Before | After | Warm Repeat | Speedup / Component Breakdown |
+|---|---|---|---|---|
+| Call Start (`POST /api/simulator/call/start`) | `12,210 ms` | **`2,321 ms`** | **`69 ms`** | **5.3× faster cold** (`ttsMs: 1,889`) |
+| English Hospital Timings (`timings_en`) | `2,034 ms` | **`172 ms`** | **`85 ms`** | **11.8× faster** (`ragMs: 0, llmMs: 0, ttsMs: 1`) |
+| Cardiology Doctor Availability (`doctor_en`) | `8,051 ms` | **`1,751 ms`** | **`79 ms`** | **4.6× faster cold** (`ragMs: 0, llmMs: 0, ttsMs: 1,555`) |
+| Orthopedics Queue (`queue_en`) | `1,296 ms` | **`917 ms`** | — | **−29.2%** (`ragMs: 0, llmMs: 0, ttsMs: 372`) |
+| Tamil Hospital Timings (`timings_ta`) | `1,483 ms` | **`585 ms`** | — | **2.5× faster** (`ragMs: 0, llmMs: 0, ttsMs: 1`) |
+| Policy/Documents (`policy_en`) | `2,917 ms` *(misrouted to `BOOK_TOKEN`!)* | **`12,590 ms`** *(correct `POLICY_INFO`)* | — | Fixed routing (`ragMs: 237, llmMs: 8,517, ttsMs: 1,488`) |
+| Freeform Wheelchair/Parking (`freeform_en`) | `14,590 ms` | **`10,742 ms`** | — | **−26.4%** (`ragMs: 201, llmMs: 8,506, ttsMs: 1,148`) |
+| **Avg 5 Apples-to-Apples Text Turns** | `5,490.8 ms` | **`2,833.4 ms`** | — | **−48.4%** |
+| **Live Voice Upload E2E (`voice_e2e`)** | `17,640 ms` | **`12,285 ms`** | — | **−30.4%** (`asrMs: 12,040`, IVR+TTS: `245 ms`) |
+| **Whisper `large-v3-turbo` ASR Only** | `17,374 ms` | **`12,040 ms`** | — | **−30.7%** (exact transcript) |
+
+*Note: Warm `e2e_verify.py` timings after cache warm-up: call start `139 ms`, timings `458 ms`, doctor availability `434 ms`, queue `447 ms`, no-OTP booking + spoken announcement `2,734 ms`.*
+
+### B. Admin Dashboard & Assistant Optimization
 | Operation | Before Optimization | After Optimization | Improvement / Notes |
 |---|---|---|---|
-| Admin Login (`POST /api/auth/login`) | `662 ms` (warm `197 ms`) | **`144 ms`** | Pooled connections & warm JVM |
-| Overview KPIs (`GET /api/overview`) | `316–444 ms` (`0` today tokens) | **`211 ms`** (`54` today tokens) | Removed overview audit spam + dynamic date seeding |
-| AI Assistant Analytics (`"Summarize today's hospital activity"`) | **`22,202 ms`** (`chart=False`, timed out) | **`159 ms`** (`chart_points=10`) | **139× faster** (deterministic DB-grounded analytics) |
-| AI Assistant Doctor Workload Chart | — (not supported) | **`132 ms`** (`12` points) | New allow-listed `DOCTOR_WORKLOAD` template |
-| AI Assistant RAG Policy Q&A | **`23,199 ms`** (`citations=4`) | **`14,260 ms`** (`citations=3`) | **38.5% faster** (hybrid retrieval, pooled `httpx`, `keep_alive: "30m"`) |
-| Simulator Call Start (`POST /api/simulator/call/start`) | `883–955 ms` (`espeak-ng` male) | **`2,688 ms`** (live **`edge-tts en-IN-NeerjaNeural`**, cached **`1 ms`**) | Upgraded to neural Indian female voice |
-| IVR Enquiry: Hospital Timings | — (not supported) | **`5,654 ms`** (`HOSPITAL_INFO`) | Natural receptionist enquiry + live TTS |
-| IVR Enquiry: Doctor Availability | — (not supported) | **`3,233 ms`** (`DOCTOR_AVAILABILITY`) | Queries live `/api/internal/doctors` |
-| IVR Enquiry: Queue Status | — (not supported) | **`1,411 ms`** (`CHECK_QUEUE`) | Fast deterministic live queue response |
-| IVR Direct Booking (No OTP) + Spoken Announcement | — (required OTP) | **`3,121 ms`** (`announcedAloud=True`) | Removed OTP; mandatory spoken token announcement |
+| Admin Login (`POST /api/auth/login`) | `662 ms` (warm `197 ms`) | **`144–355 ms`** | Pooled connections & warm JVM |
+| Overview KPIs (`GET /api/overview`) | `316–444 ms` (`0` today tokens) | **`145–211 ms`** (`54` today tokens) | Removed overview audit spam + dynamic date seeding |
+| AI Assistant Analytics (`"Summarize today's hospital activity"`) | **`22,202 ms`** (`chart=False`, timed out) | **`111–202 ms`** (`chart_points=10`) | **>100× faster** (deterministic DB-grounded analytics) |
+| AI Assistant Doctor Workload Chart | — (not supported) | **`61–144 ms`** (`12` points) | New allow-listed `DOCTOR_WORKLOAD` template |
+| AI Assistant RAG Policy Q&A | **`23,199 ms`** (`citations=4`) | **`14,252–14,305 ms`** (`citations=3`) | **38.5% faster** (hybrid retrieval, pooled `httpx`, `keep_alive: "30m"`) |
 
 ---
 

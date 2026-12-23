@@ -22,8 +22,17 @@ public interface OpdTokenRepository extends JpaRepository<OpdToken, Long> {
     long countByBookingDateAndDepartmentIdAndStatusNot(LocalDate date, Long deptId, String excludedStatus);
     long countByBookingDateAndDepartmentId(LocalDate date, Long deptId);
     long countByBookingDateAndDepartmentIdAndStatusIn(LocalDate date, Long deptId, Collection<String> statuses);
+    List<OpdToken> findByPatientIdAndBookingDateAndStatusInOrderByBookedAtDesc(
+            Long patientId, LocalDate bookingDate, Collection<String> statuses);
     boolean existsByPatientIdAndDepartmentIdAndBookingDateAndStatusIn(
             Long patientId, Long departmentId, LocalDate bookingDate, Collection<String> statuses);
+
+    @Query("""
+        SELECT t.department.id, COUNT(t) FROM OpdToken t
+        WHERE t.bookingDate = :date AND t.status <> 'CANCELLED'
+        GROUP BY t.department.id
+    """)
+    List<Object[]> countActiveByDepartmentOnDate(@Param("date") LocalDate date);
 
     @Query("""
         SELECT COALESCE(MAX(t.queuePosition), 0) FROM OpdToken t

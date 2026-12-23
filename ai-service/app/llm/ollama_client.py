@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 from typing import Any
 
 import httpx
@@ -73,6 +74,95 @@ async def chat_completion(
         "model": data.get("model", settings.ollama_model),
         "eval_count": data.get("eval_count", 0),
         "total_duration_ms": round(data.get("total_duration", 0) / 1_000_000, 1),
+    }
+
+
+def _has_balanced_json_object(text: str) -> bool:
+    """Returns True as soon as a complete top-level JSON object appears in streamed output."""
+    s = strip_thinking(text).strip()
+    start = s.find("{")
+    if start < 0:
+        return False
+    depth = 0
+    in_str = False
+    esc = False
+    for ch in s[start:]:
+        if esc:
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return True
+    return False
+
+
+async def chat_completion_stream(
+    messages: list[dict[str, str]],
+    temperature: float = 0.1,
+    json_mode: bool = False,
+    timeout: float = 8.5,
+    num_predict: int = 75,
+    num_ctx: int = 1024,
+) -> dict[str, Any]:
+    """Streaming Ollama completion that early-exits as soon as a balanced JSON object completes."""
+    t0 = time.perf_counter()
+    payload: dict[str, Any] = {
+        "model": settings.ollama_model,
+        "messages": messages,
+        "stream": True,
+        "think": False,
+        "keep_alive": "30m",
+        "options": {
+            "temperature": temperature,
+            "num_ctx": num_ctx,
+            "num_predict": num_predict,
+            "num_thread": 4,
+        },
+    }
+    if json_mode:
+        payload["format"] = "json"
+
+    client = _get_client()
+    chunks: list[str] = []
+    eval_count = 0
+    model_name = settings.ollama_model
+    async with client.stream("POST", "/api/chat", json=payload, timeout=timeout) as resp:
+        resp.raise_for_status()
+        async for line in resp.aiter_lines():
+            if not line:
+                continue
+            try:
+                data = json.loads(line)
+            except Exception:
+                continue
+            model_name = data.get("model", model_name)
+            delta = (data.get("message") or {}).get("content", "")
+            if delta:
+                chunks.append(delta)
+                if json_mode and "}" in delta and _has_balanced_json_object("".join(chunks)):
+                    eval_count += len(chunks)
+                    break
+            if data.get("done"):
+                eval_count = data.get("eval_count", len(chunks))
+                break
+
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+    return {
+        "content": strip_thinking("".join(chunks)),
+        "model": model_name,
+        "eval_count": eval_count,
+        "total_duration_ms": elapsed_ms,
     }
 
 

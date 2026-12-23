@@ -45,7 +45,7 @@ def get_whisper_model():
                 device="cpu",
                 compute_type=settings.whisper_compute_type,
                 cpu_threads=settings.whisper_cpu_threads,
-                num_workers=2,
+                num_workers=1,
                 download_root=settings.whisper_cache_dir,
             )
             _whisper_error = None
@@ -68,13 +68,14 @@ def asr_status() -> dict[str, Any]:
 
 
 def _to_wav_16k(input_path: Path, output_path: Path) -> None:
+    # Single-pass bandpass filter (avoids 2-pass dynaudnorm CPU overhead while cutting hum/hiss)
     cmd = [
         "ffmpeg",
         "-y",
         "-i",
         str(input_path),
         "-af",
-        "highpass=f=80,lowpass=f=7800,dynaudnorm",
+        "highpass=f=80,lowpass=f=7800",
         "-ar",
         "16000",
         "-ac",
@@ -157,10 +158,12 @@ def transcribe_bytes(audio_bytes: bytes, suffix: str = ".webm", language: str | 
             best_of=1,
             temperature=0.0,
             condition_on_previous_text=False,
+            without_timestamps=True,
+            max_new_tokens=64,
             no_speech_threshold=0.6,
             compression_ratio_threshold=2.2,
             vad_filter=True,
-            vad_parameters={"min_silence_duration_ms": 400, "speech_pad_ms": 200},
+            vad_parameters={"min_silence_duration_ms": 250, "speech_pad_ms": 150},
             initial_prompt=prompt_arg,
         )
         raw_text = " ".join(s.text.strip() for s in segments).strip()

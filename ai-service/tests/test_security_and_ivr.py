@@ -99,3 +99,54 @@ def test_asr_normalization_and_tts_token_formatting():
     assert _normalize_hospital_transcript("o p d 20261223 gen 001") == "OPD-20261223-GEN-001"
     spoken = format_for_speech("Your token is OPD-20261223-CAR-007.")
     assert "O P D, 2026, 12, 23, C A R, 0 0 7" in spoken
+
+
+def test_ivr_speed_rag_gating_my_booking_and_isolation():
+    from app.config import settings
+    from app.ivr.dialogue_engine import _CALL_CONTEXT, _get_ctx, _needs_rag, clear_call_context
+
+    # 1. Female speaking pace increased slightly (+8% / 1.08x)
+    assert settings.tts_speech_rate == "+8%"
+    assert 1.05 <= settings.tts_tempo_factor <= 1.10
+
+    # 2. Smart RAG gating skips simple chitchat and enables for policies/facilities
+    assert _needs_rag("ok thanks") is False
+    assert _needs_rag("hello there") is False
+    assert _needs_rag("Do you have wheelchair access and parking?") is True
+    assert _needs_rag("What documents should I bring and what is the cancellation policy?") is True
+
+    # 3. Policy question mentioning "visit" and "cancellation" must NOT book or cancel a token
+    depts = [{"code": "GEN", "name": "General Medicine", "location": "Block A", "remaining": 20, "dailyCapacity": 40}]
+    pol = _fast_path_rule_check({
+        "user_text": "What documents should I bring for an OPD visit and what is the cancellation policy?",
+        "stage": "RECEPTION_ASSIST",
+        "language": "en",
+        "departments": depts,
+        "doctors": [],
+        "patient_linked": True,
+    })
+    assert pol is None  # Handled by policy/RAG path, NOT hijacked by BOOK_TOKEN or CANCEL_TOKEN
+
+    # 4. Deterministic MY_BOOKING handler announces active token without LLM
+    my_tok = _fast_path_rule_check({
+        "user_text": "What is my token today?",
+        "stage": "RECEPTION_ASSIST",
+        "language": "en",
+        "departments": depts,
+        "doctors": [],
+        "patient_linked": True,
+        "patient_name": "Jayakumar Babu",
+        "active_tokens_today": [{"tokenNumber": "OPD-20261223-GEN-003", "departmentName": "General Medicine", "doctorName": "Dr. Ashok Krishnan", "queuePosition": 3}],
+    })
+    assert my_tok is not None and my_tok["action"] == "MY_BOOKING"
+    assert "OPD-20261223-GEN-003" in my_tok["reply"]
+
+    # 5. Strict per-call context isolation on clear_call_context
+    ctx = _get_ctx("CALL-ISO-1")
+    ctx["pending_department"] = "CAR"
+    ctx["history"].append({"role": "user", "content": "Book Cardiology"})
+    assert "CALL-ISO-1" in _CALL_CONTEXT
+    assert clear_call_context("CALL-ISO-1") is True
+    assert "CALL-ISO-1" not in _CALL_CONTEXT
+    assert clear_call_context("CALL-ISO-1") is False
+
