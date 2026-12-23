@@ -1,0 +1,99 @@
+{
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Admin Login & Overview KPIs",
+      "passed": true,
+      "detail": "Rendered live KPIs + charts"
+    },
+    {
+      "test": "Admin Module: Patients",
+      "passed": true,
+      "detail": "heading='Patient Management'"
+    },
+    {
+      "test": "Admin Module: OPD Tokens",
+      "passed": true,
+      "detail": "heading='OPD Token Management'"
+    },
+    {
+      "test": "Admin Module: Departments & Doctors",
+      "passed": true,
+      "detail": "heading='Departments & Doctors'"
+    },
+    {
+      "test": "Admin Module: IVR Call Monitoring",
+      "passed": true,
+      "detail": "heading='IVR Call Monitoring'"
+    },
+    {
+      "test": "Admin Module: SMS Monitoring",
+      "passed": true,
+      "detail": "heading='SMS Monitoring'"
+    },
+    {
+      "test": "Admin Module: RAG Monitoring",
+      "passed": true,
+      "detail": "heading='RAG Monitoring'"
+    },
+    {
+      "test": "Admin Module: Security Monitoring",
+      "passed": true,
+      "detail": "heading='Security Monitoring'"
+    },
+    {
+      "test": "Admin Module: Audit Logs",
+      "passed": true,
+      "detail": "heading='Audit Logs'"
+    },
+    {
+      "test": "UI Patient Registration Modal",
+      "passed": true,
+      "detail": "name=Playwright Verify 8258"
+    },
+    {
+      "test": "AI Assistant Dynamic Chart UI",
+      "passed": true,
+      "detail": "recharts_svgs=2"
+    },
+    {
+      "test": "AI Assistant RAG Citations UI",
+      "passed": true,
+      "detail": "Citations rendered"
+    },
+    {
+      "test": "Simulator Call + Mock OTP Chip",
+      "passed": true,
+      "detail": "Verify Mock OTP: 724166"
+    },
+    {
+      "test": "Simulator Live OPD Token Booking",
+      "passed": true,
+      "detail": "token=OPD-20261222-CAR-007"
+    },
+    {
+      "test": "Cross-App Sync: Token in Admin UI",
+      "passed": true,
+      "detail": "found=OPD-20261222-CAR-007"
+    },
+    {
+      "test": "Admin Download ZIP Link (HTTP 200)",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "test": "Zero Browser Console Errors",
+      "passed": true,
+      "detail": "count=0 []"
+    },
+    {
+      "test": "Zero HTTP >=400 Network Errors",
+      "passed": true,
+      "detail": "count=0 []"
+    }
+  ],
+  "console_errors": [],
+  "http_errors": []
+}

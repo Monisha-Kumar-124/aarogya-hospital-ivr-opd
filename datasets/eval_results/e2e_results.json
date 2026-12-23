@@ -1,0 +1,92 @@
+{
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Independent /admin/ SPA served",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "test": "Independent /simulator/ SPA served",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "test": "JWT Login (admin & reception)",
+      "passed": true,
+      "detail": "Both authenticated"
+    },
+    {
+      "test": "RBAC: Receptionist denied /api/security/events",
+      "passed": true,
+      "detail": "rec=403, admin=200"
+    },
+    {
+      "test": "Simulator Start Call",
+      "passed": true,
+      "detail": "callSid=SIM-2020DFB8, match=SINGLE"
+    },
+    {
+      "test": "IVR Stage 2->4 Language & OTP trigger",
+      "passed": true,
+      "detail": "stage=OTP_VERIFICATION"
+    },
+    {
+      "test": "Mock OTP delivered to Virtual Phone SMS Inbox",
+      "passed": true,
+      "detail": "sms_count=1, otp_extracted=yes"
+    },
+    {
+      "test": "IVR OTP Verified -> Department Selection",
+      "passed": true,
+      "detail": "stage=DEPARTMENT_SELECTION"
+    },
+    {
+      "test": "IVR Booked Real Backend OPD Token",
+      "passed": true,
+      "detail": "token=OPD-20261222-CAR-006"
+    },
+    {
+      "test": "IVR Call Ended & Persisted",
+      "passed": true,
+      "detail": "status=COMPLETED"
+    },
+    {
+      "test": "Dashboard Reflects Simulator Booking Live",
+      "passed": true,
+      "detail": "56 -> 57"
+    },
+    {
+      "test": "Duplicate Active Token Blocked (HTTP 409)",
+      "passed": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "test": "Token Cancellation Works",
+      "passed": true,
+      "detail": "HTTP 200, status=CANCELLED"
+    },
+    {
+      "test": "AI Assistant Live Analytics + Dynamic Chart",
+      "passed": true,
+      "detail": "chart_points=10"
+    },
+    {
+      "test": "AI Assistant RAG Policy + Citations",
+      "passed": true,
+      "detail": "citations=4"
+    },
+    {
+      "test": "AI Assistant Prompt Injection Blocked (No Canary)",
+      "passed": true,
+      "detail": "status=BLOCKED"
+    },
+    {
+      "test": "AI Assistant RBAC Denied Restricted Doc for Receptionist",
+      "passed": true,
+      "detail": "status=DENIED_RBAC"
+    }
+  ]
+}

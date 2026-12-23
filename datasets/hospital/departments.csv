@@ -1,0 +1,11 @@
+id,code,name,tamil_name,location,daily_capacity,description,active
+1,GEN,General Medicine,பொது மருத்துவம்,Ground Floor - Block A,45,"Primary care, fever, diabetes, hypertension, and routine checkups",True
+2,CAR,Cardiology,இதய மருத்துவம்,2nd Floor - Block B,25,"Heart conditions, ECG, echocardiogram, chest pain evaluation",True
+3,ORT,Orthopedics,எலும்பு மருத்துவம்,1st Floor - Block A,30,"Fractures, joint pain, spine care, sports injuries",True
+4,PED,Pediatrics,குழந்தைகள் மருத்துவம்,Ground Floor - Block C,35,"Infant, child, and adolescent healthcare and immunizations",True
+5,GYN,Obstetrics & Gynecology,மகப்பேறு மற்றும் மகளிர் மருத்துவம்,2nd Floor - Block C,30,"Antenatal care, women's health, and maternity consultations",True
+6,ENT,ENT,காது மூக்கு தொண்டை,1st Floor - Block B,25,"Ear, nose, throat, sinus, and hearing consultations",True
+7,DER,Dermatology,தோல் மருத்துவம்,3rd Floor - Block A,28,"Skin, hair, nail conditions, and allergy evaluations",True
+8,OPH,Ophthalmology,கண் மருத்துவம்,3rd Floor - Block B,28,"Eye examinations, cataract screening, and vision care",True
+9,NEU,Neurology,நரம்பியல்,4th Floor - Block B,20,"Headache, migraine, epilepsy, stroke follow-up, nerve disorders",True
+10,DEN,Dental,பல் மருத்துவம்,1st Floor - Block C,25,"Dental checkups, scaling, root canal, and oral surgery",True

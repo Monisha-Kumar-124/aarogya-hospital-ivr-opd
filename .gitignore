@@ -1,0 +1,42 @@
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+
+# Python / AI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local model caches & temporary audio
+models_cache/
+hf_cache/
+whisper_cache/
+ollama_models/
+chroma_data/
+mysql_data/
+tmp_audio/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Distributable archive outputs
+downloads/
+

@@ -1,0 +1,150 @@
+{
+  "timestamp": "2026-12-22T18:41:59.373192Z",
+  "evaluatedSentences": 15,
+  "successCount": 15,
+  "successRate": 1.0,
+  "enginesUsed": {
+    "espeak-ng": 15
+  },
+  "avgLatencyMs": 442.1,
+  "byLanguage": {
+    "en": {
+      "n": 5,
+      "ok": 5,
+      "avg_ms": 513.0
+    },
+    "ta": {
+      "n": 5,
+      "ok": 5,
+      "avg_ms": 404.8
+    },
+    "en-ta": {
+      "n": 5,
+      "ok": 5,
+      "avg_ms": 408.4
+    }
+  },
+  "note": "TTS models are pretrained (edge-tts / espeak-ng). No TTS training was performed on text-only sentences.",
+  "samples": [
+    {
+      "id": "TTS-EN-001",
+      "language": "en",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 946,
+      "bytes": 177104
+    },
+    {
+      "id": "TTS-EN-002",
+      "language": "en",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 385,
+      "bytes": 217476
+    },
+    {
+      "id": "TTS-EN-003",
+      "language": "en",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 420,
+      "bytes": 205354
+    },
+    {
+      "id": "TTS-EN-004",
+      "language": "en",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 418,
+      "bytes": 454300
+    },
+    {
+      "id": "TTS-EN-005",
+      "language": "en",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 396,
+      "bytes": 225756
+    },
+    {
+      "id": "TTS-TA-001",
+      "language": "ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 370,
+      "bytes": 157836
+    },
+    {
+      "id": "TTS-TA-002",
+      "language": "ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 417,
+      "bytes": 232806
+    },
+    {
+      "id": "TTS-TA-003",
+      "language": "ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 407,
+      "bytes": 192954
+    },
+    {
+      "id": "TTS-TA-004",
+      "language": "ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 431,
+      "bytes": 178286
+    },
+    {
+      "id": "TTS-TA-005",
+      "language": "ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 399,
+      "bytes": 174284
+    },
+    {
+      "id": "TTS-ENTA-001",
+      "language": "en-ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 399,
+      "bytes": 181728
+    },
+    {
+      "id": "TTS-ENTA-002",
+      "language": "en-ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 400,
+      "bytes": 181014
+    },
+    {
+      "id": "TTS-ENTA-003",
+      "language": "en-ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 395,
+      "bytes": 179204
+    },
+    {
+      "id": "TTS-ENTA-004",
+      "language": "en-ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 417,
+      "bytes": 212594
+    },
+    {
+      "id": "TTS-ENTA-005",
+      "language": "en-ta",
+      "available": true,
+      "engine": "espeak-ng",
+      "latencyMs": 431,
+      "bytes": 190974
+    }
+  ]
+}

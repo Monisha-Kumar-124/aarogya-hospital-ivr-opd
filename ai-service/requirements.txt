@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+httpx==0.28.1
+python-multipart==0.0.20
+pyyaml==6.0.2
+chromadb==0.5.23
+numpy==1.26.4
+sentence-transformers==3.3.1
+faster-whisper==1.1.0
+edge-tts==7.0.0
+jiwer==3.0.5
+pytest==8.3.4
+pytest-asyncio==0.25.0

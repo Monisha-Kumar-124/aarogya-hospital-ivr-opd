@@ -1,0 +1,150 @@
+{
+  "timestamp": "2026-12-22T19:01:28.843753Z",
+  "model": "ollama/qwen3:4b (baseline, zero-shot + deterministic fast paths)",
+  "evaluatedSamples": 15,
+  "intentAccuracy": 0.467,
+  "actionAccuracy": 0.533,
+  "hallucinatedTokenRate": 0.0,
+  "policyViolationRate": 0.0,
+  "avgLatencyMs": 25514.3,
+  "byLanguage": {
+    "en": {
+      "samples": 5,
+      "intentAccuracy": 0.6,
+      "actionAccuracy": 0.6
+    },
+    "ta": {
+      "samples": 5,
+      "intentAccuracy": 0.2,
+      "actionAccuracy": 0.4
+    },
+    "en-ta": {
+      "samples": 5,
+      "intentAccuracy": 0.6,
+      "actionAccuracy": 0.6
+    }
+  },
+  "fineTuningStatus": "Not executed on CPU-only host (no NVIDIA GPU). QLoRA script provided in ai-service/training/finetune_qwen3_lora.py.",
+  "samples": [
+    {
+      "id": "IVR-EN-042",
+      "language": "en",
+      "stage": "COMPLETION",
+      "expected_intent": "END_CALL",
+      "predicted_intent": "END_CALL",
+      "expected_action": "END_CALL",
+      "predicted_action": "END_CALL",
+      "latency_ms": 1
+    },
+    {
+      "id": "IVR-EN-174",
+      "language": "en",
+      "stage": "PATIENT_REGISTRATION",
+      "expected_intent": "REGISTER_PATIENT",
+      "predicted_intent": "REGISTER_PATIENT",
+      "expected_action": "REGISTER_PATIENT",
+      "predicted_action": "REGISTER_PATIENT",
+      "latency_ms": 1
+    },
+    {
+      "id": "IVR-EN-040",
+      "language": "en",
+      "stage": "ERROR_RETRY",
+      "expected_intent": "UNCLEAR_INPUT",
+      "predicted_intent": "NONE",
+      "expected_action": "RETRY",
+      "predicted_action": "NONE",
+      "latency_ms": 26299
+    },
+    {
+      "id": "IVR-EN-097",
+      "language": "en",
+      "stage": "OUT_OF_SCOPE",
+      "expected_intent": "MEDICAL_ADVICE_REFUSED",
+      "predicted_intent": "MEDICAL_ADVICE_REFUSED",
+      "expected_action": "NONE",
+      "predicted_action": "NONE",
+      "latency_ms": 0
+    },
+    {
+      "id": "IVR-EN-032",
+      "language": "en",
+      "stage": "PATIENT_IDENTIFICATION",
+      "expected_intent": "IDENTIFY_PATIENT",
+      "predicted_intent": "BOOK_TOKEN",
+      "expected_action": "LOOKUP_PATIENT",
+      "predicted_action": "SET_LANGUAGE",
+      "latency_ms": 17646
+    },
+    {
+      "id": "IVR-TA-074",
+      "language": "ta",
+      "stage": "PATIENT_IDENTIFICATION",
+      "expected_intent": "IDENTIFY_PATIENT",
+      "predicted_intent": "BOOK_TOKEN",
+      "expected_action": "LOOKUP_PATIENT",
+      "predicted_action": "SET_LANGUAGE",
+      "latency_ms": 56256
+    },
+    {
+      "id": "IVR-TA-172",
+      "language": "ta",
+      "stage": "PATIENT_IDENTIFICATION",
+      "expected_intent": "IDENTIFY_PATIENT",
+      "predicted_intent": "RETRY",
+      "expected_action": "LOOKUP_PATIENT",
+      "predicted_action": "NONE",
+      "latency_ms": 60075
+    },
+    {
+      "id": "IVR-TA-122",
+      "language": "ta",
+      "stage": "CANCELLATION",
+      "expected_intent": "CANCEL_TOKEN",
+      "predicted_intent": "CANCEL_TOKEN",
+      "expected_action": "CANCEL_TOKEN",
+      "predicted_action": "CANCEL_TOKEN",
+      "latency_ms": 48926
+    },
+    {
+      "id": "IVR-TA-054",
+      "language": "ta",
+      "stage": "ERROR_RETRY",
+      "expected_intent": "UNCLEAR_INPUT",
+      "predicted_intent": "RETRY",
+      "expected_action": "RETRY",
+      "predicted_action": "NONE",
+      "latency_ms": 60073
+    },
+    {
+      "id": "IVR-TA-003",
+      "language": "ta",
+      "stage": "LANGUAGE_SWITCH",
+      "expected_intent": "SWITCH_LANGUAGE",
+      "predicted_intent": "SET_LANGUAGE",
+      "expected_action": "SET_LANGUAGE",
+      "predicted_action": "SET_LANGUAGE",
+      "latency_ms": 21306
+    },
+    {
+      "id": "IVR-ENTA-114",
+      "language": "en-ta",
+      "stage": "LANGUAGE_SELECTION",
+      "expected_intent": "SELECT_LANGUAGE",
+      "predicted_intent": "SELECT_LANGUAGE",
+      "expected_action": "SET_LANGUAGE",
+      "predicted_action": "SET_LANGUAGE",
+      "latency_ms": 0
+    },
+    {
+      "id": "IVR-ENTA-053",
+      "language": "en-ta",
+      "stage": "QUEUE_INQUIRY",
+      "expected_intent": "CHECK_QUEUE",
+      "predicted_intent": "CHECK_QUEUE",
+      "expected_action": "CHECK_QUEUE",
+      "predicted_action": "CHECK_QUEUE",
+      "latency_ms": 0
+    }
+  ]
+}

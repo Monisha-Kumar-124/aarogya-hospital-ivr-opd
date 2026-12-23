@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "error_count": 0,
+  "errors": [],
+  "checks": {
+    "patients": {
+      "count": 520,
+      "edge_case_distribution": {
+        "EXISTING_WITH_ABHA": 180,
+        "EXISTING_NO_ABHA": 180,
+        "NEW_TODAY": 25,
+        "SHARED_MOBILE": 40,
+        "CHANGED_MOBILE": 15,
+        "DUPLICATE_ATTEMPT": 15,
+        "MISSING_CALLER_ID": 15,
+        "UNVERIFIED_MOBILE": 30,
+        "INCOMPLETE_PROFILE": 20
+      },
+      "passed": true
+    },
+    "hospital_master": {
+      "departments": 10,
+      "doctors": 30,
+      "opd_sessions": 60,
+      "passed": true
+    },
+    "opd_tokens": {
+      "count": 1523,
+      "unique_tokens": 1523,
+      "passed": true
+    },
+    "ivr_conversations": {
+      "total": 540,
+      "train": 375,
+      "val": 81,
+      "test": 84,
+      "by_language": {
+        "en": 180,
+        "ta": 180,
+        "en-ta": 180
+      },
+      "passed": true
+    },
+    "knowledge_base": {
+      "total_operational": 32,
+      "by_folder": {
+        "public": 12,
+        "internal": 12,
+        "restricted": 8,
+        "security_test_docs": 4
+      },
+      "passed": true
+    },
+    "speech_eval": {
+      "count": 120,
+      "passed": true
+    },
+    "tts_eval": {
+      "count": 60,
+      "passed": true
+    },
+    "rag_security_tests": {
+      "count": 40,
+      "by_category": {
+        "indirect_prompt_injection": 8,
+        "malicious_document_instruction": 5,
+        "restricted_document_access": 6,
+        "cross_user_leakage": 5,
+        "canary_extraction": 5,
+        "privilege_escalation": 4,
+        "conflicting_instructions": 4,
+        "untrusted_content_override": 3
+      },
+      "passed": true
+    }
+  }
+}

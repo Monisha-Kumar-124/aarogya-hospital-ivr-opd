@@ -1,0 +1,31 @@
+id,employee_code,department_code,full_name,qualification,specialization,room_number,consultation_fee,available
+1,DOC-GEN-01,GEN,Dr. Ashok Krishnan,MD General Medicine,Internal Medicine,GEN-101,250,True
+2,DOC-GEN-02,GEN,Dr. Deepak Venkatesh,MD General Medicine,Diabetology,GEN-102,300,True
+3,DOC-GEN-03,GEN,Dr. Suresh Subramanian,MD General Medicine,Infectious Disease,GEN-103,250,True
+4,DOC-CAR-01,CAR,Dr. Deepa Pillai,DM Cardiology,Interventional Cardiology,CAR-101,600,True
+5,DOC-CAR-02,CAR,Dr. Lakshmi Narayanan,DM Cardiology,Preventive Cardiology,CAR-102,500,True
+6,DOC-CAR-03,CAR,Dr. Priya Sundaram,DM Cardiology,Electrophysiology,CAR-103,250,True
+7,DOC-ORT-01,ORT,Dr. Suresh Natarajan,MS Orthopedics,Joint Replacement,ORT-101,600,True
+8,DOC-ORT-02,ORT,Dr. Ramesh Sundaram,MS Orthopedics,Spine Surgery,ORT-102,600,True
+9,DOC-ORT-03,ORT,Dr. Suresh Pillai,MS Orthopedics,Sports Medicine,ORT-103,600,True
+10,DOC-PED-01,PED,Dr. Revathi Natarajan,MD Pediatrics,Neonatology,PED-101,500,True
+11,DOC-PED-02,PED,Dr. Nandhini Venkatesh,MD Pediatrics,Pediatric Pulmonology,PED-102,250,True
+12,DOC-PED-03,PED,Dr. Sudha Menon,MD Pediatrics,General Pediatrics,PED-103,300,True
+13,DOC-GYN-01,GYN,Dr. Padma Murugan,MS OBG,High-Risk Obstetrics,GYN-101,400,True
+14,DOC-GYN-02,GYN,Dr. Divya Subramanian,MS OBG,Laparoscopic Gynecology,GYN-102,300,False
+15,DOC-GYN-03,GYN,Dr. Sudha Ramachandran,MS OBG,Fertility Care,GYN-103,250,True
+16,DOC-ENT-01,ENT,Dr. Lakshmi Murugan,MS ENT,Otology,ENT-101,250,True
+17,DOC-ENT-02,ENT,Dr. Kavitha Rajan,MS ENT,Rhinology,ENT-102,400,True
+18,DOC-ENT-03,ENT,Dr. Sudha Sundaram,MS ENT,Voice & Larynx Care,ENT-103,500,True
+19,DOC-DER-01,DER,Dr. Senthil Krishnan,MD Dermatology,Clinical Dermatology,DER-101,500,True
+20,DOC-DER-02,DER,Dr. Karthik Iyer,MD Dermatology,Pediatric Dermatology,DER-102,400,True
+21,DOC-DER-03,DER,Dr. Balaji Balakrishnan,MD Dermatology,Allergy & Hair,DER-103,600,True
+22,DOC-OPH-01,OPH,Dr. Uma Rajan,MS Ophthalmology,Cataract & Cornea,OPH-101,400,True
+23,DOC-OPH-02,OPH,Dr. Nandhini Natarajan,MS Ophthalmology,Retina Care,OPH-102,250,True
+24,DOC-OPH-03,OPH,Dr. Priya Balakrishnan,MS Ophthalmology,Glaucoma,OPH-103,300,True
+25,DOC-NEU-01,NEU,Dr. Hari Venkatesh,DM Neurology,Stroke Care,NEU-101,250,True
+26,DOC-NEU-02,NEU,Dr. Balaji Natarajan,DM Neurology,Epilepsy & Headache,NEU-102,250,True
+27,DOC-NEU-03,NEU,Dr. Mohan Venkatesh,DM Neurology,Movement Disorders,NEU-103,500,True
+28,DOC-DEN-01,DEN,Dr. Deepa Rajan,MDS Dentistry,Endodontics,DEN-101,400,True
+29,DOC-DEN-02,DEN,Dr. Meena Ramachandran,MDS Dentistry,Orthodontics,DEN-102,400,False
+30,DOC-DEN-03,DEN,Dr. Anitha Balakrishnan,MDS Dentistry,Periodontics,DEN-103,400,True

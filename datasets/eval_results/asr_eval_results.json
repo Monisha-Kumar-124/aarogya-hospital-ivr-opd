@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-22T18:46:57.889373Z",
+  "model": "faster-whisper (small, int8, CPU threads=4)",
+  "methodology": "Synthetic TTS-to-ASR roundtrip using Dataset 6 transcripts (no real human audio fine-tuning claimed).",
+  "evaluatedSamples": 9,
+  "avgWer": 0.722,
+  "avgCer": 0.382,
+  "avgLatencyMs": 19147.0,
+  "byLanguage": {
+    "en": {
+      "samples": 3,
+      "avgWer": 0.473,
+      "avgCer": 0.438,
+      "avgLatencyMs": 8682.7
+    },
+    "ta": {
+      "samples": 3,
+      "avgWer": 1.011,
+      "avgCer": 0.554,
+      "avgLatencyMs": 43855.7
+    },
+    "en-ta": {
+      "samples": 3,
+      "avgWer": 0.682,
+      "avgCer": 0.155,
+      "avgLatencyMs": 4902.7
+    }
+  },
+  "samples": [
+    {
+      "id": "ASR-EN-001",
+      "language": "en",
+      "reference": "I would like to book an OPD token for Cardiology tomorrow morning.",
+      "hypothesis": "I would like to book an OPD token for Cardiology tomorrow morning.",
+      "wer": 0.0,
+      "cer": 0.0,
+      "latencyMs": 12069
+    },
+    {
+      "id": "ASR-EN-002",
+      "language": "en",
+      "reference": "My mobile number is nine zero zero zero zero zero zero zero zero one.",
+      "hypothesis": "My mobile number is I0000000001.",
+      "wer": 0.714,
+      "cer": 0.681,
+      "latencyMs": 6465
+    },
+    {
+      "id": "ASR-EN-003",
+      "language": "en",
+      "reference": "Please cancel my token OPD two zero two six one two two two GEN zero zero five.",
+      "hypothesis": "Please cancel my token OPD 20261222DN005.",
+      "wer": 0.706,
+      "cer": 0.633,
+      "latencyMs": 7514
+    },
+    {
+      "id": "ASR-TA-001",
+      "language": "ta",
+      "reference": "இன்று காலை இதய மருத்துவம் பிரிவில் டோக்கன் பதிவு செய்ய வேண்டும்.",
+      "hypothesis": "இன்று காலாயிடாயா மருத்து வம்பிரிவில் தோக்க்காண்பாடி விசையா மேஞ்சியம்.",
+      "wer": 0.889,
+      "cer": 0.422,
+      "latencyMs": 9534
+    },
+    {
+      "id": "ASR-TA-002",
+      "language": "ta",
+      "reference": "எனது மொபைல் எண் ஒன்பது பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று.",
+      "hypothesis": "எனாகு விடு வாயல் எண்ணாகு... மாஞ்சாயா",
+      "wer": 1.0,
+      "cer": 0.872,
+      "latencyMs": 117426
+    },
+    {
+      "id": "ASR-TA-003",
+      "language": "ta",
+      "reference": "எனக்கு குழந்தைகள் மருத்துவம் துறையில் டாக்டர் முன்பதிவு வேண்டும்.",
+      "hypothesis": "ஏன் குக்கும் நாய்கள் மறுத்துவம் துக்காயில் தாக்கார் முன்பாடி விவேண்டும்.",
+      "wer": 1.143,
+      "cer": 0.369,
+      "latencyMs": 4607
+    },
+    {
+      "id": "ASR-ENTA-001",
+      "language": "en-ta",
+      "reference": "Enakku Cardiology-la morning token book pannanum.",
+      "hypothesis": "An Aku Cardiology, a Morning Token Book Panam.",
+      "wer": 0.833,
+      "cer": 0.163,
+      "latencyMs": 5084
+    },
+    {
+      "id": "ASR-ENTA-002",
+      "language": "en-ta",
+      "reference": "General Medicine doctor today afternoon available-aa?",
+      "hypothesis": "General Medicine Doctor, Today afternoon available are",
+      "wer": 0.5,
+      "cer": 0.075,
+      "latencyMs": 4633
+    },
+    {
+      "id": "ASR-ENTA-003",
+      "language": "en-ta",
+      "reference": "En mobile number 90000 00181, OTP anuppunga.",
+      "hypothesis": "Mobile number 90,00181, OTP, Anapunga.",
+      "wer": 0.714,
+      "cer": 0.227,
+      "latencyMs": 4991
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "code": "GEN",
+    "name": "General Medicine",
+    "tamil_name": "பொது மருத்துவம்",
+    "location": "Ground Floor - Block A",
+    "daily_capacity": 45,
+    "description": "Primary care, fever, diabetes, hypertension, and routine checkups",
+    "active": true
+  },
+  {
+    "id": 2,
+    "code": "CAR",
+    "name": "Cardiology",
+    "tamil_name": "இதய மருத்துவம்",
+    "location": "2nd Floor - Block B",
+    "daily_capacity": 25,
+    "description": "Heart conditions, ECG, echocardiogram, chest pain evaluation",
+    "active": true
+  },
+  {
+    "id": 3,
+    "code": "ORT",
+    "name": "Orthopedics",
+    "tamil_name": "எலும்பு மருத்துவம்",
+    "location": "1st Floor - Block A",
+    "daily_capacity": 30,
+    "description": "Fractures, joint pain, spine care, sports injuries",
+    "active": true
+  },
+  {
+    "id": 4,
+    "code": "PED",
+    "name": "Pediatrics",
+    "tamil_name": "குழந்தைகள் மருத்துவம்",
+    "location": "Ground Floor - Block C",
+    "daily_capacity": 35,
+    "description": "Infant, child, and adolescent healthcare and immunizations",
+    "active": true
+  },
+  {
+    "id": 5,
+    "code": "GYN",
+    "name": "Obstetrics & Gynecology",
+    "tamil_name": "மகப்பேறு மற்றும் மகளிர் மருத்துவம்",
+    "location": "2nd Floor - Block C",
+    "daily_capacity": 30,
+    "description": "Antenatal care, women's health, and maternity consultations",
+    "active": true
+  },
+  {
+    "id": 6,
+    "code": "ENT",
+    "name": "ENT",
+    "tamil_name": "காது மூக்கு தொண்டை",
+    "location": "1st Floor - Block B",
+    "daily_capacity": 25,
+    "description": "Ear, nose, throat, sinus, and hearing consultations",
+    "active": true
+  },
+  {
+    "id": 7,
+    "code": "DER",
+    "name": "Dermatology",
+    "tamil_name": "தோல் மருத்துவம்",
+    "location": "3rd Floor - Block A",
+    "daily_capacity": 28,
+    "description": "Skin, hair, nail conditions, and allergy evaluations",
+    "active": true
+  },
+  {
+    "id": 8,
+    "code": "OPH",
+    "name": "Ophthalmology",
+    "tamil_name": "கண் மருத்துவம்",
+    "location": "3rd Floor - Block B",
+    "daily_capacity": 28,
+    "description": "Eye examinations, cataract screening, and vision care",
+    "active": true
+  },
+  {
+    "id": 9,
+    "code": "NEU",
+    "name": "Neurology",
+    "tamil_name": "நரம்பியல்",
+    "location": "4th Floor - Block B",
+    "daily_capacity": 20,
+    "description": "Headache, migraine, epilepsy, stroke follow-up, nerve disorders",
+    "active": true
+  },
+  {
+    "id": 10,
+    "code": "DEN",
+    "name": "Dental",
+    "tamil_name": "பல் மருத்துவம்",
+    "location": "1st Floor - Block C",
+    "daily_capacity": 25,
+    "description": "Dental checkups, scaling, root canal, and oral surgery",
+    "active": true
+  }
+]

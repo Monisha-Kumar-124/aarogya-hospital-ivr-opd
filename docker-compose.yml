@@ -1,0 +1,213 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hospital-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-hospital_ivr}
+      MYSQL_USER: ${MYSQL_USER:-hospital_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb-buffer-pool-size=256M
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 25s
+    networks:
+      - hospital_net
+
+  chromadb:
+    image: chromadb/chroma:0.5.23
+    container_name: hospital-chromadb
+    restart: unless-stopped
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma_data:/chroma/chroma
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/heartbeat')\" || curl -sf http://localhost:8000/api/v1/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks:
+      - hospital_net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: hospital-ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: "10m"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - hospital_net
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: hospital-ollama-init
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Ensuring Ollama model $${OLLAMA_MODEL} is available..."
+        ollama pull "$${OLLAMA_MODEL}"
+        echo "Model $${OLLAMA_MODEL} ready."
+    networks:
+      - hospital_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hospital-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-hospital_ivr}
+      MYSQL_USER: ${MYSQL_USER:-hospital_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_HOURS: ${JWT_EXPIRATION_HOURS:-12}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+      AI_SERVICE_URL: http://ai-service:8000
+      TELEPHONY_PROVIDER: ${TELEPHONY_PROVIDER:-mock}
+      HOSPITAL_DISPLAY_NUMBER: ${HOSPITAL_DISPLAY_NUMBER:-1800-XXX-XXXX}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER:-}
+      EXOTEL_CALLER_ID: ${EXOTEL_CALLER_ID:-}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 35s
+    networks:
+      - hospital_net
+
+  db-seeder:
+    build:
+      context: ./datasets
+      dockerfile: Dockerfile.seeder
+    container_name: hospital-db-seeder
+    restart: "no"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-hospital_ivr}
+      MYSQL_USER: ${MYSQL_USER:-hospital_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      ALLOW_DEMO_RESET: ${ALLOW_DEMO_RESET:-false}
+      DATASETS_DIR: /datasets
+    volumes:
+      - ./datasets:/datasets:ro
+    networks:
+      - hospital_net
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: hospital-ai-service
+    restart: unless-stopped
+    depends_on:
+      chromadb:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+    environment:
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+      BACKEND_URL: http://backend:8080
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: 8000
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      WHISPER_CPU_THREADS: ${WHISPER_CPU_THREADS:-4}
+      TTS_EN_VOICE: ${TTS_EN_VOICE:-en-IN-NeerjaNeural}
+      TTS_TA_VOICE: ${TTS_TA_VOICE:-ta-IN-PallaviNeural}
+      DATASETS_DIR: /datasets
+      EVAL_RESULTS_DIR: /eval_results
+      AUTO_INGEST_KB: "true"
+    volumes:
+      - ./datasets:/datasets:ro
+      - ./datasets/eval_results:/eval_results
+      - hf_cache:/models/hf
+      - whisper_cache:/models/whisper
+    ports:
+      - "${AI_SERVICE_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - hospital_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hospital-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    volumes:
+      - ./downloads:/usr/share/nginx/html/downloads:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/admin/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - hospital_net
+
+volumes:
+  mysql_data:
+  chroma_data:
+  ollama_models:
+  hf_cache:
+  whisper_cache:
+
+networks:
+  hospital_net:
+    driver: bridge

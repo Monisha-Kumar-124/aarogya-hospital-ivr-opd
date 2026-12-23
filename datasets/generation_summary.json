@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "anchor_date": "2026-12-22",
+  "counts": {
+    "departments": 10,
+    "doctors": 30,
+    "opd_sessions": 60,
+    "patients": 520,
+    "opd_tokens": 1523,
+    "today_tokens": 54,
+    "ivr_history_sessions": 180,
+    "sms_history_logs": 340,
+    "ivr_conversations": 540,
+    "speech_eval_transcripts": 120,
+    "tts_eval_sentences": 60,
+    "rag_security_tests": 40
+  }
+}

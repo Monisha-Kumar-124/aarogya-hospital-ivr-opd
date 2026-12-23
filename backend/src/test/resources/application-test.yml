@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hospital_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: dGVzdC1qd3Qtc2VjcmV0LWtleS1mb3ItaG9zcGl0YWwtaXZyLW9wZC1iYWNrZW5kLXRlc3RzLTIwMjY=
+    expiration-hours: 2
+  internal-service-key: test-internal-key
+  ai-service-url: http://localhost:19999
+  telephony:
+    provider: mock

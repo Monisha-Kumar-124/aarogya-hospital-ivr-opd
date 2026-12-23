@@ -1,0 +1,3402 @@
+[
+  {
+    "recipient_mobile": "+91-90000-00242",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00001",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 17:40:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00242",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-CAR-001",
+    "call_sid": "SIM-HIST-00001",
+    "message_body": "Token OPD-20261208-CAR-001 confirmed for Cardiology on 2026-12-08. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-08 17:43:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00160",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00002",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 16:02:56"
+  },
+  {
+    "recipient_mobile": "+91-90000-00160",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261208-ORT-003",
+    "call_sid": "SIM-HIST-00002",
+    "message_body": "Token OPD-20261208-ORT-003 confirmed for Orthopedics on 2026-12-08. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-08 16:03:27"
+  },
+  {
+    "recipient_mobile": "+91-90000-00277",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00003",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 11:11:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00277",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-ENT-001",
+    "call_sid": "SIM-HIST-00003",
+    "message_body": "Token OPD-20261208-ENT-001 confirmed for ENT on 2026-12-08. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-08 11:14:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00038",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00004",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 10:24:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00038",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-GYN-001",
+    "call_sid": "SIM-HIST-00004",
+    "message_body": "Token OPD-20261208-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-08. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-08 10:27:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00067",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00005",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 15:30:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00067",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-GEN-001",
+    "call_sid": "SIM-HIST-00005",
+    "message_body": "Token OPD-20261208-GEN-001 confirmed for General Medicine on 2026-12-08. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-08 15:32:04"
+  },
+  {
+    "recipient_mobile": "+91-90000-00060",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00006",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-08 18:05:37"
+  },
+  {
+    "recipient_mobile": "+91-90000-00060",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-ENT-002",
+    "call_sid": "SIM-HIST-00006",
+    "message_body": "Token OPD-20261208-ENT-002 confirmed for ENT on 2026-12-08. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-08 18:08:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00038",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00007",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 12:42:56"
+  },
+  {
+    "recipient_mobile": "+91-90000-00038",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-ORT-001",
+    "call_sid": "SIM-HIST-00007",
+    "message_body": "Token OPD-20261209-ORT-001 confirmed for Orthopedics on 2026-12-09. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-09 12:45:39"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00008",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 15:37:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-PED-001",
+    "call_sid": "SIM-HIST-00008",
+    "message_body": "Token OPD-20261209-PED-001 confirmed for Pediatrics on 2026-12-09. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-09 15:40:26"
+  },
+  {
+    "recipient_mobile": "+91-90000-00109",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00009",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 10:37:46"
+  },
+  {
+    "recipient_mobile": "+91-90000-00109",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-PED-003",
+    "call_sid": "SIM-HIST-00009",
+    "message_body": "Token OPD-20261209-PED-003 confirmed for Pediatrics on 2026-12-09. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-09 10:39:44"
+  },
+  {
+    "recipient_mobile": "+91-90000-00354",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00010",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 17:58:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00354",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-GEN-002",
+    "call_sid": "SIM-HIST-00010",
+    "message_body": "Token OPD-20261209-GEN-002 confirmed for General Medicine on 2026-12-09. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-09 18:00:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00914",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00011",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 11:14:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00914",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261209-PED-004",
+    "call_sid": "SIM-HIST-00011",
+    "message_body": "Token OPD-20261209-PED-004 confirmed for Pediatrics on 2026-12-09. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-09 11:15:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00046",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00012",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 15:14:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00046",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "FAILED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-GYN-001",
+    "call_sid": "SIM-HIST-00012",
+    "message_body": "Token OPD-20261209-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-09. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-09 15:15:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00090",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00013",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 10:03:28"
+  },
+  {
+    "recipient_mobile": "+91-90000-00090",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-OPH-001",
+    "call_sid": "SIM-HIST-00013",
+    "message_body": "Token OPD-20261209-OPH-001 confirmed for Ophthalmology on 2026-12-09. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-09 10:05:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00289",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00014",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-09 15:01:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00289",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-GEN-003",
+    "call_sid": "SIM-HIST-00014",
+    "message_body": "Token OPD-20261209-GEN-003 confirmed for General Medicine on 2026-12-09. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-09 15:01:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00235",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00015",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 13:54:58"
+  },
+  {
+    "recipient_mobile": "+91-90000-00235",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-PED-001",
+    "call_sid": "SIM-HIST-00015",
+    "message_body": "Token OPD-20261210-PED-001 confirmed for Pediatrics on 2026-12-10. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-10 13:56:07"
+  },
+  {
+    "recipient_mobile": "+91-90000-00073",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00016",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 18:32:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00073",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-OPH-001",
+    "call_sid": "SIM-HIST-00016",
+    "message_body": "Token OPD-20261210-OPH-001 confirmed for Ophthalmology on 2026-12-10. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-10 18:35:43"
+  },
+  {
+    "recipient_mobile": "+91-90000-00385",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00017",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 08:14:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00385",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-DER-002",
+    "call_sid": "SIM-HIST-00017",
+    "message_body": "Token OPD-20261210-DER-002 confirmed for Dermatology on 2026-12-10. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-10 08:17:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00004",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00018",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 17:50:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00004",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-GEN-004",
+    "call_sid": "SIM-HIST-00018",
+    "message_body": "Token OPD-20261210-GEN-004 confirmed for General Medicine on 2026-12-10. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-10 17:52:26"
+  },
+  {
+    "recipient_mobile": "+91-90000-00017",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00019",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 16:25:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00017",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-OPH-003",
+    "call_sid": "SIM-HIST-00019",
+    "message_body": "Token OPD-20261210-OPH-003 confirmed for Ophthalmology on 2026-12-10. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-10 16:27:39"
+  },
+  {
+    "recipient_mobile": "+91-90000-00024",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00020",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 09:43:32"
+  },
+  {
+    "recipient_mobile": "+91-90000-00024",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-ORT-002",
+    "call_sid": "SIM-HIST-00020",
+    "message_body": "Token OPD-20261210-ORT-002 confirmed for Orthopedics on 2026-12-10. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-10 09:45:28"
+  },
+  {
+    "recipient_mobile": "+91-90000-00010",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00021",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 15:48:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00010",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-GEN-006",
+    "call_sid": "SIM-HIST-00021",
+    "message_body": "Token OPD-20261210-GEN-006 confirmed for General Medicine on 2026-12-10. Queue #6. Arrive 15 min early.",
+    "sent_at": "2026-12-10 15:50:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00025",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00022",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 09:33:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00025",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "FAILED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-GYN-001",
+    "call_sid": "SIM-HIST-00022",
+    "message_body": "Token OPD-20261210-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-10. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-10 09:34:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00269",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00023",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 17:30:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00269",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-ENT-002",
+    "call_sid": "SIM-HIST-00023",
+    "message_body": "Token OPD-20261210-ENT-002 confirmed for ENT on 2026-12-10. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-10 17:31:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00068",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00024",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 12:18:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00068",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-GEN-007",
+    "call_sid": "SIM-HIST-00024",
+    "message_body": "Token OPD-20261210-GEN-007 confirmed for General Medicine on 2026-12-10. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-10 12:20:18"
+  },
+  {
+    "recipient_mobile": "+91-90000-00240",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00025",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 15:56:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00240",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261210-NEU-001",
+    "call_sid": "SIM-HIST-00025",
+    "message_body": "Token OPD-20261210-NEU-001 confirmed for Neurology on 2026-12-10. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-10 15:57:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00041",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00026",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-10 16:05:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00041",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-DEN-001",
+    "call_sid": "SIM-HIST-00026",
+    "message_body": "Token OPD-20261210-DEN-001 confirmed for Dental on 2026-12-10. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-10 16:08:28"
+  },
+  {
+    "recipient_mobile": "+91-90000-00068",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00027",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 14:28:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00068",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-CAR-001",
+    "call_sid": "SIM-HIST-00027",
+    "message_body": "Token OPD-20261211-CAR-001 confirmed for Cardiology on 2026-12-11. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-11 14:29:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00025",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00028",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 09:52:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00025",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261211-ENT-001",
+    "call_sid": "SIM-HIST-00028",
+    "message_body": "Token OPD-20261211-ENT-001 confirmed for ENT on 2026-12-11. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-11 09:54:42"
+  },
+  {
+    "recipient_mobile": "+91-90000-00146",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00029",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 07:10:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00146",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-DER-001",
+    "call_sid": "SIM-HIST-00029",
+    "message_body": "Token OPD-20261211-DER-001 confirmed for Dermatology on 2026-12-11. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-11 07:12:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00073",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00030",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 14:45:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00073",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-GEN-002",
+    "call_sid": "SIM-HIST-00030",
+    "message_body": "Token OPD-20261211-GEN-002 confirmed for General Medicine on 2026-12-11. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-11 14:48:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00802",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00031",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 09:36:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00802",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-NEU-001",
+    "call_sid": "SIM-HIST-00031",
+    "message_body": "Token OPD-20261211-NEU-001 confirmed for Neurology on 2026-12-11. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-11 09:37:31"
+  },
+  {
+    "recipient_mobile": "+91-90000-00279",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00032",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 17:17:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00279",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-CAR-002",
+    "call_sid": "SIM-HIST-00032",
+    "message_body": "Token OPD-20261211-CAR-002 confirmed for Cardiology on 2026-12-11. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-11 17:18:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00253",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00033",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 18:33:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00253",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-ENT-003",
+    "call_sid": "SIM-HIST-00033",
+    "message_body": "Token OPD-20261211-ENT-003 confirmed for ENT on 2026-12-11. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-11 18:36:56"
+  },
+  {
+    "recipient_mobile": "+91-90000-00245",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00034",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 18:01:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00245",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-GYN-001",
+    "call_sid": "SIM-HIST-00034",
+    "message_body": "Token OPD-20261211-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-11. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-11 18:03:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00277",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00035",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 14:54:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00277",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-GYN-002",
+    "call_sid": "SIM-HIST-00035",
+    "message_body": "Token OPD-20261211-GYN-002 confirmed for Obstetrics & Gynecology on 2026-12-11. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-11 14:56:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00809",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00036",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-11 18:37:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00809",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-GYN-003",
+    "call_sid": "SIM-HIST-00036",
+    "message_body": "Token OPD-20261211-GYN-003 confirmed for Obstetrics & Gynecology on 2026-12-11. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-11 18:40:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00183",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00037",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 09:12:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00183",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GYN-001",
+    "call_sid": "SIM-HIST-00037",
+    "message_body": "Token OPD-20261212-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-12. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-12 09:14:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00038",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 16:24:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-PED-001",
+    "call_sid": "SIM-HIST-00038",
+    "message_body": "Token OPD-20261212-PED-001 confirmed for Pediatrics on 2026-12-12. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-12 16:27:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00254",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00039",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 16:32:32"
+  },
+  {
+    "recipient_mobile": "+91-90000-00254",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "FAILED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GYN-002",
+    "call_sid": "SIM-HIST-00039",
+    "message_body": "Token OPD-20261212-GYN-002 confirmed for Obstetrics & Gynecology on 2026-12-12. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-12 16:35:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00368",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00040",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 09:51:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00368",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GYN-003",
+    "call_sid": "SIM-HIST-00040",
+    "message_body": "Token OPD-20261212-GYN-003 confirmed for Obstetrics & Gynecology on 2026-12-12. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-12 09:53:04"
+  },
+  {
+    "recipient_mobile": "+91-90000-00910",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00041",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 17:32:07"
+  },
+  {
+    "recipient_mobile": "+91-90000-00910",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GEN-001",
+    "call_sid": "SIM-HIST-00041",
+    "message_body": "Token OPD-20261212-GEN-001 confirmed for General Medicine on 2026-12-12. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-12 17:33:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00373",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00042",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 16:17:42"
+  },
+  {
+    "recipient_mobile": "+91-90000-00373",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-ORT-001",
+    "call_sid": "SIM-HIST-00042",
+    "message_body": "Token OPD-20261212-ORT-001 confirmed for Orthopedics on 2026-12-12. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-12 16:19:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00278",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00043",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 09:47:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00278",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GYN-005",
+    "call_sid": "SIM-HIST-00043",
+    "message_body": "Token OPD-20261212-GYN-005 confirmed for Obstetrics & Gynecology on 2026-12-12. Queue #5. Arrive 15 min early.",
+    "sent_at": "2026-12-12 09:48:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00280",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00044",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 16:55:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00280",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-DER-001",
+    "call_sid": "SIM-HIST-00044",
+    "message_body": "Token OPD-20261212-DER-001 confirmed for Dermatology on 2026-12-12. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-12 16:58:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00086",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00045",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-12 16:08:20"
+  },
+  {
+    "recipient_mobile": "+91-90000-00086",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GEN-003",
+    "call_sid": "SIM-HIST-00045",
+    "message_body": "Token OPD-20261212-GEN-003 confirmed for General Medicine on 2026-12-12. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-12 16:11:45"
+  },
+  {
+    "recipient_mobile": "+91-90000-00266",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00046",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-13 11:22:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00266",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261213-ORT-001",
+    "call_sid": "SIM-HIST-00046",
+    "message_body": "Token OPD-20261213-ORT-001 confirmed for Orthopedics on 2026-12-13. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-13 11:25:31"
+  },
+  {
+    "recipient_mobile": "+91-90000-00802",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00047",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-13 08:54:00"
+  },
+  {
+    "recipient_mobile": "+91-90000-00802",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261213-GEN-001",
+    "call_sid": "SIM-HIST-00047",
+    "message_body": "Token OPD-20261213-GEN-001 confirmed for General Medicine on 2026-12-13. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-13 08:56:04"
+  },
+  {
+    "recipient_mobile": "+91-90000-00167",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00048",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-13 11:25:54"
+  },
+  {
+    "recipient_mobile": "+91-90000-00167",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261213-GEN-003",
+    "call_sid": "SIM-HIST-00048",
+    "message_body": "Token OPD-20261213-GEN-003 confirmed for General Medicine on 2026-12-13. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-13 11:27:32"
+  },
+  {
+    "recipient_mobile": "+91-90000-00811",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00049",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 11:59:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00811",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-GEN-001",
+    "call_sid": "SIM-HIST-00049",
+    "message_body": "Token OPD-20261214-GEN-001 confirmed for General Medicine on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 12:03:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00146",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00050",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 08:00:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00146",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-DER-001",
+    "call_sid": "SIM-HIST-00050",
+    "message_body": "Token OPD-20261214-DER-001 confirmed for Dermatology on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 08:01:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00288",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00051",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 07:36:08"
+  },
+  {
+    "recipient_mobile": "+91-90000-00288",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-GYN-001",
+    "call_sid": "SIM-HIST-00051",
+    "message_body": "Token OPD-20261214-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 07:38:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00030",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00052",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 12:51:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00030",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-NEU-001",
+    "call_sid": "SIM-HIST-00052",
+    "message_body": "Token OPD-20261214-NEU-001 confirmed for Neurology on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 12:53:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00171",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00053",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 07:06:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00171",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-DEN-001",
+    "call_sid": "SIM-HIST-00053",
+    "message_body": "Token OPD-20261214-DEN-001 confirmed for Dental on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 07:07:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00301",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00054",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 17:54:10"
+  },
+  {
+    "recipient_mobile": "+91-90000-00301",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-DER-003",
+    "call_sid": "SIM-HIST-00054",
+    "message_body": "Token OPD-20261214-DER-003 confirmed for Dermatology on 2026-12-14. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-14 17:55:00"
+  },
+  {
+    "recipient_mobile": "+91-90000-00015",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00055",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 12:00:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00015",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-GYN-002",
+    "call_sid": "SIM-HIST-00055",
+    "message_body": "Token OPD-20261214-GYN-002 confirmed for Obstetrics & Gynecology on 2026-12-14. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-14 12:02:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00285",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00056",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 18:09:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00285",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261214-GEN-002",
+    "call_sid": "SIM-HIST-00056",
+    "message_body": "Token OPD-20261214-GEN-002 confirmed for General Medicine on 2026-12-14. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-14 18:11:03"
+  },
+  {
+    "recipient_mobile": "+91-90000-00198",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00057",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 16:35:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00198",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-OPH-001",
+    "call_sid": "SIM-HIST-00057",
+    "message_body": "Token OPD-20261214-OPH-001 confirmed for Ophthalmology on 2026-12-14. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-14 16:38:31"
+  },
+  {
+    "recipient_mobile": "+91-90000-00230",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00058",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 17:47:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00230",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-OPH-002",
+    "call_sid": "SIM-HIST-00058",
+    "message_body": "Token OPD-20261214-OPH-002 confirmed for Ophthalmology on 2026-12-14. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-14 17:49:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00251",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00059",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 09:09:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00251",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-PED-002",
+    "call_sid": "SIM-HIST-00059",
+    "message_body": "Token OPD-20261214-PED-002 confirmed for Pediatrics on 2026-12-14. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-14 09:11:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00165",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00060",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-14 11:44:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00165",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261214-OPH-003",
+    "call_sid": "SIM-HIST-00060",
+    "message_body": "Token OPD-20261214-OPH-003 confirmed for Ophthalmology on 2026-12-14. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-14 11:45:00"
+  },
+  {
+    "recipient_mobile": "+91-90000-00374",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00061",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 08:21:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00374",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-ORT-001",
+    "call_sid": "SIM-HIST-00061",
+    "message_body": "Token OPD-20261215-ORT-001 confirmed for Orthopedics on 2026-12-15. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-15 08:22:00"
+  },
+  {
+    "recipient_mobile": "+91-90000-00090",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00062",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 08:27:03"
+  },
+  {
+    "recipient_mobile": "+91-90000-00090",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-ORT-002",
+    "call_sid": "SIM-HIST-00062",
+    "message_body": "Token OPD-20261215-ORT-002 confirmed for Orthopedics on 2026-12-15. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-15 08:28:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00328",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00063",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 11:11:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00328",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261215-DER-001",
+    "call_sid": "SIM-HIST-00063",
+    "message_body": "Token OPD-20261215-DER-001 confirmed for Dermatology on 2026-12-15. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-15 11:12:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00360",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00064",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 10:46:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00360",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-GEN-001",
+    "call_sid": "SIM-HIST-00064",
+    "message_body": "Token OPD-20261215-GEN-001 confirmed for General Medicine on 2026-12-15. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-15 10:49:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00313",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00065",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 18:43:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00313",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-CAR-001",
+    "call_sid": "SIM-HIST-00065",
+    "message_body": "Token OPD-20261215-CAR-001 confirmed for Cardiology on 2026-12-15. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-15 18:46:36"
+  },
+  {
+    "recipient_mobile": "+91-90000-00002",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00066",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 09:34:03"
+  },
+  {
+    "recipient_mobile": "+91-90000-00002",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-DER-002",
+    "call_sid": "SIM-HIST-00066",
+    "message_body": "Token OPD-20261215-DER-002 confirmed for Dermatology on 2026-12-15. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-15 09:34:45"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00067",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 15:54:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261215-ORT-003",
+    "call_sid": "SIM-HIST-00067",
+    "message_body": "Token OPD-20261215-ORT-003 confirmed for Orthopedics on 2026-12-15. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-15 15:56:42"
+  },
+  {
+    "recipient_mobile": "+91-90000-00297",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00068",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 15:54:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00297",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261215-ENT-002",
+    "call_sid": "SIM-HIST-00068",
+    "message_body": "Token OPD-20261215-ENT-002 confirmed for ENT on 2026-12-15. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-15 15:55:27"
+  },
+  {
+    "recipient_mobile": "+91-90000-00095",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00069",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 10:38:39"
+  },
+  {
+    "recipient_mobile": "+91-90000-00095",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-ORT-004",
+    "call_sid": "SIM-HIST-00069",
+    "message_body": "Token OPD-20261215-ORT-004 confirmed for Orthopedics on 2026-12-15. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-15 10:40:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00009",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00070",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 11:14:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00009",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-DER-004",
+    "call_sid": "SIM-HIST-00070",
+    "message_body": "Token OPD-20261215-DER-004 confirmed for Dermatology on 2026-12-15. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-15 11:15:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00340",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00071",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 07:02:55"
+  },
+  {
+    "recipient_mobile": "+91-90000-00340",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-NEU-002",
+    "call_sid": "SIM-HIST-00071",
+    "message_body": "Token OPD-20261215-NEU-002 confirmed for Neurology on 2026-12-15. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-15 07:03:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00030",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00072",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-15 16:48:31"
+  },
+  {
+    "recipient_mobile": "+91-90000-00030",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-OPH-003",
+    "call_sid": "SIM-HIST-00072",
+    "message_body": "Token OPD-20261215-OPH-003 confirmed for Ophthalmology on 2026-12-15. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-15 16:49:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00073",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 08:52:39"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ENT-001",
+    "call_sid": "SIM-HIST-00073",
+    "message_body": "Token OPD-20261216-ENT-001 confirmed for ENT on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 08:53:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00059",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00074",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 16:45:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00059",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ENT-002",
+    "call_sid": "SIM-HIST-00074",
+    "message_body": "Token OPD-20261216-ENT-002 confirmed for ENT on 2026-12-16. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-16 16:48:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00093",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00075",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 07:04:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00093",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ORT-001",
+    "call_sid": "SIM-HIST-00075",
+    "message_body": "Token OPD-20261216-ORT-001 confirmed for Orthopedics on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 07:08:08"
+  },
+  {
+    "recipient_mobile": "+91-90000-00128",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00076",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 10:55:10"
+  },
+  {
+    "recipient_mobile": "+91-90000-00128",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ENT-003",
+    "call_sid": "SIM-HIST-00076",
+    "message_body": "Token OPD-20261216-ENT-003 confirmed for ENT on 2026-12-16. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-16 10:58:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00195",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00077",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 12:09:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00195",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-CAR-001",
+    "call_sid": "SIM-HIST-00077",
+    "message_body": "Token OPD-20261216-CAR-001 confirmed for Cardiology on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 12:11:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00907",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00078",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 15:03:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00907",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-GYN-001",
+    "call_sid": "SIM-HIST-00078",
+    "message_body": "Token OPD-20261216-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 15:05:20"
+  },
+  {
+    "recipient_mobile": "+91-90000-00910",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00079",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 15:40:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00910",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-GEN-002",
+    "call_sid": "SIM-HIST-00079",
+    "message_body": "Token OPD-20261216-GEN-002 confirmed for General Medicine on 2026-12-16. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-16 15:41:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00069",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00080",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 09:34:47"
+  },
+  {
+    "recipient_mobile": "+91-90000-00069",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ORT-002",
+    "call_sid": "SIM-HIST-00080",
+    "message_body": "Token OPD-20261216-ORT-002 confirmed for Orthopedics on 2026-12-16. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-16 09:35:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00118",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00081",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 14:03:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00118",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-PED-001",
+    "call_sid": "SIM-HIST-00081",
+    "message_body": "Token OPD-20261216-PED-001 confirmed for Pediatrics on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 14:06:07"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00082",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 09:26:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-CAR-002",
+    "call_sid": "SIM-HIST-00082",
+    "message_body": "Token OPD-20261216-CAR-002 confirmed for Cardiology on 2026-12-16. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-16 09:27:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00221",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00083",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 13:52:04"
+  },
+  {
+    "recipient_mobile": "+91-90000-00221",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ORT-004",
+    "call_sid": "SIM-HIST-00083",
+    "message_body": "Token OPD-20261216-ORT-004 confirmed for Orthopedics on 2026-12-16. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-16 13:55:00"
+  },
+  {
+    "recipient_mobile": "+91-90000-00360",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00084",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 18:51:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00360",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-GYN-003",
+    "call_sid": "SIM-HIST-00084",
+    "message_body": "Token OPD-20261216-GYN-003 confirmed for Obstetrics & Gynecology on 2026-12-16. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-16 18:51:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00255",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00085",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 16:55:18"
+  },
+  {
+    "recipient_mobile": "+91-90000-00255",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-GEN-004",
+    "call_sid": "SIM-HIST-00085",
+    "message_body": "Token OPD-20261216-GEN-004 confirmed for General Medicine on 2026-12-16. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-16 16:57:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00190",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00086",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-16 14:35:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00190",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "FAILED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-OPH-001",
+    "call_sid": "SIM-HIST-00086",
+    "message_body": "Token OPD-20261216-OPH-001 confirmed for Ophthalmology on 2026-12-16. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-16 14:37:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00285",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00087",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 07:45:07"
+  },
+  {
+    "recipient_mobile": "+91-90000-00285",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-ORT-001",
+    "call_sid": "SIM-HIST-00087",
+    "message_body": "Token OPD-20261217-ORT-001 confirmed for Orthopedics on 2026-12-17. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-17 07:46:45"
+  },
+  {
+    "recipient_mobile": "+91-90000-00101",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00088",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 15:00:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00101",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-ENT-001",
+    "call_sid": "SIM-HIST-00088",
+    "message_body": "Token OPD-20261217-ENT-001 confirmed for ENT on 2026-12-17. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-17 15:01:27"
+  },
+  {
+    "recipient_mobile": "+91-90000-00103",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00089",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 13:06:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00103",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-NEU-001",
+    "call_sid": "SIM-HIST-00089",
+    "message_body": "Token OPD-20261217-NEU-001 confirmed for Neurology on 2026-12-17. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-17 13:08:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00090",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 14:55:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-DER-001",
+    "call_sid": "SIM-HIST-00090",
+    "message_body": "Token OPD-20261217-DER-001 confirmed for Dermatology on 2026-12-17. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-17 14:57:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00269",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00091",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 10:49:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00269",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-GEN-003",
+    "call_sid": "SIM-HIST-00091",
+    "message_body": "Token OPD-20261217-GEN-003 confirmed for General Medicine on 2026-12-17. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-17 10:51:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00026",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00092",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 14:34:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00026",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-GEN-005",
+    "call_sid": "SIM-HIST-00092",
+    "message_body": "Token OPD-20261217-GEN-005 confirmed for General Medicine on 2026-12-17. Queue #5. Arrive 15 min early.",
+    "sent_at": "2026-12-17 14:36:54"
+  },
+  {
+    "recipient_mobile": "+91-90000-00300",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00093",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 10:32:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00300",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-CAR-001",
+    "call_sid": "SIM-HIST-00093",
+    "message_body": "Token OPD-20261217-CAR-001 confirmed for Cardiology on 2026-12-17. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-17 10:33:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00051",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00094",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 09:11:37"
+  },
+  {
+    "recipient_mobile": "+91-90000-00051",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-CAR-003",
+    "call_sid": "SIM-HIST-00094",
+    "message_body": "Token OPD-20261217-CAR-003 confirmed for Cardiology on 2026-12-17. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-17 09:12:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00120",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00095",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 09:44:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00120",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-PED-004",
+    "call_sid": "SIM-HIST-00095",
+    "message_body": "Token OPD-20261217-PED-004 confirmed for Pediatrics on 2026-12-17. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-17 09:46:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00299",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00096",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-17 16:54:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00299",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-GYN-003",
+    "call_sid": "SIM-HIST-00096",
+    "message_body": "Token OPD-20261217-GYN-003 confirmed for Obstetrics & Gynecology on 2026-12-17. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-17 16:55:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00023",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00097",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-18 13:50:53"
+  },
+  {
+    "recipient_mobile": "+91-90000-00023",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-GEN-001",
+    "call_sid": "SIM-HIST-00097",
+    "message_body": "Token OPD-20261218-GEN-001 confirmed for General Medicine on 2026-12-18. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-18 13:53:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00293",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00098",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-18 14:28:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00293",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-OPH-001",
+    "call_sid": "SIM-HIST-00098",
+    "message_body": "Token OPD-20261218-OPH-001 confirmed for Ophthalmology on 2026-12-18. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-18 14:28:47"
+  },
+  {
+    "recipient_mobile": "+91-90000-00195",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00099",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-18 16:00:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00195",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-DER-001",
+    "call_sid": "SIM-HIST-00099",
+    "message_body": "Token OPD-20261218-DER-001 confirmed for Dermatology on 2026-12-18. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-18 16:03:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00137",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00100",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-18 07:34:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00137",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-NEU-002",
+    "call_sid": "SIM-HIST-00100",
+    "message_body": "Token OPD-20261218-NEU-002 confirmed for Neurology on 2026-12-18. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-18 07:36:18"
+  },
+  {
+    "recipient_mobile": "+91-90000-00078",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00101",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 08:24:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00078",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-002",
+    "call_sid": "SIM-HIST-00101",
+    "message_body": "Token OPD-20261219-GEN-002 confirmed for General Medicine on 2026-12-19. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-19 08:26:44"
+  },
+  {
+    "recipient_mobile": "+91-90000-00137",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00102",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 15:23:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00137",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-003",
+    "call_sid": "SIM-HIST-00102",
+    "message_body": "Token OPD-20261219-GEN-003 confirmed for General Medicine on 2026-12-19. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-19 15:23:58"
+  },
+  {
+    "recipient_mobile": "+91-90000-00218",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00103",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 07:37:53"
+  },
+  {
+    "recipient_mobile": "+91-90000-00218",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-ORT-002",
+    "call_sid": "SIM-HIST-00103",
+    "message_body": "Token OPD-20261219-ORT-002 confirmed for Orthopedics on 2026-12-19. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-19 07:40:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00184",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00104",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 17:44:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00184",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-005",
+    "call_sid": "SIM-HIST-00104",
+    "message_body": "Token OPD-20261219-GEN-005 confirmed for General Medicine on 2026-12-19. Queue #5. Arrive 15 min early.",
+    "sent_at": "2026-12-19 17:48:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00131",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00105",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 12:32:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00131",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-ORT-003",
+    "call_sid": "SIM-HIST-00105",
+    "message_body": "Token OPD-20261219-ORT-003 confirmed for Orthopedics on 2026-12-19. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-19 12:33:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00185",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00106",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 11:44:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00185",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261219-DER-002",
+    "call_sid": "SIM-HIST-00106",
+    "message_body": "Token OPD-20261219-DER-002 confirmed for Dermatology on 2026-12-19. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-19 11:47:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00333",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00107",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 07:51:10"
+  },
+  {
+    "recipient_mobile": "+91-90000-00333",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GYN-001",
+    "call_sid": "SIM-HIST-00107",
+    "message_body": "Token OPD-20261219-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-19. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-19 07:52:44"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00108",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 13:27:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00014",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-006",
+    "call_sid": "SIM-HIST-00108",
+    "message_body": "Token OPD-20261219-GEN-006 confirmed for General Medicine on 2026-12-19. Queue #6. Arrive 15 min early.",
+    "sent_at": "2026-12-19 13:28:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00265",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00109",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 08:46:42"
+  },
+  {
+    "recipient_mobile": "+91-90000-00265",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-007",
+    "call_sid": "SIM-HIST-00109",
+    "message_body": "Token OPD-20261219-GEN-007 confirmed for General Medicine on 2026-12-19. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-19 08:49:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00357",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00110",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-19 16:30:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00357",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-CAR-002",
+    "call_sid": "SIM-HIST-00110",
+    "message_body": "Token OPD-20261219-CAR-002 confirmed for Cardiology on 2026-12-19. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-19 16:31:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00357",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00111",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-20 13:53:27"
+  },
+  {
+    "recipient_mobile": "+91-90000-00357",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261220-PED-001",
+    "call_sid": "SIM-HIST-00111",
+    "message_body": "Token OPD-20261220-PED-001 confirmed for Pediatrics on 2026-12-20. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-20 13:55:53"
+  },
+  {
+    "recipient_mobile": "+91-90000-00909",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00112",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 18:51:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00909",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-DEN-001",
+    "call_sid": "SIM-HIST-00112",
+    "message_body": "Token OPD-20261221-DEN-001 confirmed for Dental on 2026-12-21. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-21 18:54:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00135",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00113",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 08:56:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00135",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-ORT-002",
+    "call_sid": "SIM-HIST-00113",
+    "message_body": "Token OPD-20261221-ORT-002 confirmed for Orthopedics on 2026-12-21. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-21 08:59:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00114",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 14:17:18"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-ORT-003",
+    "call_sid": "SIM-HIST-00114",
+    "message_body": "Token OPD-20261221-ORT-003 confirmed for Orthopedics on 2026-12-21. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-21 14:18:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00099",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00115",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 15:47:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00099",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-NEU-001",
+    "call_sid": "SIM-HIST-00115",
+    "message_body": "Token OPD-20261221-NEU-001 confirmed for Neurology on 2026-12-21. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-21 15:49:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00359",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00116",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 10:59:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00359",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-GEN-001",
+    "call_sid": "SIM-HIST-00116",
+    "message_body": "Token OPD-20261221-GEN-001 confirmed for General Medicine on 2026-12-21. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-21 11:00:14"
+  },
+  {
+    "recipient_mobile": "+91-90000-00314",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00117",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 08:21:08"
+  },
+  {
+    "recipient_mobile": "+91-90000-00314",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-CAR-002",
+    "call_sid": "SIM-HIST-00117",
+    "message_body": "Token OPD-20261221-CAR-002 confirmed for Cardiology on 2026-12-21. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-21 08:23:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00191",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00118",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 15:49:39"
+  },
+  {
+    "recipient_mobile": "+91-90000-00191",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261221-ENT-001",
+    "call_sid": "SIM-HIST-00118",
+    "message_body": "Token OPD-20261221-ENT-001 confirmed for ENT on 2026-12-21. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-21 15:50:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00119",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 14:57:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-ORT-004",
+    "call_sid": "SIM-HIST-00119",
+    "message_body": "Token OPD-20261221-ORT-004 confirmed for Orthopedics on 2026-12-21. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-21 15:00:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00909",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00120",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 07:55:46"
+  },
+  {
+    "recipient_mobile": "+91-90000-00909",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-OPH-002",
+    "call_sid": "SIM-HIST-00120",
+    "message_body": "Token OPD-20261221-OPH-002 confirmed for Ophthalmology on 2026-12-21. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-21 07:57:03"
+  },
+  {
+    "recipient_mobile": "+91-90000-00118",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00121",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-21 18:45:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00118",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261221-GEN-003",
+    "call_sid": "SIM-HIST-00121",
+    "message_body": "Token OPD-20261221-GEN-003 confirmed for General Medicine on 2026-12-21. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-21 18:47:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00131",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00122",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 11:36:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00131",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-001",
+    "call_sid": "SIM-HIST-00122",
+    "message_body": "Token OPD-20261222-GEN-001 confirmed for General Medicine on 2026-12-22. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-22 11:38:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00058",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00123",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 09:08:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00058",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ENT-002",
+    "call_sid": "SIM-HIST-00123",
+    "message_body": "Token OPD-20261222-ENT-002 confirmed for ENT on 2026-12-22. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-22 09:09:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00244",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00124",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 12:42:27"
+  },
+  {
+    "recipient_mobile": "+91-90000-00244",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-001",
+    "call_sid": "SIM-HIST-00124",
+    "message_body": "Token OPD-20261222-ORT-001 confirmed for Orthopedics on 2026-12-22. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-22 12:43:54"
+  },
+  {
+    "recipient_mobile": "+91-90000-00127",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00125",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 07:12:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00127",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-001",
+    "call_sid": "SIM-HIST-00125",
+    "message_body": "Token OPD-20261222-DER-001 confirmed for Dermatology on 2026-12-22. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-22 07:12:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00367",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00126",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 13:24:48"
+  },
+  {
+    "recipient_mobile": "+91-90000-00367",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ENT-003",
+    "call_sid": "SIM-HIST-00126",
+    "message_body": "Token OPD-20261222-ENT-003 confirmed for ENT on 2026-12-22. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-22 13:26:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00089",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00127",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 11:11:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00089",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-002",
+    "call_sid": "SIM-HIST-00127",
+    "message_body": "Token OPD-20261222-GEN-002 confirmed for General Medicine on 2026-12-22. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-22 11:15:08"
+  },
+  {
+    "recipient_mobile": "+91-90000-00918",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00128",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:52:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00918",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-003",
+    "call_sid": "SIM-HIST-00128",
+    "message_body": "Token OPD-20261222-ORT-003 confirmed for Orthopedics on 2026-12-22. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:53:18"
+  },
+  {
+    "recipient_mobile": "+91-90000-00008",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00129",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 12:11:44"
+  },
+  {
+    "recipient_mobile": "+91-90000-00008",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GYN-001",
+    "call_sid": "SIM-HIST-00129",
+    "message_body": "Token OPD-20261222-GYN-001 confirmed for Obstetrics & Gynecology on 2026-12-22. Queue #1. Arrive 15 min early.",
+    "sent_at": "2026-12-22 12:12:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00805",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00130",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 14:38:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00805",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-002",
+    "call_sid": "SIM-HIST-00130",
+    "message_body": "Token OPD-20261222-DER-002 confirmed for Dermatology on 2026-12-22. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-22 14:39:46"
+  },
+  {
+    "recipient_mobile": "+91-90000-00364",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00131",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 11:08:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00364",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-003",
+    "call_sid": "SIM-HIST-00131",
+    "message_body": "Token OPD-20261222-DER-003 confirmed for Dermatology on 2026-12-22. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-22 11:11:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00084",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00132",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:11:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00084",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-PED-002",
+    "call_sid": "SIM-HIST-00132",
+    "message_body": "Token OPD-20261222-PED-002 confirmed for Pediatrics on 2026-12-22. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:13:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00365",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00133",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:55:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00365",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-003",
+    "call_sid": "SIM-HIST-00133",
+    "message_body": "Token OPD-20261222-GEN-003 confirmed for General Medicine on 2026-12-22. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:55:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00190",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00134",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 11:18:35"
+  },
+  {
+    "recipient_mobile": "+91-90000-00190",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-007",
+    "call_sid": "SIM-HIST-00134",
+    "message_body": "Token OPD-20261222-ORT-007 confirmed for Orthopedics on 2026-12-22. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-22 11:21:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00224",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00135",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 13:53:50"
+  },
+  {
+    "recipient_mobile": "+91-90000-00224",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-005",
+    "call_sid": "SIM-HIST-00135",
+    "message_body": "Token OPD-20261222-GEN-005 confirmed for General Medicine on 2026-12-22. Queue #5. Arrive 15 min early.",
+    "sent_at": "2026-12-22 13:55:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00906",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00136",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 14:00:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00906",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-NEU-002",
+    "call_sid": "SIM-HIST-00136",
+    "message_body": "Token OPD-20261222-NEU-002 confirmed for Neurology on 2026-12-22. Queue #2. Arrive 15 min early.",
+    "sent_at": "2026-12-22 14:02:24"
+  },
+  {
+    "recipient_mobile": "+91-90000-00215",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00137",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:10:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00215",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-PED-003",
+    "call_sid": "SIM-HIST-00137",
+    "message_body": "Token OPD-20261222-PED-003 confirmed for Pediatrics on 2026-12-22. Queue #3. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:10:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00082",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00138",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 13:35:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00082",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ENT-004",
+    "call_sid": "SIM-HIST-00138",
+    "message_body": "Token OPD-20261222-ENT-004 confirmed for ENT on 2026-12-22. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-22 13:36:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00914",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00139",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 13:06:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00914",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-007",
+    "call_sid": "SIM-HIST-00139",
+    "message_body": "Token OPD-20261222-GEN-007 confirmed for General Medicine on 2026-12-22. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-22 13:08:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00355",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00140",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 10:04:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00355",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-008",
+    "call_sid": "SIM-HIST-00140",
+    "message_body": "Token OPD-20261222-ORT-008 confirmed for Orthopedics on 2026-12-22. Queue #8. Arrive 15 min early.",
+    "sent_at": "2026-12-22 10:07:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00810",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00141",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:32:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00810",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ENT-005",
+    "call_sid": "SIM-HIST-00141",
+    "message_body": "Token OPD-20261222-ENT-005 confirmed for ENT on 2026-12-22. Queue #5. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:34:47"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00142",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 12:55:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "SENT",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-008",
+    "call_sid": "SIM-HIST-00142",
+    "message_body": "Token OPD-20261222-GEN-008 confirmed for General Medicine on 2026-12-22. Queue #8. Arrive 15 min early.",
+    "sent_at": "2026-12-22 12:56:46"
+  },
+  {
+    "recipient_mobile": "+91-90000-00312",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00143",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 13:05:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00312",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-PED-007",
+    "call_sid": "SIM-HIST-00143",
+    "message_body": "Token OPD-20261222-PED-007 confirmed for Pediatrics on 2026-12-22. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-22 13:05:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00223",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00144",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:03:57"
+  },
+  {
+    "recipient_mobile": "+91-90000-00223",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-009",
+    "call_sid": "SIM-HIST-00144",
+    "message_body": "Token OPD-20261222-ORT-009 confirmed for Orthopedics on 2026-12-22. Queue #9. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:05:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00361",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00145",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 12:22:23"
+  },
+  {
+    "recipient_mobile": "+91-90000-00361",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-009",
+    "call_sid": "SIM-HIST-00145",
+    "message_body": "Token OPD-20261222-GEN-009 confirmed for General Medicine on 2026-12-22. Queue #9. Arrive 15 min early.",
+    "sent_at": "2026-12-22 12:23:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00091",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00146",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 15:06:45"
+  },
+  {
+    "recipient_mobile": "+91-90000-00091",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-007",
+    "call_sid": "SIM-HIST-00146",
+    "message_body": "Token OPD-20261222-DER-007 confirmed for Dermatology on 2026-12-22. Queue #7. Arrive 15 min early.",
+    "sent_at": "2026-12-22 15:08:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00368",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00147",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 14:10:56"
+  },
+  {
+    "recipient_mobile": "+91-90000-00368",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-PED-008",
+    "call_sid": "SIM-HIST-00147",
+    "message_body": "Token OPD-20261222-PED-008 confirmed for Pediatrics on 2026-12-22. Queue #8. Arrive 15 min early.",
+    "sent_at": "2026-12-22 14:11:58"
+  },
+  {
+    "recipient_mobile": "+91-90000-00060",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00148",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 11:57:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00060",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GYN-004",
+    "call_sid": "SIM-HIST-00148",
+    "message_body": "Token OPD-20261222-GYN-004 confirmed for Obstetrics & Gynecology on 2026-12-22. Queue #4. Arrive 15 min early.",
+    "sent_at": "2026-12-22 11:58:53"
+  },
+  {
+    "recipient_mobile": "+91-90000-00162",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00149",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 09:24:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00162",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-008",
+    "call_sid": "SIM-HIST-00149",
+    "message_body": "Token OPD-20261222-DER-008 confirmed for Dermatology on 2026-12-22. Queue #8. Arrive 15 min early.",
+    "sent_at": "2026-12-22 09:25:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00918",
+    "message_type": "OTP",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "",
+    "call_sid": "SIM-HIST-00150",
+    "message_body": "Aarogya Hospital OTP: ****** (valid for 5 min). Do not share with anyone.",
+    "sent_at": "2026-12-22 09:08:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00918",
+    "message_type": "TOKEN_CONFIRMATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-011",
+    "call_sid": "SIM-HIST-00150",
+    "message_body": "Token OPD-20261222-ORT-011 confirmed for Orthopedics on 2026-12-22. Queue #11. Arrive 15 min early.",
+    "sent_at": "2026-12-22 09:10:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00119",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261202-PED-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261202-PED-002 on 2026-12-02 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-02 07:17:19"
+  },
+  {
+    "recipient_mobile": "+91-90000-00283",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261202-NEU-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261202-NEU-002 on 2026-12-02 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-02 17:19:06"
+  },
+  {
+    "recipient_mobile": "+91-90000-00172",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261203-NEU-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261203-NEU-001 on 2026-12-03 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-03 09:11:41"
+  },
+  {
+    "recipient_mobile": "+91-90000-00209",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261203-OPH-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261203-OPH-001 on 2026-12-03 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-03 07:43:33"
+  },
+  {
+    "recipient_mobile": "+91-90000-00106",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261203-GYN-003",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261203-GYN-003 on 2026-12-03 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-03 13:22:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00917",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261204-GYN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261204-GYN-001 on 2026-12-04 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-04 10:50:26"
+  },
+  {
+    "recipient_mobile": "+91-90000-00906",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261205-GEN-005",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261205-GEN-005 on 2026-12-05 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-05 17:44:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00330",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-PED-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261208-PED-002 on 2026-12-08 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-08 12:14:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261208-DER-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261208-DER-001 on 2026-12-08 has been cancelled. Reason: Travel delay / unable to reach hospital.",
+    "sent_at": "2026-12-08 13:12:10"
+  },
+  {
+    "recipient_mobile": "+91-90000-00176",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-DER-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261209-DER-001 on 2026-12-09 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-09 11:15:30"
+  },
+  {
+    "recipient_mobile": "+91-90000-00354",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-GEN-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261209-GEN-002 on 2026-12-09 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-09 18:01:38"
+  },
+  {
+    "recipient_mobile": "+91-90000-00090",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261209-OPH-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261209-OPH-001 on 2026-12-09 has been cancelled. Reason: Travel delay / unable to reach hospital.",
+    "sent_at": "2026-12-09 10:06:11"
+  },
+  {
+    "recipient_mobile": "+91-90000-00337",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-ORT-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261210-ORT-001 on 2026-12-10 has been cancelled. Reason: Symptoms resolved.",
+    "sent_at": "2026-12-10 15:48:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00915",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-GEN-003",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261210-GEN-003 on 2026-12-10 has been cancelled. Reason: Travel delay / unable to reach hospital.",
+    "sent_at": "2026-12-10 13:06:43"
+  },
+  {
+    "recipient_mobile": "+91-90000-00811",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261210-PED-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261210-PED-002 on 2026-12-10 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-10 15:17:40"
+  },
+  {
+    "recipient_mobile": "+91-90000-00802",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-NEU-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261211-NEU-001 on 2026-12-11 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-11 09:40:05"
+  },
+  {
+    "recipient_mobile": "+91-90000-00245",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261211-GYN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261211-GYN-001 on 2026-12-11 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-11 18:03:25"
+  },
+  {
+    "recipient_mobile": "+91-90000-00189",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261212-GYN-004",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261212-GYN-004 on 2026-12-12 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-12 07:44:17"
+  },
+  {
+    "recipient_mobile": "+91-90000-00188",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261213-GEN-004",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261213-GEN-004 on 2026-12-13 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-13 16:56:13"
+  },
+  {
+    "recipient_mobile": "+91-90000-00288",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-GYN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261214-GYN-001 on 2026-12-14 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-14 07:38:46"
+  },
+  {
+    "recipient_mobile": "+91-90000-00171",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-DEN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261214-DEN-001 on 2026-12-14 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-14 07:08:59"
+  },
+  {
+    "recipient_mobile": "+91-90000-00036",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261214-NEU-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261214-NEU-002 on 2026-12-14 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-14 15:13:51"
+  },
+  {
+    "recipient_mobile": "+91-90000-00360",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-GEN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261215-GEN-001 on 2026-12-15 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-15 10:50:36"
+  },
+  {
+    "recipient_mobile": "+91-90000-00009",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-DER-004",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261215-DER-004 on 2026-12-15 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-15 11:19:15"
+  },
+  {
+    "recipient_mobile": "+91-90000-00057",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-PED-004",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261215-PED-004 on 2026-12-15 has been cancelled. Reason: Travel delay / unable to reach hospital.",
+    "sent_at": "2026-12-15 14:04:22"
+  },
+  {
+    "recipient_mobile": "+91-90000-00030",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261215-OPH-003",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261215-OPH-003 on 2026-12-15 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-15 16:52:12"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261216-ENT-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261216-ENT-001 on 2026-12-16 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-16 08:55:43"
+  },
+  {
+    "recipient_mobile": "+91-90000-00081",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261217-DER-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261217-DER-001 on 2026-12-17 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-17 14:59:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00055",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-GEN-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261218-GEN-002 on 2026-12-18 has been cancelled. Reason: Duplicate booking resolved.",
+    "sent_at": "2026-12-18 08:26:03"
+  },
+  {
+    "recipient_mobile": "+91-90000-00339",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261218-PED-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261218-PED-001 on 2026-12-18 has been cancelled. Reason: Patient requested reschedule.",
+    "sent_at": "2026-12-18 15:01:52"
+  },
+  {
+    "recipient_mobile": "+91-90000-00094",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261219-GEN-001 on 2026-12-19 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-19 11:40:02"
+  },
+  {
+    "recipient_mobile": "+91-90000-00265",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261219-GEN-007",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261219-GEN-007 on 2026-12-19 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-19 08:50:14"
+  },
+  {
+    "recipient_mobile": "+91-90000-00902",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261221-ORT-003",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261221-ORT-003 on 2026-12-21 has been cancelled. Reason: Booked wrong department by mistake.",
+    "sent_at": "2026-12-21 14:21:34"
+  },
+  {
+    "recipient_mobile": "+91-90000-00058",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ENT-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-ENT-002 on 2026-12-22 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-22 09:12:09"
+  },
+  {
+    "recipient_mobile": "+91-90000-00350",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-PED-001",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-PED-001 on 2026-12-22 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-22 08:28:28"
+  },
+  {
+    "recipient_mobile": "+91-90000-00089",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-002",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-GEN-002 on 2026-12-22 has been cancelled. Reason: Symptoms resolved.",
+    "sent_at": "2026-12-22 11:16:16"
+  },
+  {
+    "recipient_mobile": "+91-90000-00002",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-DER-005",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-DER-005 on 2026-12-22 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-22 10:46:49"
+  },
+  {
+    "recipient_mobile": "+91-90000-00355",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-ORT-008",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-ORT-008 on 2026-12-22 has been cancelled. Reason: Travel delay / unable to reach hospital.",
+    "sent_at": "2026-12-22 10:08:01"
+  },
+  {
+    "recipient_mobile": "+91-90000-00903",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-008",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-GEN-008 on 2026-12-22 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-22 12:59:08"
+  },
+  {
+    "recipient_mobile": "+91-90000-00361",
+    "message_type": "TOKEN_CANCELLATION",
+    "status": "DELIVERED",
+    "provider": "mock",
+    "token_number": "OPD-20261222-GEN-009",
+    "call_sid": "",
+    "message_body": "Your OPD token OPD-20261222-GEN-009 on 2026-12-22 has been cancelled. Reason: Doctor on emergency duty.",
+    "sent_at": "2026-12-22 12:26:17"
+  }
+]

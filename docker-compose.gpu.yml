@@ -1,0 +1,22 @@
+# Optional GPU acceleration overlay for hosts with an NVIDIA GPU + nvidia-container-toolkit
+# Usage: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+  ai-service:
+    environment:
+      WHISPER_MODEL: deepdml/faster-whisper-large-v3-turbo-ct2
+      WHISPER_COMPUTE_TYPE: float16
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
