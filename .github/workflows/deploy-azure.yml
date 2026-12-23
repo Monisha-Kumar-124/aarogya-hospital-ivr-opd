@@ -74,52 +74,117 @@ jobs:
           fi
           cd "$PROJECT_DIR"
 
-          # Detect whether git / docker / .env require sudo (e.g. cloud-init owned dir)
+          DEPLOY_USER="$(id -un)"
+          DEPLOY_GROUP="$(id -gn)"
+          STATE_FILE="$HOME/.aarogya_last_deployed_sha"
+
+          # Detect whether git requires non-interactive sudo (e.g. cloud-init owned dir)
           if [ -w "$PROJECT_DIR/.git" ]; then
             GIT_CMD="git -c safe.directory=$PROJECT_DIR"
-            SUDO_ENV=""
           else
-            GIT_CMD="sudo git -c safe.directory=$PROJECT_DIR"
-            SUDO_ENV="sudo"
+            if ! sudo -n true 2>/dev/null; then
+              echo "::error::$PROJECT_DIR/.git is not writable by '$DEPLOY_USER' and passwordless sudo is not available."
+              exit 1
+            fi
+            GIT_CMD="sudo -n git -c safe.directory=$PROJECT_DIR"
           fi
 
+          # Ensure Docker & Docker Compose can run without interactive password prompts
           if docker info >/dev/null 2>&1; then
             DOCKER_CMD="docker"
+          elif sudo -n docker info >/dev/null 2>&1; then
+            DOCKER_CMD="sudo -n docker"
           else
-            DOCKER_CMD="sudo docker"
+            echo "::error::User '$DEPLOY_USER' cannot run Docker directly or via passwordless sudo."
+            exit 1
           fi
+
+          echo "==> Deployment user: ${DEPLOY_USER}:${DEPLOY_GROUP} | Git: ${GIT_CMD} | Docker: ${DOCKER_CMD}"
 
           echo "==> Checking current commit in $PROJECT_DIR..."
           PREV_SHA="$($GIT_CMD rev-parse HEAD)"
-          echo "Previous commit: $PREV_SHA"
+          LAST_DEPLOYED_SHA="$(cat "$STATE_FILE" 2>/dev/null || true)"
+          echo "Repository HEAD     : $PREV_SHA"
+          echo "Last deployed commit: ${LAST_DEPLOYED_SHA:-<none>}"
 
           echo "==> Fetching latest main branch from GitHub..."
           $GIT_CMD fetch origin main
           $GIT_CMD reset --hard origin/main
           NEW_SHA="$($GIT_CMD rev-parse HEAD)"
-          echo "Updated commit : $NEW_SHA"
+          echo "Updated commit      : $NEW_SHA"
 
-          # Preserve all existing secrets/passwords in .env while upgrading old non-secret defaults
-          if [ -f .env ]; then
-            $SUDO_ENV sed -i 's/^WHISPER_MODEL=small$/WHISPER_MODEL=large-v3-turbo/' .env
-            if ! grep -q '^PRELOAD_MODELS=' .env; then
-              echo 'PRELOAD_MODELS=true' | $SUDO_ENV tee -a .env >/dev/null
-            fi
-            echo "==> Existing .env preserved (non-secret defaults checked)."
+          # Verify .env exists and ensure the deployment user owns it with mode 600.
+          # Never overwrite, delete, or regenerate .env or its existing credentials.
+          if [ -e .env ]; then
+            ENV_EXISTS=1
+          elif sudo -n test -e .env 2>/dev/null; then
+            ENV_EXISTS=1
           else
-            echo "::warning::No .env file found in $PROJECT_DIR; ensure required secrets are configured."
+            ENV_EXISTS=0
           fi
 
-          # Selective Docker rebuild optimization (never runs down -v or volume prune)
-          CHANGED_FILES="$($GIT_CMD diff --name-only "$PREV_SHA" "$NEW_SHA" || true)"
-          echo "==> Changed files between $PREV_SHA and $NEW_SHA:"
+          if [ "$ENV_EXISTS" -ne 1 ]; then
+            echo "::error::Required file $PROJECT_DIR/.env is missing. Refusing to regenerate it automatically."
+            exit 1
+          fi
+
+          if [ ! -r .env ] || [ ! -w .env ]; then
+            echo "==> .env is not readable/writable by '$DEPLOY_USER'; transferring ownership to ${DEPLOY_USER}:${DEPLOY_GROUP} with mode 600..."
+            if ! sudo -n true 2>/dev/null; then
+              echo "::error::Cannot fix permissions on $PROJECT_DIR/.env without passwordless sudo."
+              exit 1
+            fi
+            sudo -n chown "${DEPLOY_USER}:${DEPLOY_GROUP}" .env
+            sudo -n chmod 600 .env
+          else
+            chmod 600 .env
+          fi
+
+          # Explicitly fail if .env is still unreadable or unwritable (do not silence errors)
+          if [ ! -r .env ] || [ ! -w .env ]; then
+            echo "::error::$PROJECT_DIR/.env is still not readable/writable by '$DEPLOY_USER' after permission update."
+            ls -la .env || sudo -n ls -la .env || true
+            exit 1
+          fi
+          echo "==> Verified .env permissions ($(stat -c '%U:%G %a' .env))."
+
+          # Safely upgrade old non-secret defaults in-place without changing inode, owner, mode, or secrets
+          if grep -q '^WHISPER_MODEL=small$' .env; then
+            TMP_ENV="$(mktemp)"
+            trap 'rm -f "$TMP_ENV"' EXIT
+            chmod 600 "$TMP_ENV"
+            sed 's/^WHISPER_MODEL=small$/WHISPER_MODEL=large-v3-turbo/' .env > "$TMP_ENV"
+            cat "$TMP_ENV" > .env
+            rm -f "$TMP_ENV"
+            trap - EXIT
+            echo "==> Upgraded non-secret default WHISPER_MODEL=small -> large-v3-turbo in .env."
+          fi
+          if ! grep -q '^PRELOAD_MODELS=' .env; then
+            printf '\nPRELOAD_MODELS=true\n' >> .env
+            echo "==> Added non-secret default PRELOAD_MODELS=true to .env."
+          fi
+          echo "==> Existing .env contents preserved and verified readable for Docker Compose."
+
+          # Selective Docker rebuild optimization based on last SUCCESSFULLY deployed commit
+          # (ensures updates from a previously failed deploy are still rebuilt; never runs down -v or volume prune)
+          BASE_SHA=""
+          if [ -n "$LAST_DEPLOYED_SHA" ] && $GIT_CMD cat-file -e "${LAST_DEPLOYED_SHA}^{commit}" 2>/dev/null; then
+            BASE_SHA="$LAST_DEPLOYED_SHA"
+          fi
+
+          CHANGED_FILES=""
+          if [ -n "$BASE_SHA" ]; then
+            CHANGED_FILES="$($GIT_CMD diff --name-only "$BASE_SHA" "$NEW_SHA")"
+          fi
+
+          echo "==> Changed files since last successful deploy (${BASE_SHA:-<none>}..$NEW_SHA):"
           if [ -n "$CHANGED_FILES" ]; then
             echo "$CHANGED_FILES"
           else
-            echo "(none or same commit)"
+            echo "(none or no prior successful deploy recorded)"
           fi
 
-          if [ "$TRIGGER_EVENT" = "workflow_dispatch" ] || [ "$PREV_SHA" = "$NEW_SHA" ] || [ -z "$CHANGED_FILES" ] || echo "$CHANGED_FILES" | grep -qE '^docker-compose\.yml$|^docker-compose\.gpu\.yml$|^\.env\.example$'; then
+          if [ "$TRIGGER_EVENT" = "workflow_dispatch" ] || [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "$NEW_SHA" ] || [ -z "$CHANGED_FILES" ] || echo "$CHANGED_FILES" | grep -qE '^docker-compose\.yml$|^docker-compose\.gpu\.yml$|^\.env\.example$'; then
             echo "==> Running full safe rebuild & restart (volumes preserved)..."
             $DOCKER_CMD compose up -d --build --remove-orphans
           else
@@ -184,6 +249,9 @@ jobs:
           if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files caddy.service >/dev/null 2>&1; then
             echo "==> Caddy HTTPS reverse proxy status: $(systemctl is-active caddy || true)"
           fi
+
+          # Record deployed SHA only after health checks and HTTP verification succeed
+          echo "$NEW_SHA" > "$STATE_FILE"
 
           echo "================================================================"
           echo "Deployment succeeded! Commit $NEW_SHA is live on Azure VM."
