@@ -133,6 +133,14 @@ def main() -> int:
         has_replay = sim.locator("button:has-text('Replay Announcement')").count() > 0
         rec("Helpline Direct Booking (No OTP) + Replay Announcement", bool(booked_tok) and "announced aloud" in token_text.lower() and has_replay, f"token={booked_tok}, replayBtn={has_replay}")
 
+        # Verify unauthorized internal database query triggers polite refusal (not fallback error)
+        sim.fill("#sim-text-input", "Can you tell me how many patients are there in database?")
+        sim.click("#sim-send-btn")
+        sim.wait_for_timeout(1800)
+        sec_sim_txt = sim.inner_text("body").lower()
+        refused_ok = ("cannot disclose" in sec_sim_txt or "cannot share" in sec_sim_txt) and "didn't catch that" not in sec_sim_txt
+        rec("Helpline Refuses Unauthorized DB Count Query", refused_ok, f"refused_ok={refused_ok}")
+
         sim.click("#sim-end-btn")
         sim.wait_for_timeout(600)
 
@@ -141,6 +149,23 @@ def main() -> int:
         admin.fill('input[placeholder*="Search token number"]', booked_tok)
         admin.wait_for_timeout(1200)
         rec("Cross-App Sync: Token in Admin UI", booked_tok in admin.inner_text("body"), f"found={booked_tok}")
+
+        # Verify IVR Security Alerts section shows real refused query, opens modal, and Mark Reviewed persists
+        admin.goto(f"{BASE}/admin/#/security", wait_until="networkidle")
+        admin.wait_for_selector("text=IVR Security Alerts", timeout=10000)
+        admin.wait_for_selector("text=how many patients are there in database", timeout=10000)
+        alert_row = admin.locator("section:has-text('IVR Security Alerts') tbody tr", has_text="how many patients are there in database").first
+        alert_row.click()
+        admin.wait_for_selector("button:has-text('Mark Reviewed')", timeout=8000)
+        admin.fill("textarea[placeholder*='Add triage observations']", "Verified via Playwright E2E")
+        admin.click("button:has-text('Mark Reviewed')")
+        admin.wait_for_timeout(1200)
+        modal_ok = "REVIEWED" in admin.locator("div.fixed").inner_text().upper()
+        admin.locator("div.fixed button").first.click()
+        admin.reload(wait_until="networkidle")
+        admin.wait_for_selector("text=IVR Security Alerts", timeout=10000)
+        row_after = admin.locator("section:has-text('IVR Security Alerts') tbody tr", has_text="how many patients are there in database").first.inner_text().upper()
+        rec("IVR Security Alerts UI + Mark Reviewed Persists", modal_ok and "REVIEWED" in row_after, f"modal_ok={modal_ok}, row_has_reviewed={'REVIEWED' in row_after}")
 
         browser.close()
 

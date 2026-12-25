@@ -1,6 +1,6 @@
 {
-  "total": 20,
-  "passed": 20,
+  "total": 22,
+  "passed": 22,
   "failed": 0,
   "results": [
     {
@@ -86,17 +86,27 @@
     {
       "test": "Helpline Direct Booking (No OTP) + Replay Announcement",
       "passed": true,
-      "detail": "token=OPD-20261223-CAR-009, replayBtn=True"
+      "detail": "token=OPD-20261225-CAR-005, replayBtn=True"
+    },
+    {
+      "test": "Helpline Refuses Unauthorized DB Count Query",
+      "passed": true,
+      "detail": "refused_ok=True"
     },
     {
       "test": "Cross-App Sync: Token in Admin UI",
       "passed": true,
-      "detail": "found=OPD-20261223-CAR-009"
+      "detail": "found=OPD-20261225-CAR-005"
+    },
+    {
+      "test": "IVR Security Alerts UI + Mark Reviewed Persists",
+      "passed": true,
+      "detail": "modal_ok=True, row_has_reviewed=True"
     },
     {
       "test": "Zero App Browser Console Errors",
       "passed": true,
-      "detail": "app_errors=0, ext_proxy_tls=2"
+      "detail": "app_errors=0, ext_proxy_tls=3"
     },
     {
       "test": "Zero HTTP >=400 Network Errors",
@@ -106,7 +116,8 @@
   ],
   "console_errors": [
     "[admin] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
-    "[simulator] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    "[simulator] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+    "[admin] error: Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
   ],
   "http_errors": []
 }

@@ -232,11 +232,48 @@ public class IvrService {
         Map<String, Object> slots = aiResult.get("slots") instanceof Map ? (Map<String, Object>) aiResult.get("slots") : Map.of();
 
         Map<String, Object> actionOutcome = new LinkedHashMap<>();
+        Map<String, Object> securityAlert = null;
         OpdToken confirmedToken = null;
         boolean tokenAnnouncedAloud = false;
         boolean replyModifiedByBackend = false;
 
         switch (action) {
+            case "SECURITY_REFUSAL" -> {
+                nextStage = "RECEPTION_ASSIST";
+                @SuppressWarnings("unchecked")
+                Map<String, Object> secEv = aiResult.get("securityEvent") instanceof Map
+                        ? (Map<String, Object>) aiResult.get("securityEvent")
+                        : Map.of();
+                String evType = String.valueOf(secEv.getOrDefault("eventType", "UNAUTHORIZED_DB_INFO"));
+                String baseSeverity = String.valueOf(secEv.getOrDefault("severity", "MEDIUM"));
+                String detectedIntent = String.valueOf(secEv.getOrDefault("detectedIntent", intent));
+                String reason = String.valueOf(secEv.getOrDefault("reason",
+                        aiResult.getOrDefault("securityReason", "Unauthorized internal query detected")));
+                String actionTaken = String.valueOf(secEv.getOrDefault("actionTaken", "REFUSED"));
+
+                SecurityEvent savedSec = auditService.recordIvrSecurityEvent(
+                        evType,
+                        baseSeverity,
+                        session.getCallerMobile(),
+                        callSid,
+                        input,
+                        detectedIntent,
+                        reason,
+                        actionTaken,
+                        true);
+
+                securityAlert = new LinkedHashMap<>();
+                securityAlert.put("eventId", savedSec.getId());
+                securityAlert.put("category", savedSec.getEventType());
+                securityAlert.put("severity", savedSec.getSeverity());
+                securityAlert.put("repeatCount", savedSec.getRepeatCount());
+                securityAlert.put("riskScore", savedSec.getRiskScore());
+                securityAlert.put("callerFlagged", savedSec.isCallerFlagged());
+                securityAlert.put("actionTaken", savedSec.getActionTaken());
+                actionOutcome.put("securityBlocked", true);
+                actionOutcome.put("securityEventId", savedSec.getId());
+                actionOutcome.put("callerFlagged", savedSec.isCallerFlagged());
+            }
             case "SET_LANGUAGE" -> {
                 replyModifiedByBackend = true;
                 nextStage = "RECEPTION_ASSIST";
@@ -464,6 +501,9 @@ public class IvrService {
         resp.put("bookedTokenNumber", session.getBookedTokenNumber());
         resp.put("tokenAnnouncedAloud", tokenAnnouncedAloud);
         resp.put("actionOutcome", actionOutcome);
+        if (securityAlert != null) {
+            resp.put("securityAlert", securityAlert);
+        }
         resp.put("token", confirmedToken != null ? tokenService.toDto(confirmedToken) : null);
         resp.put("audio", audio);
         resp.put("timingsMs", timingsMs);

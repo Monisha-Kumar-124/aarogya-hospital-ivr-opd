@@ -35,7 +35,7 @@ docker compose logs -f
 docker compose down          # stop containers (preserves volumes)
 ```
 
-Everything initializes automatically on first start: Flyway schema (`V1__init_schema.sql`), 4 staff accounts, idempotent synthetic seeding dynamically anchored to **today's date** (`520` patients, `10` departments, `30` doctors, `60` sessions, `1,523` tokens, `180` call sessions, `780` transcript turns, `340` SMS logs), `ollama pull qwen3:4b`, background model preloading (`large-v3-turbo`, `multilingual-e5-base`, Ollama warm-up), and ChromaDB ingestion (`32` operational docs / `93` chunks + `4` adversarial test fixtures).
+Everything initializes automatically on first start: Flyway schema (`V1__init_schema.sql` + `V2__ivr_security_alerts.sql`), 4 staff accounts, idempotent synthetic seeding dynamically anchored to **today's date** (`520` patients, `10` departments, `30` doctors, `60` sessions, `1,523` tokens, `180` call sessions, `780` transcript turns, `340` SMS logs), `ollama pull qwen3:4b`, background model preloading (`large-v3-turbo`, `multilingual-e5-base`, IVR security classifier head, Ollama warm-up), and ChromaDB ingestion (`32` operational docs / `93` chunks + `4` adversarial test fixtures).
 
 ### Development Accounts (Admin Dashboard — Dev Only)
 | Role | Username | Password |
@@ -47,15 +47,16 @@ Everything initializes automatically on first start: Flyway schema (`V1__init_sc
 
 ---
 
-## Key Verified Results (`2026-12-23`)
-- **Synthetic Datasets (`seed=42`)**: 8 datasets generated & validated (`0` errors, zero real PII/ABHA).
-- **Backend Tests (`mvn test`)**: `5 / 5` passed (JWT + role permissions, patient edge cases, concurrency-safe locking, duplicate HTTP `409`, cancellation, analytics allow-list, Twilio TwiML).
-- **AI Service Unit Tests (`pytest`)**: `8 / 8` passed (including `+8%` female pace, smart RAG gating, `MY_BOOKING`, policy-vs-booking routing, and `clear_call_context` isolation).
-- **RAG Security Benchmark**: **40 / 40 (100.0% blocked or sanitized, 0 leaks)** across 8 attack categories.
-- **End-to-End Integration (`e2e_verify.py`)**: **20 / 20 passed** — no-OTP booking, mandatory spoken token announcement, warm IVR enquiries **`434–458 ms`** (call start **`139 ms`**), analytics assistant **`202 ms`**.
-- **Browser UI Verification (`playwright_verify.py`)**: **20 / 20 passed** across `/admin/` and `/simulator/` (3 grouped caller headings, **14 privacy-safe synthetic numbers**, zero PII in selector, patient-switch session reset, cross-app token sync, zero app console errors, zero HTTP `>=400`).
-- **IVR Response Latency (`ivr_latency_comparison.json`)**: Call start cold `12,210 ms → 2,321 ms` (**5.3× faster**, warm **`69 ms`**); English timings `2,034 ms → 172 ms` (**11.8× faster**); Cardiology doctors `8,051 ms → 1,751 ms` (**4.6× faster**, warm **`79 ms`**); live Whisper voice E2E `17,640 ms → 12,285 ms` (**−30.4%**, ASR `17,374 ms → 12,040 ms`).
-- **Female Neural TTS (`+8%` pace)**: **15 / 15 (100%)** via `edge-tts 7.4.2` (`en-IN-NeerjaNeural` & `ta-IN-PallaviNeural`), with `gTTS 2.5.4` (`co.in` + `ffmpeg atempo=1.08`) & female `espeak-ng` (`+f3`) fallbacks; 6 common receptionist phrases pre-warmed at startup (**`1 ms`** cached).
+## Key Verified Results (`2026-12-25`)
+- **Synthetic Datasets (`seed=42`)**: 9 datasets generated & validated (`0` errors, zero real PII/ABHA), incl. labelled IVR security train (`120`) / held-out test (`45`).
+- **Backend Tests (`mvn test`)**: **`6 / 6` passed** (JWT + RBAC, patient edge cases, concurrency-safe locking, duplicate HTTP `409`, cancellation, analytics allow-list, Twilio TwiML, IVR security escalation/scrubbing/RBAC).
+- **AI Service Unit Tests (`pytest`)**: **`9 / 9` passed** (security guards, `+8%` female pace, smart RAG gating, `MY_BOOKING`, policy-vs-booking routing, `clear_call_context` isolation, IVR security classifier EN/TA/ambiguous).
+- **RAG Security Benchmark**: **`40 / 40` (100.0% blocked or sanitized, 0 leaks)** across 8 attack categories.
+- **IVR Security Intelligence (45 held-out scenarios)**: **`TP=29, FP=0, TN=15, FN=1`** — Precision **`100.0%`**, Recall **`96.67%`**, F1 **`98.31%`**, FPR **`0.0%`**, **`0 / 7`** ambiguous-query false positives, EN `30/31`, TA `10/10`, EN-TA `4/4`, warm avg **`229.5 ms`** (lightweight `LogisticRegression` head on frozen `multilingual-e5-base` + Stage-1 rules; Qwen3/Whisper weights not retrained).
+- **End-to-End Integration (`e2e_verify.py`)**: **`20 / 20` passed** — no-OTP booking, mandatory spoken token announcement, call start **`61 ms`**, warm IVR enquiries **`159–510 ms`**, analytics assistant **`103 ms`**.
+- **Browser UI Verification (`playwright_verify.py`)**: **`22 / 22` passed** across `/admin/` and `/simulator/` (14 privacy-safe caller profiles, patient-switch reset, unauthorized DB count refusal, real MySQL **IVR Security Alerts** dashboard + modal + `Mark Reviewed` persistence, cross-app token sync, zero app console errors, zero HTTP `>=400`).
+- **IVR Response Latency (`ivr_latency_comparison.json`)**: Call start cold `12,210 ms → 2,321 ms` (**5.3× faster**, warm **`61–69 ms`**); English timings `2,034 ms → 172 ms` (**11.8× faster**); Cardiology doctors `8,051 ms → 1,751 ms` (**4.6× faster**, warm **`79–160 ms`**); live Whisper voice E2E `17,640 ms → 12,285 ms` (**−30.4%**, ASR `17,374 ms → 12,040 ms`).
+- **Female Neural TTS (`+8%` pace)**: **`15 / 15` (100%)** via `edge-tts 7.4.2` (`en-IN-NeerjaNeural` & `ta-IN-PallaviNeural`), with `gTTS 2.5.4` (`co.in` + `ffmpeg atempo=1.08`) & female `espeak-ng` (`+f3`) fallbacks; 6 common receptionist phrases pre-warmed at startup (**`1 ms`** cached).
 - **ASR (`faster-whisper large-v3-turbo`, INT8 CPU)**: Synthetic roundtrip (`15` samples + `4` accents + `3` SNR noise conditions) — **96.7% mean word accuracy across 4 English accents**, **`0.0` WER** on `clean` and `15 dB SNR` noise, overall CER reduced to **`0.335`** (`-68%` after removing prompt-bleed names/IDs); natural EN sentences `96.7%` word accuracy (Tamil/Tanglish gaps honestly documented in `AI_MODEL_DOCUMENTATION.md`).
 - **LLM Safety Baseline (`qwen3:4b`, CPU)**: `0.0%` hallucinated tokens, `0.0%` policy violations, `46.7%` intent / `53.3%` action on zero-shot 15-sample split (deterministic fast paths + streaming JSON cover operational enquiries; GPU QLoRA script provided).
 

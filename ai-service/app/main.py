@@ -20,6 +20,7 @@ from app.llm.ollama_client import ollama_health
 from app.rag.embeddings import embedding_status
 from app.rag.ingestion import ingest_knowledge_base, list_indexed_documents
 from app.rag.retriever import retrieve_secure
+from app.security.ivr_security_classifier import classifier_status, get_security_classifier
 from app.speech.asr import asr_status, transcribe_bytes
 from app.speech.tts import prewarm_common_phrases, synthesize_speech
 
@@ -57,6 +58,10 @@ async def lifespan(app: FastAPI):
                 await asyncio.to_thread(get_embedding_model)
             except Exception as exc:
                 logger.warning("Embedding preload failed: %s", exc)
+            try:
+                await asyncio.to_thread(get_security_classifier)
+            except Exception as exc:
+                logger.warning("IVR security classifier preload failed: %s", exc)
             try:
                 await asyncio.to_thread(get_whisper_model)
             except Exception as exc:
@@ -105,6 +110,7 @@ async def health() -> dict[str, Any]:
         "service": "hospital-ai-service",
         "ollama": ol,
         "embedding": embedding_status(),
+        "ivrSecurityClassifier": classifier_status(),
         "asr": asr_status(),
         "chroma": f"{settings.chroma_host}:{settings.chroma_port}",
     }

@@ -31,8 +31,12 @@ Both applications run against the same backend and database and can be kept open
 6. **Call Center & IVR**: Monitor active/completed/failed helpline calls and view authorized bilingual transcripts.
 7. **SMS Notifications**: Inspect token confirmation, cancellation, and registration delivery logs.
 8. **Knowledge Base**: Browse policy documents by access level (`Public`, `Internal`, `Restricted`), refresh search index (`admin`), and review query audit history.
-9. **Security & Compliance**: Review compliance alerts and click **Run Security Compliance Check** to run all 40 live protection checks.
-10. **Audit Logs**: Filterable log of administrative, booking, authentication, and analytics actions.
+9. **Security & Compliance**:
+   - Monitor the **IVR Security Alerts** section backed by real MySQL events: KPI summary strip (Total Unauthorized, Flagged Callers, High & Critical, Pending Review), **Alerts by Severity** bar chart, **14-Day Security Event Timeline**, and **Recent Suspicious Callers** table (click any caller to filter alerts).
+   - Filter alerts by caller/session/query search, severity (`LOW`/`MEDIUM`/`HIGH`/`CRITICAL`), category (`UNAUTHORIZED_DB_INFO`, `UNAUTHORIZED_PATIENT_PII`, `UNAUTHORIZED_ABHA_ACCESS`, `UNAUTHORIZED_INTERNAL_CREDS`, `SUSPICIOUS_SECURITY_ATTACK`, `RESTRICTED_ACCESS_ATTEMPT`), review status (`OPEN`/`REVIEWED`/`RESOLVED`), and date.
+   - Click any alert row to open the **Alert Inspection Modal**, review the sanitized query, risk score, repeat-attempt count, and detection reason, enter triage notes, and click **Mark Reviewed**, **Mark Resolved**, or **Reopen** (persisted with reviewer identity and audit log entry).
+   - Click **Run Security Compliance Check** to run all 40 live RAG protection checks.
+10. **Audit Logs**: Filterable log of administrative, booking, authentication, alert triage, and analytics actions.
 
 ## 4. Using the Patient Helpline Desk (Ananya — Receptionist)
 1. Expand **Caller Line** and select one of the **14 synthetic test numbers**, organized into 3 privacy-safe groups (no names or ABHA IDs are shown in the selector):

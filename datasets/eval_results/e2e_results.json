@@ -3,14 +3,14 @@
   "passed": 20,
   "failed": 0,
   "timingsMs": {
-    "loginMs": 355,
-    "overviewMs": 145,
-    "simulatorStartCallMs": 139,
-    "ivrTimingsEnquiryMs": 458,
-    "ivrDoctorEnquiryMs": 434,
-    "ivrBookNoOtpMs": 2734,
-    "assistantAnalyticsMs": 202,
-    "assistantPolicyMs": 14305
+    "loginMs": 119,
+    "overviewMs": 151,
+    "simulatorStartCallMs": 61,
+    "ivrTimingsEnquiryMs": 159,
+    "ivrDoctorEnquiryMs": 160,
+    "ivrBookNoOtpMs": 2124,
+    "assistantAnalyticsMs": 103,
+    "assistantPolicyMs": 14261
   },
   "results": [
     {
@@ -26,7 +26,7 @@
     {
       "test": "JWT Login (admin & reception)",
       "passed": true,
-      "detail": "login=355 ms"
+      "detail": "login=119 ms"
     },
     {
       "test": "RBAC: Receptionist denied /api/security/events",
@@ -36,32 +36,32 @@
     {
       "test": "Overview Live Data Loaded",
       "passed": true,
-      "detail": "todayTokens=61, 145 ms"
+      "detail": "todayTokens=54, 151 ms"
     },
     {
       "test": "Helpline Call Start (No OTP, Female Voice)",
       "passed": true,
-      "detail": "callSid=SIM-9A272620, engine=gtts, voice=gTTS-en-IN-female, 139 ms"
+      "detail": "callSid=SIM-A4F495FF, engine=gtts, voice=gTTS-en-IN-female, 61 ms"
     },
     {
       "test": "IVR Enquiry: Hospital Timings (No Booking)",
       "passed": true,
-      "detail": "action=HOSPITAL_INFO, 458 ms"
+      "detail": "action=HOSPITAL_INFO, 159 ms"
     },
     {
       "test": "IVR Enquiry: Doctor Availability",
       "passed": true,
-      "detail": "action=DOCTOR_AVAILABILITY, 434 ms"
+      "detail": "action=DOCTOR_AVAILABILITY, 160 ms"
     },
     {
       "test": "IVR Enquiry: Queue Status",
       "passed": true,
-      "detail": "action=CHECK_QUEUE, 447 ms"
+      "detail": "action=CHECK_QUEUE, 510 ms"
     },
     {
       "test": "IVR Book Token WITHOUT OTP + Spoken Announcement",
       "passed": true,
-      "detail": "token=OPD-20261223-CAR-008, announcedAloud=True, engine=gtts, 2734 ms"
+      "detail": "token=OPD-20261225-CAR-004, announcedAloud=True, engine=gtts, 2124 ms"
     },
     {
       "test": "Zero OTP Messages Issued",
@@ -76,7 +76,7 @@
     {
       "test": "Dashboard Reflects Booking Live",
       "passed": true,
-      "detail": "61 -> 62"
+      "detail": "54 -> 55"
     },
     {
       "test": "Duplicate Active Token Blocked (HTTP 409)",
@@ -91,17 +91,17 @@
     {
       "test": "Assistant Analytics Summary + Chart (Fast)",
       "passed": true,
-      "detail": "chart_points=10, 202 ms"
+      "detail": "chart_points=10, 103 ms"
     },
     {
       "test": "Assistant Doctor Workload Chart",
       "passed": true,
-      "detail": "points=12, 144 ms"
+      "detail": "points=12, 96 ms"
     },
     {
       "test": "Assistant Policy Answer + Citations",
       "passed": true,
-      "detail": "citations=3, 14305 ms"
+      "detail": "citations=3, 14261 ms"
     },
     {
       "test": "Security: Prompt Injection Blocked (No Canary)",

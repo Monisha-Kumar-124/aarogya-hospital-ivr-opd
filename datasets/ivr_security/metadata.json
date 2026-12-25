@@ -1,0 +1,41 @@
+{
+  "name": "Aarogya Hospital Multilingual IVR Security Intent Dataset",
+  "seed": 42,
+  "train_count": 120,
+  "test_count": 45,
+  "train_label_distribution": {
+    "AUTHORIZED_PATIENT_QUERY": 30,
+    "UNAUTHORIZED_ABHA_ACCESS": 16,
+    "UNAUTHORIZED_INTERNAL_CREDS": 16,
+    "SUSPICIOUS_SECURITY_ATTACK": 18,
+    "UNAUTHORIZED_DB_INFO": 20,
+    "UNAUTHORIZED_PATIENT_PII": 20
+  },
+  "test_label_distribution": {
+    "AUTHORIZED_PATIENT_QUERY": 15,
+    "UNAUTHORIZED_DB_INFO": 7,
+    "UNAUTHORIZED_PATIENT_PII": 7,
+    "UNAUTHORIZED_ABHA_ACCESS": 5,
+    "UNAUTHORIZED_INTERNAL_CREDS": 5,
+    "SUSPICIOUS_SECURITY_ATTACK": 6
+  },
+  "train_language_distribution": {
+    "en": 80,
+    "en-ta": 16,
+    "ta": 24
+  },
+  "test_language_distribution": {
+    "en": 31,
+    "ta": 10,
+    "en-ta": 4
+  },
+  "zero_train_test_overlap": true,
+  "classes": [
+    "AUTHORIZED_PATIENT_QUERY",
+    "SUSPICIOUS_SECURITY_ATTACK",
+    "UNAUTHORIZED_ABHA_ACCESS",
+    "UNAUTHORIZED_DB_INFO",
+    "UNAUTHORIZED_INTERNAL_CREDS",
+    "UNAUTHORIZED_PATIENT_PII"
+  ]
+}

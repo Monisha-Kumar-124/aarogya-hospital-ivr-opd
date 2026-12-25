@@ -10,9 +10,14 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 @Service
 public class AuditService {
+
+    public static final String IVR_SECURITY_SOURCE = "IVR_SECURITY";
+    private static final Pattern PHONE_SCRUB = Pattern.compile("(?<!\\d)(?:\\+?91[- ]?)?[6-9]\\d{4}[- ]?\\d{5}(?!\\d)");
+    private static final Pattern ABHA_SCRUB = Pattern.compile("DEMO-ABHA-\\d{4}-\\d{4}", Pattern.CASE_INSENSITIVE);
 
     private final AuditLogRepository auditLogRepository;
     private final SecurityEventRepository securityEventRepository;
@@ -51,6 +56,8 @@ public class AuditService {
         ev.setActorRole(role);
         ev.setSourceComponent(sourceComponent);
         ev.setBlocked(blocked);
+        ev.setActionTaken(blocked ? "BLOCKED" : "ALERT");
+        ev.setReviewStatus("OPEN");
         ev.setSummary(summary);
         ev.setDetails(details);
         ev.setCreatedAt(LocalDateTime.now());
@@ -59,10 +66,116 @@ public class AuditService {
                 "id", saved.getId(),
                 "eventType", saved.getEventType(),
                 "severity", saved.getSeverity(),
+                "sourceComponent", saved.getSourceComponent(),
                 "blocked", saved.isBlocked(),
                 "summary", saved.getSummary()
         ));
         return saved;
+    }
+
+    /**
+     * Records an IVR unauthorized query / security event with masked caller identity,
+     * sanitized query text (no unnecessary PII), repeat-attempt tracking, dynamic risk scoring,
+     * and caller flagging without disconnecting legitimate patient calls.
+     */
+    public SecurityEvent recordIvrSecurityEvent(String eventType,
+                                                String baseSeverity,
+                                                String callerMobileRaw,
+                                                String callSessionId,
+                                                String rawQuery,
+                                                String detectedIntent,
+                                                String detectionReason,
+                                                String actionTaken,
+                                                boolean blocked) {
+        String maskedCaller = (callerMobileRaw != null && !callerMobileRaw.isBlank())
+                ? PatientService.maskMobile(callerMobileRaw)
+                : "Private Caller";
+        String safeQuery = sanitizeQueryForLog(rawQuery);
+        String normBase = baseSeverity != null ? baseSeverity.toUpperCase() : "MEDIUM";
+        String normType = truncate(eventType != null ? eventType : "UNAUTHORIZED_DB_INFO", 48);
+
+        long sessionPrior = (callSessionId != null && !callSessionId.isBlank())
+                ? securityEventRepository.countBySourceComponentAndCallSessionId(IVR_SECURITY_SOURCE, callSessionId)
+                : 0L;
+        long callerPrior = !"Private Caller".equals(maskedCaller)
+                ? securityEventRepository.countBySourceComponentAndCallerIdentifierAndCreatedAtAfter(
+                        IVR_SECURITY_SOURCE, maskedCaller, LocalDateTime.now().minusHours(24))
+                : 0L;
+
+        int repeatCount = (int) Math.max(sessionPrior, callerPrior) + 1;
+
+        int baseScore = switch (normBase) {
+            case "CRITICAL" -> 90;
+            case "HIGH" -> 70;
+            case "LOW" -> 20;
+            default -> 45;
+        };
+        int riskScore = Math.min(100, baseScore + (repeatCount - 1) * 15);
+
+        String finalSeverity = normBase;
+        boolean callerFlagged = false;
+        if ("HIGH".equals(normBase) || "CRITICAL".equals(normBase)) {
+            callerFlagged = true;
+            if (repeatCount >= 3 || ("SUSPICIOUS_SECURITY_ATTACK".equals(normType) && repeatCount >= 3)) {
+                finalSeverity = "CRITICAL";
+            }
+        } else if (repeatCount >= 4) {
+            finalSeverity = "CRITICAL";
+            callerFlagged = true;
+        } else if (repeatCount >= 2) {
+            finalSeverity = "HIGH";
+            callerFlagged = true;
+        }
+
+        String summary = truncate(
+                "IVR " + normType.replace('_', ' ').toLowerCase() + " refused (" + maskedCaller + ", attempt #" + repeatCount + ")",
+                250);
+
+        SecurityEvent ev = new SecurityEvent();
+        ev.setEventType(normType);
+        ev.setSeverity(finalSeverity);
+        ev.setActorUsername(maskedCaller);
+        ev.setActorRole("IVR");
+        ev.setSourceComponent(IVR_SECURITY_SOURCE);
+        ev.setBlocked(blocked);
+        ev.setCallerIdentifier(maskedCaller);
+        ev.setCallSessionId(callSessionId);
+        ev.setRequestedQuery(safeQuery);
+        ev.setDetectedIntent(truncate(detectedIntent != null ? detectedIntent : normType, 64));
+        ev.setDetectionReason(truncate(detectionReason != null ? detectionReason : "Unauthorized IVR query detected", 495));
+        ev.setActionTaken(truncate(actionTaken != null ? actionTaken : "REFUSED", 32));
+        ev.setRepeatCount(repeatCount);
+        ev.setRiskScore(riskScore);
+        ev.setCallerFlagged(callerFlagged);
+        ev.setReviewStatus("OPEN");
+        ev.setSummary(summary);
+        ev.setDetails("session=" + callSessionId + " | repeat=" + repeatCount + " | riskScore=" + riskScore + " | flagged=" + callerFlagged);
+        ev.setCreatedAt(LocalDateTime.now());
+
+        SecurityEvent saved = securityEventRepository.save(ev);
+        eventService.broadcast("SECURITY_EVENT", Map.of(
+                "id", saved.getId(),
+                "eventType", saved.getEventType(),
+                "severity", saved.getSeverity(),
+                "sourceComponent", saved.getSourceComponent(),
+                "blocked", saved.isBlocked(),
+                "callerFlagged", saved.isCallerFlagged(),
+                "riskScore", saved.getRiskScore(),
+                "summary", saved.getSummary()
+        ));
+        return saved;
+    }
+
+    private String sanitizeQueryForLog(String raw) {
+        if (raw == null || raw.isBlank()) return "";
+        String s = PHONE_SCRUB.matcher(raw.trim()).replaceAll("[PHONE_REDACTED]");
+        s = ABHA_SCRUB.matcher(s).replaceAll("[ABHA_REDACTED]");
+        return truncate(s, 480);
+    }
+
+    private String truncate(String s, int max) {
+        if (s == null) return "";
+        return s.length() <= max ? s : s.substring(0, max);
     }
 
     public String currentUsername() {
